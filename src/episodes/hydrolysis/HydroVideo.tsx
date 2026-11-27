@@ -466,7 +466,7 @@ const SCENES: Scene[] = [
         <div style={{ position: "absolute", left: 0, right: 0, top: 120, height: 14, background: C.line, borderRadius: 8 }} />
         <div style={{ position: "absolute", left: 0, width: `${w * 100}%`, top: 116, height: 22, background: C.warn, borderRadius: 11 }} />
         <div style={{ position: "absolute", left: 0, top: 40, fontSize: 38, fontWeight: 800, color: C.warn, opacity: w > 0.05 ? 1 : 0 }}>소재 노화는 여기서부터 ▶</div>
-        {pts.map(([x, l, a], i) => (<In key={i} at={a} style={{ left: `calc(${x * 100}% - 40px)`, top: 92 }}><div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}><div style={{ width: 80, height: 80, borderRadius: 40, background: i === 0 ? C.red : "#fff", border: `8px solid ${i === 0 ? C.red : C.ink}` }} /><div style={{ fontSize: 56, fontWeight: 900, color: i === 0 ? C.red : C.ink }}>{l}</div></div></In>))}
+        {pts.map(([x, l, a], i) => (<In key={i} at={a} style={{ left: `calc(${x * 100}% - 40px)`, top: 92 }}><div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}><div style={{ width: 80, height: 80, borderRadius: 40, background: i === 0 ? C.red : "#fff", border: `8px solid ${i === 0 ? C.red : C.ink}` }} /><div style={{ fontSize: 56, fontWeight: 900, color: i === 0 ? C.red : C.ink, whiteSpace: "nowrap" }}>{l}</div></div></In>))}
         <div style={{ position: "absolute", left: "26%", top: 210, fontSize: 34, color: C.sub, fontWeight: 700 }}>창고 · 매장</div>
       </div>); };
     return <AbsoluteFill style={{ background: "#F4F4F5", alignItems: "center", justifyContent: "center" }}><TL /></AbsoluteFill>;
