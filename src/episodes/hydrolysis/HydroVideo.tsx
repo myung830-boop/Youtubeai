@@ -335,10 +335,10 @@ const SCENES: Scene[] = [
   } },
   { t: 30.48, id: "S09", render: (d) => (<>
     <Shot id="S09" dur={d} img="hf/R3.jpg" zoom={[1.0, 1.1]} origin="50% 75%" />
-    <In at={1.2} style={{ left: 980, top: 250 }}>
+    <In at={1.2} style={{ left: 1180, top: 430 }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <Pill size={50}>폴리우레탄(PU) 미드솔</Pill>
-        <svg width={300} height={330}><line x1={60} y1={0} x2={40} y2={320} stroke={C.ink} strokeWidth={5} /><circle cx={40} cy={320} r={10} fill={C.red} /></svg>
+        <svg width={300} height={420}><line x1={60} y1={0} x2={40} y2={400} stroke={C.ink} strokeWidth={5} /><circle cx={40} cy={400} r={12} fill={C.red} /></svg>
       </div>
     </In>
   </>) },
@@ -359,7 +359,7 @@ const SCENES: Scene[] = [
   { t: 59.88, id: "S15", render: (d) => <Shot id="S15" dur={d} /> },
   { t: 64.16, id: "S16", render: (d) => (<>
     <Shot id="S16" dur={d} img="hf/R4.jpg" zoom={[1.04, 1.12]} blur={3} />
-    <AbsoluteFill style={{ background: "rgba(255,255,255,0.55)", alignItems: "center", justifyContent: "center" }}>
+    <AbsoluteFill style={{ background: "rgba(255,255,255,0.78)", alignItems: "center", justifyContent: "center" }}>
       <In at={0.15} style={{ position: "relative" }}>
         <div style={{ fontFamily: FONT, textAlign: "center", color: C.ink }}>
           <div style={{ fontSize: 170, fontWeight: 900, letterSpacing: -4 }}>가수분해</div>
