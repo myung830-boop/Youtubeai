@@ -5,22 +5,31 @@
   "R3": "e985691a-5fed-4279-b8a0-86f05c65fda2",
   "R4": "a6376895-7fa4-4e35-a231-885c90b45b94"
  },
- "look": "Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
- "video": [
+ "look": "Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+ "shots": [
+  {
+   "id": "S01",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), brand new and pristine, displayed alone on a minimal white display pedestal in a bright white gallery-like showroom, a soft spotlight from above, low camera angle, the sneaker slightly small in frame with space around it. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Slow, smooth dolly-in toward the sneaker on the pedestal. The sneaker stays perfectly still and unchanged. Bright white studio, photorealistic, no text, no logos. No cuts.",
+   "duration": 5
+  },
   {
    "id": "S02",
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Top-down view of two hands holding the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) above an open plain matte black shoebox lined with white tissue paper, the lid beside it. Plain box with no printing. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The hands gently lower the sneaker into the box, fold the tissue over it and slowly place the lid on. Slow steady top-down camera. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Top-down view on a white table: two hands holding the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) above an open plain white shoebox lined with white tissue paper, the lid beside it. Plain box with no printing. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The hands gently lower the sneaker into the box, fold the tissue over it and slowly place the lid on. Steady top-down camera. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S03",
    "refs": [],
-   "frame_prompt": "A closed plain matte black shoebox with no printing sitting on a wooden closet shelf, static wide shot, a beam of sunlight through a window falling across it. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Time-lapse: sunlight beams sweep across the box again and again as days pass, light changes color with the seasons, a thin layer of dust gradually builds up on the lid. Static camera. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "A closed plain white shoebox with no printing on a white shelf in a bright white room, static wide shot, a soft beam of window light falling across it. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Time-lapse: window light sweeps across the box again and again as days pass, light color shifts with the seasons, a thin layer of grey dust gradually builds up on the lid. Static camera. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -28,17 +37,35 @@
    "refs": [
     "R4"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Exact same aged sneaker as the reference image (yellowed cracked cream midsole), worn on a person's feet with dark jeans, standing just inside an open apartment front door, sunny sidewalk visible outside. Ankle-height view, only feet and lower legs visible. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The feet step forward out of the door onto the sunny sidewalk, camera tracks along at ankle height. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The aged reference sneaker (yellowed, hairline-cracked cream midsole), worn on a person's feet with dark jeans, stepping through an open white door frame onto a bright white studio floor. Ankle-height view, only feet and lower legs visible. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The feet step forward across the white floor, camera tracks along at ankle height. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
+  },
+  {
+   "id": "S05a",
+   "refs": [
+    "R4"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The aged reference sneaker (yellowed, hairline-cracked cream midsole), worn on a person's foot with dark jeans, mid-step on a bright white studio floor, the heel just touching the ground. Extreme close-up at ground level, side view, only shoe and ankle visible. The sole is still intact in this moment. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
+  },
+  {
+   "id": "S05b",
+   "refs": [
+    "R4"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The aged reference sneaker (yellowed, hairline-cracked cream midsole), worn on a person's foot with dark jeans, standing on a bright white studio floor. Extreme close-up at ground level, side view, only shoe and ankle visible. The yellowed midsole has just shattered and crumbled like a dry biscuit: large chalky chunks broken off, deep cracks, crumbs and fine powder scattered on the white floor around the shoe. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
   },
   {
    "id": "S06",
    "refs": [
     "R4"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. High angle looking down at a person's feet on a sidewalk at dusk: one foot wears the aged reference sneaker (yellowed, hairline-cracked cream midsole) with its midsole broken, white crumbs and chalky chunks scattered around it on the wet pavement. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The person stands still. Very slow push-in from above. Melancholic, quiet. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. High angle looking down at a person's feet standing on a bright white floor: one foot wears the aged reference sneaker (yellowed, hairline-cracked cream midsole) with its midsole broken, yellowish crumbs and chalky chunks scattered around it. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The person stands still. Very slow push-in from above. Quiet, melancholic. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -46,17 +73,44 @@
    "refs": [
     "R3"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Macro shot of the surface of cream-white porous polyurethane foam, tiny microscopic water droplets floating in a beam of light just above it, cool blue tint. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The tiny droplets drift slowly through the light and settle, beading up on the foam surface. Very slow push-in. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Macro shot of the surface of cream-white porous polyurethane foam on a white background, tiny clear water droplets floating in the bright air just above it, faint cool blue tint. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The tiny droplets drift slowly and settle, beading up on the foam surface. Very slow push-in. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
+  },
+  {
+   "id": "S08a",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. A small blank white silica gel desiccant packet with no printing lying inside an open white shoebox next to the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces). Close-up. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
+  },
+  {
+   "id": "S08b",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sealed inside a clear vacuum-compressed plastic bag, plastic tightly hugging its shape, on a white table. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
+  },
+  {
+   "id": "S08c",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Feet in light jeans wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) mid-stride on a bright white studio floor, slight motion blur, ankle height. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
   },
   {
    "id": "S10",
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Exact same sneaker as the reference image (red-and-white high-top, cream midsole, red outsole, black laces), frozen in mid-air just above a dark studio floor, floor-level camera, sole facing down. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Super slow motion: the sneaker drops onto the floor, the foam midsole visibly compresses on impact and springs back to its shape, a little dust puffs up. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) frozen in mid-air just above a white studio floor, floor-level camera, sole facing down. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Super slow motion: the sneaker drops onto the floor, the foam midsole visibly compresses on impact and springs back to its shape. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -64,8 +118,8 @@
    "refs": [
     "R3"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Macro of cream-white porous polyurethane foam with tiny visible pores, a single clear water droplet hanging just above it, warm light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The droplet falls onto the foam and slowly soaks into the tiny pores; the lighting gradually shifts from warm to cold blue. Camera almost still. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Macro of cream-white porous polyurethane foam with tiny visible pores on a white background, a single clear water droplet hanging just above it. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The droplet falls onto the foam and slowly soaks into the tiny pores; the light shifts to a faint cool blue. Camera almost still. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -73,8 +127,15 @@
    "refs": [
     "R3"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Extreme macro of the cream-white polyurethane foam surface of a sneaker midsole, open air cells and pores clearly visible. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Continuous macro zoom diving into the foam, through the open pores, deeper and deeper until everything becomes a dark blue abstract microscopic space. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Extreme macro of the cream-white polyurethane foam of a sneaker midsole, open air cells and pores clearly visible, bright clean light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Continuous macro zoom diving into the foam, through the open pores, deeper and deeper until everything becomes a bright white abstract microscopic space. Bright white studio, photorealistic, no text, no logos. No cuts.",
+   "duration": 5
+  },
+  {
+   "id": "S13bg",
+   "refs": [],
+   "frame_prompt": "Abstract scientific visualization: many long glossy cream-colored bead chains, like polymer strands, tangled together and floating in a bright white void, soft shadows, shallow depth of field. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The tangled chains slowly rotate and drift. Slow smooth camera orbit. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -82,29 +143,29 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Macro close-up of the clean, bright cream-white midsole of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), smooth surface, side view. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Fine hairline cracks appear and spread across the midsole surface like a web while the surface slowly dulls and yellows. Slow pull-back. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Macro close-up of the clean, bright cream-white midsole of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), smooth surface, side view, white background. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Fine hairline cracks appear and spread across the midsole surface like a web while the surface slowly dulls and yellows. Slow pull-back. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S17",
    "refs": [],
-   "frame_prompt": "Inside a dim closet, a stack of plain black shoeboxes with no printing on a shelf, a thin sliver of light through the door gap, floating dust visible in the light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Dust and moisture particles drift slowly around the boxes in the light beam. Slow push-in. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Inside a bright white closet with the door ajar, a stack of plain white shoeboxes with no printing on a white shelf, soft light through the door gap, faint floating dust visible. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Faint dust and moisture particles drift slowly around the boxes. Slow push-in. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 6
   },
   {
    "id": "S18",
    "refs": [],
-   "frame_prompt": "A wooden shelf displaying different unbranded shoes in a row: a running shoe with a white foam sole, a canvas sneaker, a brown leather dress shoe, a shoe with a tan gum-rubber sole. No logos. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Slow lateral tracking shot along the shelf from left to right. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "A white shelf in a white studio displaying different unbranded shoes in a row: a running shoe with a white foam sole, a canvas sneaker, a brown leather dress shoe, a shoe with a tan gum-rubber sole. No logos. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Slow lateral tracking shot along the shelf from left to right. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 7
   },
   {
    "id": "S19",
    "refs": [],
-   "frame_prompt": "Wide shot of a sneaker collector's room: an entire wall filled floor to ceiling with neatly stacked plain black shoeboxes with no printing, a few unbranded sneakers on lit display shelves. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Slow pan across the wall of boxes. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Wide shot of a bright white sneaker collector's room: an entire wall filled floor to ceiling with neatly stacked plain white shoeboxes with no printing, a few unbranded sneakers on lit white display shelves. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Slow pan across the wall of boxes. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
   },
   {
@@ -112,8 +173,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Ankle-height view of feet wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) walking on a park path, daylight. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The feet walk briskly forward, camera tracks alongside at ankle height. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Ankle-height view of feet in light jeans wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) walking on a bright white studio floor. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The feet walk briskly forward, camera tracks alongside at ankle height. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -121,8 +182,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Over-the-shoulder view: a hand holds the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), visibly damp with sweat after a workout, above an open plain shoebox, a gym bag nearby. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Faint steam rises from inside the damp sneaker as the hand slowly lowers it toward the box. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Over-the-shoulder view in a white studio: a hand holds the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), visibly damp with sweat after a workout, above an open plain white shoebox, a grey gym bag nearby. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Faint steam rises from inside the damp sneaker as the hand slowly lowers it toward the box. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -130,8 +191,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. First-person view: a pair of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) resting on a windowsill by an open window with sheer white curtains, daylight. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The curtains blow gently in the breeze; a thumb reaches in and presses on the midsole to check its firmness. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. First-person view: a pair of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) resting on a white windowsill by an open window with sheer white curtains, bright daylight. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The curtains blow gently in the breeze; a thumb reaches in and presses on the midsole to check its firmness. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 7
   },
   {
@@ -139,15 +200,15 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Low angle in a scorching summer parking lot at midday, heat haze above the asphalt, the open trunk of a car with a plain shoebox inside, the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) visible in the box. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Heat haze shimmers strongly, harsh sunlight, slow push-in toward the trunk. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Low angle in a bright white studio: the open trunk of a white car with a plain white shoebox inside and the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) visible in the box, harsh hot overhead light, visible heat shimmer. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Heat haze shimmers strongly above the trunk, slow push-in toward it. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
   },
   {
    "id": "S26",
    "refs": [],
-   "frame_prompt": "Close-up of a window during heavy monsoon rain, water streaming down the glass, a plain shoebox on the windowsill inside, humid gloomy atmosphere. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Rain streams down the glass, condensation slowly forms on the inside of the window. Camera almost still. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Close-up of a window in a bright white room during heavy rain, water streaming down the glass, a plain white shoebox on the white windowsill inside, humid soft grey light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Rain streams down the glass, condensation slowly forms on the inside of the window. Camera almost still. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -155,8 +216,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. View from inside a refrigerator: the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sitting on a fridge shelf next to food containers, the fridge door closed, dark. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The fridge door opens and cold white light spills in onto the sneaker. Slightly humorous. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. View from inside a clean white refrigerator: the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sitting on a glass fridge shelf next to food containers, the fridge door closed, dim. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The fridge door opens and bright white light spills in onto the sneaker. Slightly humorous. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -164,15 +225,15 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Macro of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) just taken out of a refrigerator, on a table at room temperature, the leather surface dry. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Time-lapse: tiny condensation droplets rapidly form and bead up on the cold leather and midsole. Camera still. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Macro of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) just taken out of a refrigerator, on a white table, the leather surface dry. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Time-lapse: tiny condensation droplets rapidly form and bead up on the cold leather and midsole. Camera still. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S29",
    "refs": [],
-   "frame_prompt": "A calm, tidy indoor storage cabinet in a shaded room, sheer curtains blocking direct sunlight, neatly arranged plain shoeboxes, soft even light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Gentle slow push-in toward the cabinet. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "A calm, tidy white storage cabinet in a bright shaded white room, sheer white curtains blocking direct sunlight, neatly arranged plain white shoeboxes, soft even light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Gentle slow push-in toward the cabinet. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
   },
   {
@@ -180,15 +241,15 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Macro: a small blank white silica gel desiccant packet with no printing lying inside an open shoebox next to the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces). Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Camera slowly glides closer to the packet. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Macro: a small blank white silica gel desiccant packet with no printing lying inside an open white shoebox next to the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces). Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Camera slowly glides closer to the packet. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S31",
    "refs": [],
-   "frame_prompt": "Side view of a dry yellow kitchen sponge on a dark tray, a small puddle of water starting to spread toward it. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The sponge absorbs the growing puddle, swells and becomes fully saturated, then water starts overflowing around it. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Side view of a dry yellow kitchen sponge on a white tray, a small puddle of clear water starting to spread toward it, white background. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The sponge absorbs the growing puddle, swells and becomes fully saturated, then water starts overflowing around it. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -196,22 +257,22 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Top-down: an open shoebox with the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) inside and an old clumped desiccant packet next to it, a hand holding a fresh blank desiccant packet. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The hand removes the old packet and places the fresh one beside the sneaker. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Top-down on a white table: an open white shoebox with the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) inside and an old clumped desiccant packet next to it, a hand holding a fresh blank desiccant packet. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The hand removes the old packet and places the fresh one beside the sneaker. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S33",
    "refs": [],
-   "frame_prompt": "Close-up of hands holding a damp folded towel above an open clear zipper plastic bag on a dark table. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The hands put the damp towel into the bag and press the zipper sealed. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Close-up of hands holding a damp folded light grey towel above an open clear zipper plastic bag on a white table. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The hands put the damp towel into the bag and press the zipper sealed. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
    "id": "S34",
    "refs": [],
-   "frame_prompt": "Macro of a sealed clear plastic zipper bag holding a damp folded towel, the plastic still clear. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Time-lapse: the inside of the bag slowly fogs up and water droplets form on the plastic. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Macro of a sealed clear plastic zipper bag holding a damp folded light grey towel on a white table, the plastic still clear. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Time-lapse: the inside of the bag slowly fogs up and water droplets form on the plastic. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -219,9 +280,27 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. High angle: the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) inside a loose clear vacuum storage bag on a dark table. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Air is pulled out, the plastic shrinks tightly around the sneaker, faint fog and droplets form inside the bag. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. High angle: the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) inside a loose clear vacuum storage bag on a white table. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Air is pulled out, the plastic shrinks tightly around the sneaker, faint fog and droplets form inside the bag. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
+  },
+  {
+   "id": "S36a",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sealed in a clear plastic bag fogged with moisture and water droplets, on a white table, slightly cool light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
+  },
+  {
+   "id": "S36b",
+   "refs": [
+    "R1"
+   ],
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), dry and clean, in an open plain white shoebox with a blank silica gel packet, warm clean light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": null,
+   "duration": 0
   },
   {
    "id": "S38",
@@ -229,8 +308,8 @@
     "R1",
     "R4"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Two identical unworn pairs of the sneaker from the references side by side on a dark display: on the left a bright new pair on a crisp plain black box; on the right the same model with a yellowed midsole on an old faded slightly crushed plain box. Both with small blank paper hang tags. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Slow 3D orbit around the two pairs. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Two pairs of the sneaker from the references side by side on a white display: on the left a bright new pair on a crisp plain white box; on the right the same model with a yellowed midsole on an old, faded, slightly crushed plain box. Both with small blank paper hang tags. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Slow 3D orbit around the two pairs. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
   },
   {
@@ -238,8 +317,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Close-up of the bright cream-white midsole of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), side view. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Over time the midsole slowly turns yellow and dull and fine cracks appear. Static camera. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Close-up of the bright cream-white midsole of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), side view, white background. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Over time the midsole slowly turns yellow and dull and fine cracks appear. Static camera. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -247,15 +326,15 @@
    "refs": [
     "R4"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Extreme macro of the yellowed, hairline-cracked polyurethane midsole of the aged reference sneaker (yellowed, hairline-cracked cream midsole), a thumb resting on it. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The thumb presses lightly and chalky powder and small crumbs fall away onto the dark surface. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Extreme macro of the yellowed, hairline-cracked polyurethane midsole of the aged reference sneaker (yellowed, hairline-cracked cream midsole) on a white surface, a thumb resting on it. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The thumb presses lightly and chalky powder and small crumbs fall away onto the white surface. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
   },
   {
    "id": "S43",
    "refs": [],
-   "frame_prompt": "Top-down on a dark table: a biscuit broken into two halves, a small bottle of white glue next to it, a hand holding one half. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The hand glues the two halves together, lifts the biscuit, and it crumbles apart again. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Top-down on a white table: a biscuit broken into two halves, a small bottle of white glue next to it, a hand holding one half. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The hand glues the two halves together, lifts the biscuit, and it crumbles apart again. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -263,8 +342,8 @@
    "refs": [
     "R4"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Over-the-shoulder view of a workbench: the aged reference sneaker (yellowed, hairline-cracked cream midsole) next to a tube of shoe glue with no label text and a small brush. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "Slow push-in over the shoulder toward the sneaker. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Over-the-shoulder view of a clean white workbench: the aged reference sneaker (yellowed, hairline-cracked cream midsole) next to a tube of shoe glue with no label text and a small brush. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "Slow push-in over the shoulder toward the sneaker. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -272,8 +351,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Low angle at a warm-lit cobbler's workbench: skilled hands holding the upper of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) and a brand-new sole unit, tools and leather scraps around. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The hands carefully fit the new sole onto the upper. Hopeful mood, slow push-in. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Low angle at a bright, clean white cobbler's workbench: skilled hands holding the upper of the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) and a brand-new sole unit, a few tools around. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The hands carefully fit the new sole onto the upper. Hopeful mood, slow push-in. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 6
   },
   {
@@ -281,8 +360,8 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Inside a tidy cabinet, the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) rests in an open plain box under soft light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The camera slowly zooms out to reveal a calm, well-kept room. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Inside a tidy white cabinet, the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) rests in an open plain white box under soft light. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The camera slowly zooms out to reveal a calm, bright, well-kept white room. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 5
   },
   {
@@ -290,46 +369,9 @@
    "refs": [
     "R1"
    ],
-   "frame_prompt": "Use the reference image for the sneaker's exact design. Golden-hour sunset in a park, ankle-height view of feet wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) walking on a path, the sole perfectly intact, warm glow. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks.",
-   "motion_prompt": "The feet walk happily forward, camera tracks along, then slowly rises into a wide shot of the warm glowing path. Warm and hopeful. Cinematic, photorealistic, no text, no logos. No cuts.",
+   "frame_prompt": "Use the reference image only for the sneaker's exact design. Ankle-height view of feet in light jeans wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) walking on a bright white studio floor with warm golden light from the side, the sole perfectly intact. Bright high-key white studio look: clean pure white seamless background and white floor, soft diffused even lighting, gentle soft shadows, airy minimal set with light grey accents, crisp detail, photorealistic, main subject centered, completely unbranded, no logos, no symbols, no text anywhere, no watermarks.",
+   "motion_prompt": "The feet walk happily forward, camera tracks along, then slowly rises into a wide shot of the bright warm white space. Warm and hopeful. Bright white studio, photorealistic, no text, no logos. No cuts.",
    "duration": 8
-  }
- ],
- "image": [
-  {
-   "id": "S08a",
-   "refs": [
-    "R1"
-   ],
-   "prompt": "Use the reference image for the sneaker's exact design. A small blank white silica gel desiccant packet with no printing lying inside an open shoebox next to the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces). Close-up. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks."
-  },
-  {
-   "id": "S08b",
-   "refs": [
-    "R1"
-   ],
-   "prompt": "Use the reference image for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sealed inside a clear vacuum-compressed plastic bag, plastic tightly hugging its shape, on a dark table. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks."
-  },
-  {
-   "id": "S08c",
-   "refs": [
-    "R1"
-   ],
-   "prompt": "Use the reference image for the sneaker's exact design. Feet wearing the reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) mid-stride on a city sidewalk, motion blur in the background, ankle height. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks."
-  },
-  {
-   "id": "S36a",
-   "refs": [
-    "R1"
-   ],
-   "prompt": "Use the reference image for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces) sealed in a clear plastic bag fogged with moisture and water droplets, cold desaturated light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks."
-  },
-  {
-   "id": "S36b",
-   "refs": [
-    "R1"
-   ],
-   "prompt": "Use the reference image for the sneaker's exact design. The reference sneaker (red-and-white leather high-top, cream-white midsole, red rubber outsole, black laces), dry and clean, in an open plain shoebox with a blank silica gel packet, warm clean light. Completely unbranded, no logos, no symbols, no text anywhere. Cinematic photography, dark moody tone with soft haze, warm key light from the left, cool blue rim light, shallow depth of field, subtle film grain, photorealistic, main subject centered, no watermarks."
   }
  ]
 }
