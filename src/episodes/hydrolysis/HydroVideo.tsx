@@ -393,6 +393,7 @@ const SCENES: Scene[] = [
   { t: 110.36, id: "S24", render: () => (
     <AbsoluteFill style={{ background: "#F4F4F5", alignItems: "center", justifyContent: "center" }}>
       <div style={{ position: "absolute", top: 150, fontFamily: FONT, fontSize: 56, fontWeight: 800, color: C.sub }}>가수분해를 늦추려면</div>
+      <In at={1.6} style={{ left: 0, right: 0, top: 240, textAlign: "center" }}><Pill size={54} bg={C.ink} color="#fff">기억할 것 <span style={{ color: "#FFD34D" }}>두 가지</span></Pill></In>
       {([["temp", "온도", C.red, 3.3], ["drop", "습도", C.water, 4.1]] as const).map(([ic, tx, col, a], i) => (
         <In key={i} at={a as number} style={{ left: 420 + i * 620, top: 360 }} from={80}>
           <div style={{ width: 460, height: 400, background: "#fff", borderRadius: 40, boxShadow: "0 20px 50px rgba(0,0,0,0.12)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: FONT }}>
