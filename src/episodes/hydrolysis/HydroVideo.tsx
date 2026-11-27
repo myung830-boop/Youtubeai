@@ -406,7 +406,11 @@ const SCENES: Scene[] = [
   { t: 115.64, id: "S25", render: (d) => (<><Shot id="S25" dur={d} /><In at={4.6} style={{ left: 80, top: 80 }}><Pill size={46} color={C.red}><Icon kind="temp" color={C.red} size={52} />고온 → 화학적 노화 가속</Pill></In></>) },
   { t: 124.2, id: "S26", render: (d) => (<><Shot id="S26" dur={d} /><Gauge at={0.5} value={85} label="습기까지 많으면 더 불리" band={[40, 50]} /></>) },
   { t: 128.12, id: "S27", render: (d) => <Shot id="S27" dur={d} /> },
-  { t: 131.12, id: "S28", render: (d) => (<><Shot id="S28" dur={d} /><In at={0.8} style={{ left: 80, top: 80 }}><Pill size={44} color={C.water}>꺼낼 때 결로(물방울)</Pill></In><Stamp at={4.6} text="냉장고 ✗" style={{ right: 160, bottom: 220 }} /></>) },
+  { t: 131.12, id: "S28", render: (d) => {
+    const Wet = () => { const f = useCurrentFrame(); const o = lerp(f, 0.8 * FPS, 3.6 * FPS, 0, 1); const sc = interpolate(f, [0, d * FPS], [1.0, 1.05]);
+      return <AbsoluteFill style={{ opacity: o }}><Img src={P("frames/S28_wet.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${sc})` }} /></AbsoluteFill>; };
+    return (<><Shot id="S28" dur={d} zoom={[1.0, 1.06]} /><Wet /><In at={0.8} style={{ left: 80, top: 80 }}><Pill size={44} color={C.water}>꺼낼 때 결로(물방울)</Pill></In><Stamp at={4.6} text="냉장고 ✗" style={{ right: 160, bottom: 220 }} /></>);
+  } },
   { t: 138.96, id: "S29", render: (d) => (<>
     <Shot id="S29" dur={d} />
     <In at={0.5} style={{ left: 80, top: 80 }}><Pill size={42}>직사광선 ✗ · 온도 변화 적은 실내</Pill></In>

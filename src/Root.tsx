@@ -22,6 +22,7 @@ import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
 import { calcHydro, HydroVideo } from "./episodes/hydrolysis/HydroVideo";
+import { HydroThumb } from "./episodes/hydrolysis/Thumb";
 
 loadFonts();
 
@@ -102,6 +103,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep005" component={Ep005Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep005/voice.mp3", srt: "ep005/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp005} />
 
     {/* 운동화 가수분해 (Higgsfield 실사 + 그래픽): public/hydrolysis/ */}
+    <Still id="HydroThumb" component={HydroThumb} width={1280} height={720} />
     <Composition id="Hydrolysis" component={HydroVideo} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "hydrolysis/voice.mp3", srt: "hydrolysis/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcHydro} />
 
     {/* 실험 #004: public/ep004/voice.mp3 + voice.srt */}
