@@ -104,7 +104,7 @@ export const RemotionRoot: React.FC = () => (
 
     {/* 운동화 가수분해 (Higgsfield 실사 + 그래픽): public/hydrolysis/ */}
     <Still id="HydroThumb" component={HydroThumb} width={1280} height={720} />
-    <Composition id="Hydrolysis" component={HydroVideo} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "hydrolysis/voice.mp3", srt: "hydrolysis/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcHydro} />
+    <Composition id="Hydrolysis" component={HydroVideo} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "hydrolysis/voice.mp3", srt: "hydrolysis/voice.lines.srt" }} calculateMetadata={calcHydro} />
 
     {/* 실험 #004: public/ep004/voice.mp3 + voice.srt */}
     <Composition id="Ep004" component={Ep004Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep004/voice.mp3", srt: "ep004/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp004} />

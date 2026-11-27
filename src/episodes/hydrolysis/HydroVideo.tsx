@@ -525,8 +525,8 @@ const Captions: React.FC<{ cues: Cue[] }> = ({ cues }) => {
   const k = f - Math.round(cue.start * FPS);
   const p = interpolate(k, [0, 6], [0.94, 1], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 140, right: 140, bottom: 64, textAlign: "center" }}>
-      <div style={{ display: "inline-block", transform: `scale(${p})`, background: "rgba(20,22,26,0.82)", color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 46, lineHeight: 1.35, padding: "14px 34px", borderRadius: 18, wordBreak: "keep-all" }}>
+    <div style={{ position: "absolute", left: 60, right: 60, bottom: 64, textAlign: "center" }}>
+      <div style={{ display: "inline-block", transform: `scale(${p})`, background: "rgba(20,22,26,0.82)", color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: cue.text.length > 26 ? 44 : 48, lineHeight: 1.3, padding: "12px 34px", borderRadius: 18, whiteSpace: "nowrap" }}>
         {hl(cue.text)}
       </div>
     </div>
@@ -534,12 +534,48 @@ const Captions: React.FC<{ cues: Cue[] }> = ({ cues }) => {
 };
 
 /* ───────── 효과음 ───────── */
+// 효과음: 화면에서 실제로 일어나는 일에 맞춤 (배경음악 없음)
+const SNAPS: Array<[number, string, number]> = Array.from({ length: 8 }, (_, k) => [55.0 + k * 0.62, "snap", 0.4]);
 const SFX: Array<[number, string, number]> = [
-  [1.0, "pop", 0.5], [7.98, "whoosh", 0.35], [12.9, "stamp", 0.0], [19.96, "stamp", 0.55],
-  [21.76, "pop", 0.45], [24.72, "pop", 0.45], [27.36, "pop", 0.45], [44.32, "whoosh", 0.35],
-  [55.0, "click", 0.4], [64.2, "whoosh", 0.4], [80.6, "whoosh", 0.4], [148.56, "whoosh", 0.4], [168.04, "whoosh", 0.4],
-  [135.7, "stamp", 0.5], [190.8, "ding", 0.45], [196.44, "whoosh", 0.45], [249.0, "stamp", 0.5],
-  [263.49, "ding", 0.35], [264.99, "ding", 0.35], [266.91, "ding", 0.35], [268.95, "ding", 0.35], [271.38, "ding", 0.35],
+  [1.0, "pop", 0.3], // 가격표
+  [7.98, "whoosh", 0.3], [8.3, "key", 0.25], [8.6, "key", 0.25], [8.9, "key", 0.25], [9.2, "key", 0.25], // 10년 타임랩스·연도
+  [14.7, "crunch", 0.75], // ★ 밑창 부서짐
+  [19.96, "stamp", 0.5], // 범인: 수분
+  [21.76, "pop", 0.3], [24.72, "pop", 0.3], [27.36, "pop", 0.3], // 질문 카드 3장
+  [31.68, "pop", 0.25], // PU 라벨
+  [35.75, "thud", 0.55], // 신발 떨어져 착지
+  [39.65, "drip", 0.6], // 물방울
+  [44.32, "rise", 0.35], // 확대 다이브
+  [47.32, "whoosh", 0.25],
+  ...SNAPS, // 결합이 하나씩 끊어짐
+  [64.16, "thud", 0.5], [64.2, "whoosh", 0.3], // 가수분해 제목
+  [80.6, "whoosh", 0.35], // 질문 ③
+  [89.36, "pop", 0.22], [96.56, "pop", 0.22], [100.16, "pop", 0.22],
+  [107.2, "thud", 0.3], // 저울 기울어짐
+  [111.96, "pop", 0.25], [113.66, "pop", 0.3], [114.46, "pop", 0.3], // 온도·습도
+  [120.24, "pop", 0.22],
+  [124.7, "rise", 0.3], // 습도계 올라감
+  [128.9, "whoosh", 0.22], // 냉장고 문
+  [132.4, "drip", 0.35], [133.4, "drip", 0.3], // 결로
+  [135.72, "stamp", 0.5], // 냉장고 ✗
+  [143.52, "rise", 0.25], // 습도 40~50%
+  [148.56, "whoosh", 0.35], // 질문 ①
+  [155.9, "drip", 0.35], [161.4, "notify", 0.35], // 스펀지 / 꽉 참
+  [164.78, "pop", 0.22],
+  [168.04, "whoosh", 0.35], // 질문 ②
+  [175.22, "pop", 0.22], [179.76, "pop", 0.22],
+  [184.1, "pop", 0.25], [184.6, "pop", 0.25], [190.8, "ding", 0.4], // 반반 / 핵심
+  [196.44, "whoosh", 0.45], // 재미있는 사실
+  [200.16, "pop", 0.22], [201.56, "pop", 0.22], [204.96, "pop", 0.22],
+  [210.42, "pop", 0.25], [212.52, "pop", 0.25], [213.72, "pop", 0.25], // 타임라인
+  [215.5, "rise", 0.3], // 그래프
+  [232.28, "pop", 0.22], [232.9, "crunch", 0.35], // 체크 포인트 / 가루
+  [244.5, "crunch", 0.45], // 과자 다시 부서짐
+  [249.04, "stamp", 0.5], // 세탁 ✗ 접착 ✗
+  [255.2, "pop", 0.22],
+  [260.44, "whoosh", 0.35],
+  [263.49, "ding", 0.32], [264.99, "ding", 0.32], [266.91, "ding", 0.32], [268.95, "ding", 0.32], [271.38, "ding", 0.32], // 5가지
+  [277.16, "sparkle", 0.4], // 늦출 수는 있다
 ];
 
 export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips = {} }) => {
