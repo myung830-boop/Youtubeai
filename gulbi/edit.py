@@ -30,7 +30,9 @@ def run(cmd, **kw):
 
 
 def duration(f):
-    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).stdout)
+    # 영상·소리 중 짧은 쪽 길이 (영상이 몇 ms 짧으면 디졸브가 끊겨 뒤가 잘림)
+    out = run(["ffprobe", "-v", "error", "-show_entries", "stream=duration", "-of", "csv=p=0", f]).stdout.split()
+    return min(float(x) for x in out if x not in ("", "N/A"))
 
 
 def lufs(f, ss, to):
