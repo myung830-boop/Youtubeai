@@ -36,3 +36,25 @@ Same wooden dining table with grilled pork belly, nobody at the table. Gulbi qui
 ```
 Gulbi dashes to the living room sofa and flops down, resting the chin on a beige textured cushion with black piping and a small black bow, pretending to sleep with eyes half closed. The owner's hand enters frame and points at the empty plate. Extreme close-up: Gulbi opens one eye, gives a slow suspicious side-eye toward the camera, then slowly turns the head away innocently. A tiny glistening bit of grease shines on the lip. Comedic deadpan ending. Sound: quick paw scramble, cushion thump, a fake sleepy sigh. No speech, no music.
 ```
+
+---
+
+# 2편 「조리대 작전」 (0:30–2:30, MAGI-2 7묶음)
+
+- 참고 이미지: 굴비 사진 5장 + 1편 캡처(소파 05cf5d98, 식탁 4994027e, 식탁 밑 a34cccc4, 불판·주인 266ffd55) + 세트 사진(gpt_image_2_6: 주방 b1cdf398, 복도 5e3f3635, 냉장고 6acf793f)
+- 주인: 가슴 아래만(회색 맨투맨, 어두운 바지) — 전 묶음 3fps 확인, 얼굴 노출 없음
+- 1편 컷3의 3.85–5.45초(빈 접시 가리키는 손) 삭제 → "아무것도 모르는 주인"과 맞춤
+- 끝에 "TO BE CONTINUED..." 3초 카드, 음량 2-pass loudnorm (-14.9 LUFS)
+- 결과: `gulbi/gulbi_ep1-2_final.mp4` (2:32, git 제외)
+
+| 묶음 | 길이 | 내용 | job |
+|---|---|---|---|
+| A | 15s | 순진한 표정 → 눈동자만 굴리기 → 소파에서 내려옴 | e57a64ce-29ac-493e-875f-b890c8a71016 |
+| B | 17s | 식탁 염탐 → 앞발 올리기 → 식탁 밑 숨기 | 4f20a33a-c9c2-4efe-8bef-aeb1c6df2426 |
+| C | 12s | 주인이 음식을 조리대로 → 벽 뒤에서 지켜보기 | 1b3786c9-0453-45c3-9904-4fb3e135d77d |
+| D | 23s | 점프 실패 → 의자 발견 → 의자 밀기 → 올라서기 | e30cdd70-7cf3-472c-aa3c-c29dcc7d0dea |
+| E | 23s | 얼음 → 빵 떨어뜨림 → 애처로운 눈빛 → 간식 받기 | 0c248e51-4fc5-48fc-a27a-21535546221d |
+| F | 14s | 간식 꿀꺽 → 숨긴 빵 먹기 → 승리의 입맛 | 9a74ad1a-bf80-4a77-94d3-f566bcc6b442 |
+| G | 16s | 냉장고 앞 뒷모습 → 황금빛 상상 → 눈 클로즈업, 암전 | b94e0b97-96b1-44cd-8e0a-05233019a0cd |
+
+알려진 문제: G 상상 장면 냉장고 안에 포도가 보임(강아지에게 독성 — 필요하면 G만 재생성)
