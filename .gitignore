@@ -1,3 +1,6 @@
 node_modules/
 out/
 .DS_Store
+
+# 굴비 영상 결과물(mp4)은 git에 올리지 않음
+gulbi/*.mp4
