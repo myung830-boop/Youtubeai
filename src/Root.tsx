@@ -21,6 +21,8 @@ import { calcEp005, Ep005Video } from "./episodes/ep005/Ep005Video";
 import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
+import { Gulbi03, GULBI03_FPS } from "./gulbi/Gulbi03";
+import { GULBI03_DURATION } from "./gulbi/gulbi03Marks";
 
 loadFonts();
 
@@ -118,6 +120,15 @@ export const RemotionRoot: React.FC = () => (
 
     {/* 입체감 샘플: 1단계 2.5D / 2단계 3D */}
     <Still id="FlatVsSoft" component={FlatVsSoft} width={1920} height={1080} />
+    {/* 굴비 3편: 감정 표시·자막 합성 */}
+    <Composition
+      id="Gulbi03"
+      component={Gulbi03}
+      width={1920}
+      height={1080}
+      fps={GULBI03_FPS}
+      durationInFrames={Math.round(GULBI03_DURATION * GULBI03_FPS)}
+    />
     <Composition id="ParallaxDemo" component={ParallaxDemo} width={1920} height={1080} fps={30} durationInFrames={150} />
     <Composition id="Boss3DHero" component={Boss3DHero} width={1920} height={1080} fps={30} durationInFrames={30} />
     <Composition id="Ep002Thumb3D" component={Ep002Thumb3D} width={1280} height={720} fps={30} durationInFrames={30} />
