@@ -8,3 +8,6 @@ gulbi/*.mkv
 gulbi/*.mp3
 gulbi/**/*.png
 public/gulbi/
+gulbi/**/*.mp4
+gulbi/**/*.mp3
+gulbi/**/*.mkv
