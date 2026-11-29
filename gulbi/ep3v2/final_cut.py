@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""3편 v2 편집 (수정판): 이음새 0.35초 디졸브 + 소리 크로스페이드, 효과음은 작게(-33 LUFS), 단순한 음악 한 곡, -14 LUFS
+gulbi/ep3v2/ 에서 실행: python3 -I final_cut.py
+"""
+import json, subprocess
+
+FPS = 25
+X = 0.35   # 이음새 디졸브 길이 (같은 화면끼리 이어지므로 짧게 겹쳐 부드럽게)
+CUT = 0.04 # 의도한 컷(고양이 공개 등)은 사실상 바로 컷
+
+# (파일, 시작, 끝, 다음으로 넘어갈 때 전환)
+SEQ = [
+    ("seg/S01.mp4", 0, None, X),
+    ("seg/S02b.mp4", 0, None, X),
+    ("seg/S03b.mp4", 0, None, X),
+    ("seg/S04.mp4", 0, None, X),
+    ("../ep3/E.mp4", 0, None, X),
+    ("seg/S06.mp4", 0, None, X),
+    ("../ep3/F.mp4", 0, 9.0, CUT),
+    ("../ep3/F.mp4", 13.0, None, X),
+    ("seg/S08b.mp4", 0, None, X),
+    ("seg/S09b.mp4", 0, None, X),
+    ("seg/S10.mp4", 0, None, X),
+    ("seg/S11a.mp4", 0, 4.6, CUT),   # 끝의 멈춘 0.6초는 뺌
+    ("seg/S11b.mp4", 0, None, CUT),
+    ("seg/S11c.mp4", 0, None, 0),
+]
+
+
+def run(c):
+    return subprocess.run(c, check=True, text=True, capture_output=True)
+
+
+def dur(f):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "stream=duration", "-of", "csv=p=0", f]).stdout.split()
+    return min(float(x) for x in out if x not in ("", "N/A"))
+
+
+def lufs(f, ss=0, to=None):
+    c = ["ffmpeg", "-nostats", "-ss", str(ss)] + (["-to", str(to)] if to else []) + ["-i", f, "-af", "ebur128", "-f", "null", "-"]
+    e = subprocess.run(c, text=True, capture_output=True).stderr
+    v = [l.split()[1] for l in e.splitlines() if l.strip().startswith("I:")]
+    try:
+        return float(v[-1])
+    except (IndexError, ValueError):
+        return -45.0
+
+
+inputs, fc, items = [], [], []
+for i, (f, ss, to, xd) in enumerate(SEQ):
+    to = to if to is not None else dur(f)
+    g = max(-10, min(4, -33 - lufs(f, ss, to)))     # 효과음은 배경처럼 작게
+    inputs += ["-i", f]
+    fc.append(f"[{i}:v]trim={ss}:{to},setpts=PTS-STARTPTS,scale=1920:1080,fps={FPS},format=yuv420p,setsar=1,settb=AVTB[v{i}]")
+    fc.append(f"[{i}:a]atrim={ss}:{to},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g:.2f}dB[a{i}]")
+    items.append((to - ss, xd))
+vp, ap, acc = "v0", "a0", items[0][0]
+for i in range(1, len(items)):
+    xd = items[i - 1][1]
+    off = acc - xd
+    fc.append(f"[{vp}][v{i}]xfade=transition=fade:duration={xd}:offset={off:.3f}[vx{i}]")
+    fc.append(f"[{ap}][a{i}]acrossfade=d={max(xd, 0.04)}:c1=tri:c2=tri[ax{i}]")
+    vp, ap, acc = f"vx{i}", f"ax{i}", off + items[i][0]
+total = acc
+fc.append(f"[{vp}]fade=t=out:st={total - 1.6:.2f}:d=1.5[vout]")
+n = len(SEQ)
+fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={-20 - lufs('music2.mp3'):.2f}dB,"
+          f"atrim=0:{total:.2f},afade=t=in:d=1.5,afade=t=out:st={total - 3.5:.2f}:d=3.5,volume=-4dB[mus]")
+fc.append(f"[{ap}][mus]amix=inputs=2:normalize=0,atrim=0:{total:.3f}[mix]")
+run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", "music2.mp3", "-filter_complex", ";".join(fc),
+     "-map", "[vout]", "-map", "[mix]", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "pcm_s16le", "stage.mkv"])
+m = subprocess.run(["ffmpeg", "-hide_banner", "-i", "stage.mkv", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                    "-f", "null", "-"], text=True, capture_output=True).stderr
+j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+      f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+run(["ffmpeg", "-v", "error", "-y", "-i", "stage.mkv", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-af", ln,
+     "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "gulbi_ep3v2.mp4"])
+print("total", round(total, 2), "->", dur("gulbi_ep3v2.mp4"))
