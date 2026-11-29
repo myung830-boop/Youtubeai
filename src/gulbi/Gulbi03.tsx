@@ -6,12 +6,26 @@ import { GULBI03_CAPTIONS, GULBI03_MARKS } from "./gulbi03Marks";
 export const GULBI03_FPS = 25;
 
 /** 한글 자막 (하단 중앙, 흰 글자 + 검은 테두리) */
-const Caption: React.FC<{ text: string; dur: number; small?: boolean }> = ({ text, dur, small }) => {
+const Caption: React.FC<{ text: string; dur: number; small?: boolean; pos?: "top" | "center" | "bottom" }> = ({
+  text,
+  dur,
+  small,
+  pos = "bottom",
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const o = interpolate(frame, [0, 6, dur * fps - 8, dur * fps], [0, 1, 1, 0], { extrapolateRight: "clamp" });
+  const justify = pos === "top" ? "flex-start" : pos === "center" ? "center" : "flex-end";
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: small ? 60 : 90, opacity: o }}>
+    <AbsoluteFill
+      style={{
+        justifyContent: justify,
+        alignItems: "center",
+        paddingTop: pos === "top" ? 70 : 0,
+        paddingBottom: pos === "bottom" ? (small ? 60 : 90) : 0,
+        opacity: o,
+      }}
+    >
       <div
         style={{
           fontFamily: "Pretendard, sans-serif",
@@ -48,7 +62,7 @@ export const Gulbi03: React.FC = () => {
       ))}
       {GULBI03_CAPTIONS.map((c, i) => (
         <Sequence key={`c${i}`} from={Math.round(c.t * fps)} durationInFrames={Math.round(c.dur * fps)}>
-          <Caption text={c.text} dur={c.dur} small={c.small} />
+          <Caption text={c.text} dur={c.dur} small={c.small} pos={c.pos} />
         </Sequence>
       ))}
     </AbsoluteFill>
