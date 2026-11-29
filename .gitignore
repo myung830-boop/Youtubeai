@@ -6,3 +6,4 @@ out/
 gulbi/*.mp4
 gulbi/*.mkv
 gulbi/*.mp3
+gulbi/**/*.png
