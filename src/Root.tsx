@@ -23,6 +23,7 @@ import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
 import { Gulbi03, GULBI03_FPS } from "./gulbi/Gulbi03";
 import { GULBI03_DURATION } from "./gulbi/gulbi03Marks";
+import { Gulbi03Thumb } from "./gulbi/Gulbi03Thumb";
 
 loadFonts();
 
@@ -129,6 +130,8 @@ export const RemotionRoot: React.FC = () => (
       fps={GULBI03_FPS}
       durationInFrames={Math.round(GULBI03_DURATION * GULBI03_FPS)}
     />
+    <Still id="Gulbi03ThumbA" component={Gulbi03Thumb} width={1280} height={720} defaultProps={{ bg: "gulbi/thumb_door.png" }} />
+    <Still id="Gulbi03ThumbB" component={Gulbi03Thumb} width={1280} height={720} defaultProps={{ bg: "gulbi/thumb_alley.png" }} />
     <Composition id="ParallaxDemo" component={ParallaxDemo} width={1920} height={1080} fps={30} durationInFrames={150} />
     <Composition id="Boss3DHero" component={Boss3DHero} width={1920} height={1080} fps={30} durationInFrames={30} />
     <Composition id="Ep002Thumb3D" component={Ep002Thumb3D} width={1280} height={720} fps={30} durationInFrames={30} />

@@ -13,3 +13,5 @@ gulbi/**/*.mp3
 gulbi/**/*.mkv
 gulbi/ep3/pieces/
 gulbi/ep3v2/anim_list.txt
+gulbi/**/*.jpg
+!gulbi/ep3v2/ep3v2_storyboard.jpg
