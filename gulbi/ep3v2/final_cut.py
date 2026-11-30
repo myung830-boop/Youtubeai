@@ -13,12 +13,15 @@ SEQ = [
     ("seg/S01.mp4", 0, None, X),
     ("seg/S02.mp4", 0, 8.7, X),        # 계단참에 옆으로 선 부분(배가 보임) 제외
     ("seg/S03.mp4", 2.4, None, X),     # 같은 이유로 앞 2.4초 제외
-    ("seg/S04.mp4", 0, None, X),
-    ("../ep3/E.mp4", 0, None, X),
-    ("seg/S06.mp4", 0, None, X),
-    ("../ep3/F.mp4", 0, 9.0, CUT),     # 연석 앞 → 경적에 깜짝 (원래 컷)
-    ("../ep3/F.mp4", 9.0, 13.0, 0.5),  # 사람들 다리 사이에서 신호 기다리며 올려다봄 → 걷기 시작은 디졸브로
-    ("../ep3/F.mp4", 13.0, None, X),
+    # 꽃 냄새 맡는 옆모습: 배 아래가 보여서 머리·꽃 쪽으로 천천히 확대 (여자아이 표현)
+    ("seg/S04.mp4", 0, None, X, [(0, 1, 960, 540), (6.2, 1, 960, 540), (7.0, 1.5, 700, 420)]),
+    ("../ep3/E.mp4", 0, None, X, [(0, 1.5, 700, 420), (3.83, 1.5, 700, 420), (3.84, 1, 960, 540)]),
+    # 연석 앞 옆모습: 같은 이유로 머리·도로 쪽 확대
+    ("seg/S06.mp4", 0, None, X, [(0, 1, 960, 540), (2.6, 1, 960, 540), (3.4, 1.8, 640, 300)]),
+    ("../ep3/F.mp4", 0, 5.36, CUT, [(0, 1.8, 640, 300)]),   # 연석 앞 (원본 컷 5.36에서 끊음)
+    ("../ep3/F.mp4", 5.36, 8.8, CUT),  # 경적에 깜짝 클로즈업
+    ("../ep3/F.mp4", 8.8, 12.88, 0.5), # 사람들 다리 사이에서 신호 기다리며 올려다봄 → 걷기 시작은 디졸브로
+    ("../ep3/F.mp4", 12.88, None, X),
     ("seg/S08.mp4", 2.9, None, X),     # 횡단보도 옆모습(배가 보임) 제외, 뒤쪽 비스듬한 각도부터
     ("seg/S09.mp4", 0, 1.0, X),        # 잔디밭을 바라보는 부분
     ("seg/S09.mp4", 5.1, None, X),     # 옆으로 달리는 부분·건너뛰는 컷 제외, 정면으로 걸어오는 부분부터
@@ -48,12 +51,30 @@ def lufs(f, ss=0, to=None):
         return -45.0
 
 
+def interp(keys, k):
+    """구간별 직선 보간 식 (t = 클립 안 시간)"""
+    e = str(keys[-1][k])
+    for (t0, *a), (t1, *b) in reversed(list(zip(keys, keys[1:]))):
+        v0, v1 = a[k - 1], b[k - 1]
+        seg = f"({v0}+({v1}-{v0})*(t-{t0})/{max(t1 - t0, 1e-3)})"
+        e = f"if(lt(t,{t1}),{seg},{e})"
+    return f"if(lt(t,{keys[0][0]}),{keys[0][k]},{e})"
+
+
+def zoom_filter(keys):
+    """머리 쪽으로 확대: 4K로 키운 뒤 확대·이동해서 흔들림을 줄인다"""
+    keys = [(t, z, cx * 2, cy * 2) for t, z, cx, cy in keys]
+    z, cx, cy = (interp(keys, k).replace("t", "(in/%d)" % FPS).replace("if(l(in/%d)" % FPS, "if(lt") for k in (1, 2, 3))
+    return (f"scale=3840:2160,zoompan=z='{z}':x='clip({cx}-iw/zoom/2,0,iw-iw/zoom)':"
+            f"y='clip({cy}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=1920x1080:fps={FPS},")
+
+
 inputs, fc, items = [], [], []
-for i, (f, ss, to, xd) in enumerate(SEQ):
+for i, (f, ss, to, xd, *zk) in enumerate(SEQ):
     to = to if to is not None else dur(f)
     g = max(-10, min(4, -33 - lufs(f, ss, to)))     # 효과음은 배경처럼 작게
     inputs += ["-i", f]
-    fc.append(f"[{i}:v]trim={ss}:{to},setpts=PTS-STARTPTS,scale=1920:1080,fps={FPS},format=yuv420p,setsar=1,settb=AVTB[v{i}]")
+    fc.append(f"[{i}:v]trim={ss}:{to},setpts=PTS-STARTPTS,fps={FPS},{zoom_filter(zk[0]) if zk else ''}scale=1920:1080,format=yuv420p,setsar=1,settb=AVTB[v{i}]")
     fc.append(f"[{i}:a]atrim={ss}:{to},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g:.2f}dB[a{i}]")
     items.append((to - ss, xd))
 vp, ap, acc = "v0", "a0", items[0][0]
