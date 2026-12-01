@@ -4,8 +4,9 @@ part1: 1~720프레임 3칸마다, part2~4: 4칸마다 렌더 → 실제 속도�
 gulbi/ep03/previz/ 에서 실행: python3 -I stitch.py
 """
 import subprocess
-PARTS = [("part1.mp4", 3), ("part2.mp4", 4), ("part3.mp4", 4), ("part4.mp4", 4)]
-STARTS = [0,5,10,15,20,25,30,35,40,45,49,53,57,61,66,71,75,80,85,90,95,100,104,108,112,116]
+PARTS = [(f, 4) for f in ("flow1.mp4", "flow2.mp4", "flow3.mp4", "flow4.mp4")]
+STARTS = [0, 15, 30, 45, 61, 75, 90, 104]
+NAMES = ["A", "B", "C", "D", "E", "F", "G", "H"]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 inputs, fc = [], []
 for i, (f, step) in enumerate(PARTS):
@@ -15,8 +16,8 @@ fc.append("".join(f"[p{i}]" for i in range(len(PARTS))) + f"concat=n={len(PARTS)
 lab = []
 for k, s in enumerate(STARTS):
     e = STARTS[k + 1] if k + 1 < len(STARTS) else 120
-    lab.append(f"drawtext=fontfile={FONT}:text='CUT {k+1:02d}':x=12:y=10:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5:enable='between(t,{s},{e - 0.001})'")
+    lab.append(f"drawtext=fontfile={FONT}:text={NAMES[k]}:x=12:y=10:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5:enable='between(t,{s},{e - 0.001})'")
 fc.append("[cat]" + ",".join(lab) + ",scale=960:540:flags=neighbor,fade=t=out:st=118.5:d=1.5[v]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]",
                 "-t", "120", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                "gulbi_ep03_previz.mp4"], check=True)
+                "gulbi_ep03_previz_v2.mp4"], check=True)
