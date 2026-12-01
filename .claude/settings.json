@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Higgsfield__scene_builder_3d_create_project",
+      "mcp__Higgsfield__scene_builder_3d_get_project",
+      "mcp__Higgsfield__scene_builder_3d_list_projects",
+      "mcp__Higgsfield__scene_builder_3d_query_python",
+      "mcp__Higgsfield__scene_builder_3d_run_python",
+      "mcp__Higgsfield__scene_builder_3d_get_operation",
+      "mcp__Higgsfield__scene_builder_3d_get_artifact",
+      "mcp__Higgsfield__scene_builder_3d_get_blend",
+      "mcp__Higgsfield__scene_builder_3d_get_glb",
+      "mcp__Higgsfield__scene_builder_3d_show_scene",
+      "mcp__Higgsfield__scene_builder_3d_search_assets",
+      "mcp__Higgsfield__scene_builder_3d_import_asset",
+      "mcp__Higgsfield__scene_builder_3d_list_generations",
+      "mcp__Higgsfield__scene_builder_3d_get_generation",
+      "mcp__Higgsfield__get_preset_instructions",
+      "mcp__Higgsfield__models_explore",
+      "mcp__Higgsfield__balance",
+      "mcp__Higgsfield__jobs_wait",
+      "mcp__Higgsfield__show_generation_by_ids",
+      "mcp__Higgsfield__media_upload",
+      "mcp__Higgsfield__media_confirm",
+      "mcp__Higgsfield__estimate_video_cost",
+      "mcp__Higgsfield__estimate_image_cost",
+      "mcp__Higgsfield__estimate_audio_cost",
+      "mcp__Higgsfield__get_preferences"
+    ]
+  }
+}
