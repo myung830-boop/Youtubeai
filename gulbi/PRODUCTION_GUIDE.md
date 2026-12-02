@@ -26,6 +26,7 @@
 | 12 | **배경은 실제처럼.** 엽서 같은 풍경(언덕 위 나무 한 그루, 파란 하늘) 금지. 사장님 실제 사진을 바탕으로 | 3편 |
 | 13 | 화면 비율 **16:9**, 영상 모델 **MAGI-2** (10초 25크레딧) | 1편, EP03 |
 | 14 | 마음에 들었던 화면: 낙엽 골목, 횡단보도, 고양이, **클로즈업**, 곁눈질 마무리 → 이런 질감을 기준으로 | 3편, EP03 |
+| 17 | **굴비 얼굴은 사장님이 고른 얼굴(EP03 6번 1차 시험 9.8초)에 맞춘다** → §1 | EP03 |
 | 16 | **목표는 실사.** 실제 우리 집 강아지를 휴대폰으로 찍은 것처럼 보여야 한다. AI스러운 표정·움직임(과장된 곁눈질, 튀어나온 눈, 사람 같은 표정, 몸이 꺾이거나 녹는 동작, 과한 속도감·흔들림)은 쓰지 않는다 → §3-1 | EP03 |
 | 15 | **블렌더는 쓰지 않는다.** 배치는 기획서의 장소 목록·배치표와 장면 사진 점검으로 맞춘다 | EP03 |
 
@@ -43,6 +44,11 @@
   | IMG_5320 | 엉덩이 갈색 무늬, 흰 꼬리 끝 | 21b1f324-57cd-414c-a7fb-1083c3f44afd | **82beb70b-5a7a-4fec-a3bc-2c753c61fd7a** |
   | IMG_5319 | 등 검은 무늬 | 2b22a4ef-2880-4747-870b-aa6e16eec3c2 | **c41ac7dc-c347-4067-b66a-14a35d23e6cd** |
   | IMG_5317 | 옆얼굴, 다리 갈색 점 | 95d010ed-5f3d-4dd7-9cac-2f2d0ca7a7f1 | **a8b28fd5-0b2c-4770-aacf-9afc3b851eb9** |
+- **사장님이 고른 얼굴 (가장 비슷한 얼굴, 2026-12-02)**: EP03 6번 1차 시험 영상(`ep03/seg/s06_ref.mp4`, job abf1d259) 9.8초 정면 얼굴
+  - 힉스필드 media **580307a0-a403-4948-af5e-5ac6caabbfeb**, 파일 `gulbi/ref/gulbi_face_best_ep03.png`
+  - 특징: 갈색 머리 가운데 **가는 흰 줄이 이마 위까지 올라감**, 진한 아이라인 같은 눈테, 처진 눈, 흰 주둥이
+  - 쓰는 법: 얼굴이 크게 나오는 장면(정면·클로즈업)에서 **실제 사진 5장 + 이 얼굴(6번)** 을 함께 넣는다. 참고 사진 속 AI 얼굴은 영상이 강하게 따라가므로(EP03 시험), 원하는 얼굴인 이 사진만 넣고 다른 AI 굴비 그림은 넣지 않는다. 프롬프트에 `a narrow white blaze running up to the top of her forehead` 추가
+  - 장면 사진(배경)은 계속 굴비 없이 만든다
 - **영상에는 굴비만 오린 사진(흰 배경, 2026-12-02 배경 제거)을 넣는다.** 원본 사진의 집 배경이 영상에 섞여 나온다 (1편 3번 장면의 검은 리본 쿠션 = IMG_5321 배경)
 - 굴비 고정 문구 (모든 프롬프트 맨 앞, 바꾸지 않음):
   `Gulbi, the exact same adult female beagle (she/her) shown in reference images 1-5, a real dog: smooth tan-brown head, long soft brown ears, a narrow white blaze, a clean white muzzle, gentle drooping eyes with dark eyeliner-like rims, black saddle with brown hip patches, white chest and white legs, white-tipped tail. Copy her face exactly from images 1-5. No collar, no harness, no leash.`
