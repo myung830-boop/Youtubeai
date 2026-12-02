@@ -5,6 +5,8 @@ gulbi/ep03/thumb/ 에서 실행: python3 -I make_thumb_tunnel.py
 - src_tunnel_cat.png: 같은 장면 약 1.2초의 검은 고양이를 EDSR 2배 확대 후 배경 제거 (같은 터널 빛이라 합성이 자연스러움)
 - 배치: 굴비 가운데 왼쪽, 고양이 오른쪽 앞 (제작 기준 좌우 배치)
 """
+import os
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
@@ -17,7 +19,10 @@ def font(w, s):
     return ImageFont.truetype(F + w + ".otf", int(s * K))
 
 
-base = Image.open("src_tunnel_gulbi.png").convert("RGB").crop((160, 0, 1760, 900)).resize((W, H), Image.LANCZOS)
+if os.path.exists("base_tunnel_realface.png"):   # face_real.py: 굴비 얼굴을 실제 사진(IMG_5321)으로 바꾼 바탕
+    base = Image.open("base_tunnel_realface.png").convert("RGB")
+else:
+    base = Image.open("src_tunnel_gulbi.png").convert("RGB").crop((160, 0, 1760, 900)).resize((W, H), Image.LANCZOS)
 base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
 cat = Image.open("src_tunnel_cat.png").convert("RGBA")
