@@ -37,12 +37,12 @@
 - 기준 사진 5장 (힉스필드 media ID, 등록 요소 `@gulbi`에도 연결됨):
   | 사진 | 보이는 것 | 원본 ID | 굴비만 오린 사진 ID |
   |---|---|---|---|
-  | IMG_5321 | 정면 얼굴, 흰 줄무늬 | 8872c775-749b-4f3c-8dc9-4c104a279c2e | (만들 예정) |
-  | IMG_5322 | 흘겨보는 눈, 눈가 | 3c693f8b-a9b7-46b2-a706-1360c7ee2ee4 | (만들 예정) |
-  | IMG_5320 | 엉덩이 갈색 무늬, 흰 꼬리 끝 | 21b1f324-57cd-414c-a7fb-1083c3f44afd | (만들 예정) |
-  | IMG_5319 | 등 검은 무늬 | 2b22a4ef-2880-4747-870b-aa6e16eec3c2 | (만들 예정) |
-  | IMG_5317 | 옆얼굴, 다리 갈색 점 | 95d010ed-5f3d-4dd7-9cac-2f2d0ca7a7f1 | (만들 예정) |
-- **영상에는 굴비만 오린 사진을 넣는다.** 원본 사진의 집 배경이 영상에 섞여 나온다 (1편 3번 장면의 검은 리본 쿠션 = IMG_5321 배경)
+  | IMG_5321 | 정면 얼굴, 흰 줄무늬 | 8872c775-749b-4f3c-8dc9-4c104a279c2e | **408cda30-5f59-47cc-9cea-842e028854a6** |
+  | IMG_5322 | 흘겨보는 눈, 눈가 | 3c693f8b-a9b7-46b2-a706-1360c7ee2ee4 | **5ab1b916-cf1b-4aa3-8fa8-365206b5025f** |
+  | IMG_5320 | 엉덩이 갈색 무늬, 흰 꼬리 끝 | 21b1f324-57cd-414c-a7fb-1083c3f44afd | **82beb70b-5a7a-4fec-a3bc-2c753c61fd7a** |
+  | IMG_5319 | 등 검은 무늬 | 2b22a4ef-2880-4747-870b-aa6e16eec3c2 | **c41ac7dc-c347-4067-b66a-14a35d23e6cd** |
+  | IMG_5317 | 옆얼굴, 다리 갈색 점 | 95d010ed-5f3d-4dd7-9cac-2f2d0ca7a7f1 | **a8b28fd5-0b2c-4770-aacf-9afc3b851eb9** |
+- **영상에는 굴비만 오린 사진(흰 배경, 2026-12-02 배경 제거)을 넣는다.** 원본 사진의 집 배경이 영상에 섞여 나온다 (1편 3번 장면의 검은 리본 쿠션 = IMG_5321 배경)
 - 굴비 고정 문구 (모든 프롬프트 맨 앞, 바꾸지 않음):
   `Gulbi, the exact same adult female beagle (she/her) from reference images 1-5: tan-brown head, long soft brown ears, narrow white blaze, white muzzle with faint freckles and some gray hairs, drooping eyes with dark eyeliner-like rims, black saddle with brown hip patches, white chest and legs with small brown freckles, white-tipped tail. No collar, no harness, no leash.`
 - 실제 굴비는 얼굴이 하얗고 순한 나이 든 느낌 → AI가 갈색을 진하게·어리게 그리는 경향이 있으면 편집에서 채도를 살짝 낮춘다
