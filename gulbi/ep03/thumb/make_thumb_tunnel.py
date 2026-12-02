@@ -23,34 +23,38 @@ def font(w, s):
 # 사용: python3 -I make_thumb_tunnel.py [바탕 파일] [저장 이름 뒤에 붙일 말]
 BASE = sys.argv[1] if len(sys.argv) > 1 else "base_tunnel_realface.png"
 SUF = sys.argv[2] if len(sys.argv) > 2 else ""
+NOCAT = len(sys.argv) > 3 and sys.argv[3] == "nocat"   # 고양이가 이미 그려진 바탕(AI로 다시 그린 그림)
 if os.path.exists(BASE):   # face_real.py: 굴비 얼굴을 바꾼 바탕 (1920x1080)
     base = Image.open(BASE).convert("RGB")
 else:
     base = Image.open("src_tunnel_gulbi.png").convert("RGB").crop((160, 0, 1760, 900)).resize((W, H), Image.LANCZOS)
 base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
-cat = Image.open("src_tunnel_cat.png").convert("RGBA")
-cat = cat.crop(cat.getbbox())
-ch = 700
-cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)
-cx, cy = 1385, H - 20 - ch
-# 그림자 (발 아래)
-sh = Image.new("L", (W, H))
-ImageDraw.Draw(sh).ellipse((cx + 20, cy + ch - 40, cx + cat.width - 10, cy + ch + 25), fill=150)
-sh = sh.filter(ImageFilter.GaussianBlur(22))
-base = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), base, sh)
-# 주변 밝기에 맞춤: 고양이 자리의 배경 평균 밝기와 비교해 살짝 어둡게
-bg_mean = np.asarray(base.crop((cx, cy, cx + cat.width, cy + ch)).convert("L")).mean()
-rgb = cat.convert("RGB")
-cat_mean = np.asarray(rgb.convert("L"))[np.asarray(cat.split()[3]) > 128].mean()
-rgb = ImageEnhance.Brightness(rgb).enhance(min(1.0, 0.9 + 0.1 * bg_mean / max(cat_mean, 1)))
-alpha = cat.split()[3].filter(ImageFilter.GaussianBlur(1.2))
-base.paste(rgb, (cx, cy), alpha)
+if not NOCAT:
+    cat = Image.open("src_tunnel_cat.png").convert("RGBA")
+    cat = cat.crop(cat.getbbox())
+    ch = 700
+    cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)
+    cx, cy = 1385, H - 20 - ch
+    # 그림자 (발 아래)
+    sh = Image.new("L", (W, H))
+    ImageDraw.Draw(sh).ellipse((cx + 20, cy + ch - 40, cx + cat.width - 10, cy + ch + 25), fill=150)
+    sh = sh.filter(ImageFilter.GaussianBlur(22))
+    base = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), base, sh)
+    # 주변 밝기에 맞춤: 고양이 자리의 배경 평균 밝기와 비교해 살짝 어둡게
+    bg_mean = np.asarray(base.crop((cx, cy, cx + cat.width, cy + ch)).convert("L")).mean()
+    rgb = cat.convert("RGB")
+    cat_mean = np.asarray(rgb.convert("L"))[np.asarray(cat.split()[3]) > 128].mean()
+    rgb = ImageEnhance.Brightness(rgb).enhance(min(1.0, 0.9 + 0.1 * bg_mean / max(cat_mean, 1)))
+    alpha = cat.split()[3].filter(ImageFilter.GaussianBlur(1.2))
+    base.paste(rgb, (cx, cy), alpha)
 
 # 전체 톤 통일: 옅은 입자 + 대비
 arr = np.asarray(base).astype(np.int16)
 arr = np.clip(arr + np.random.default_rng(830).normal(0, 3, arr.shape), 0, 255).astype(np.uint8)
 im = ImageEnhance.Contrast(Image.fromarray(arr)).enhance(1.05)
+
+im.save(f"notext_tunnel{SUF}.png")   # 글자 없는 바탕 (AI 다시 그리기 참고용)
 
 # 위쪽 그라데이션
 m = Image.new("L", (W, H))
