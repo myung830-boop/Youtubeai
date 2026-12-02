@@ -6,6 +6,7 @@ gulbi/ep03/thumb/ 에서 실행: python3 -I make_thumb_tunnel.py
 - 배치: 굴비 가운데 왼쪽, 고양이 오른쪽 앞 (제작 기준 좌우 배치)
 """
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -19,8 +20,11 @@ def font(w, s):
     return ImageFont.truetype(F + w + ".otf", int(s * K))
 
 
-if os.path.exists("base_tunnel_realface.png"):   # face_real.py: 굴비 얼굴을 실제 사진(IMG_5321)으로 바꾼 바탕
-    base = Image.open("base_tunnel_realface.png").convert("RGB")
+# 사용: python3 -I make_thumb_tunnel.py [바탕 파일] [저장 이름 뒤에 붙일 말]
+BASE = sys.argv[1] if len(sys.argv) > 1 else "base_tunnel_realface.png"
+SUF = sys.argv[2] if len(sys.argv) > 2 else ""
+if os.path.exists(BASE):   # face_real.py: 굴비 얼굴을 바꾼 바탕 (1920x1080)
+    base = Image.open(BASE).convert("RGB")
 else:
     base = Image.open("src_tunnel_gulbi.png").convert("RGB").crop((160, 0, 1760, 900)).resize((W, H), Image.LANCZOS)
 base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
@@ -73,6 +77,6 @@ d.rounded_rectangle((bx + 6 * K, by + 6 * K, bx + bw + 6 * K, by + bh + 6 * K), 
 d.rounded_rectangle((bx, by, bx + bw, by + bh), int(12 * K), fill=RED)
 d.text((bx + 28 * K, by + 12 * K), band, font=fb, fill=(255, 255, 255))
 
-im.save("gulbi_ep03_thumb_tunnel_1920.jpg", quality=95, subsampling=0)
-im.resize((1280, 720), Image.LANCZOS).save("gulbi_ep03_thumb_tunnel.jpg", quality=95, subsampling=0)
+im.save(f"gulbi_ep03_thumb_tunnel{SUF}_1920.jpg", quality=95, subsampling=0)
+im.resize((1280, 720), Image.LANCZOS).save(f"gulbi_ep03_thumb_tunnel{SUF}.jpg", quality=95, subsampling=0)
 print("ok")
