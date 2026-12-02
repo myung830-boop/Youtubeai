@@ -44,7 +44,7 @@
   | IMG_5317 | 옆얼굴, 다리 갈색 점 | 95d010ed-5f3d-4dd7-9cac-2f2d0ca7a7f1 | **a8b28fd5-0b2c-4770-aacf-9afc3b851eb9** |
 - **영상에는 굴비만 오린 사진(흰 배경, 2026-12-02 배경 제거)을 넣는다.** 원본 사진의 집 배경이 영상에 섞여 나온다 (1편 3번 장면의 검은 리본 쿠션 = IMG_5321 배경)
 - 굴비 고정 문구 (모든 프롬프트 맨 앞, 바꾸지 않음):
-  `Gulbi, the exact same adult female beagle (she/her) from reference images 1-5: tan-brown head, long soft brown ears, narrow white blaze, white muzzle with faint freckles and some gray hairs, drooping eyes with dark eyeliner-like rims, black saddle with brown hip patches, white chest and legs with small brown freckles, white-tipped tail. No collar, no harness, no leash.`
+  `Gulbi, the exact same adult female beagle (she/her) shown in reference images 1-5, a real dog: smooth tan-brown head, long soft brown ears, a narrow white blaze, a clean white muzzle, gentle drooping eyes with dark eyeliner-like rims, black saddle with brown hip patches, white chest and white legs, white-tipped tail. Copy her face exactly from images 1-5. No collar, no harness, no leash.`
 - 실제 굴비는 얼굴이 하얗고 순한 나이 든 느낌 → AI가 갈색을 진하게·어리게 그리는 경향이 있으면 편집에서 채도를 살짝 낮춘다
 - **여자아이 표현을 지키는 방법 = 카메라 각도와 동작**
   - 옆모습으로 걷거나 달리는 장면, **몸을 돌리거나 빙글 도는 동작**은 넣지 않는다 (EP03 2번: `circles once` → 수컷 특징 생김)
@@ -104,7 +104,7 @@ AI 영상 모델은 앞 장면에서 카메라가 어디 있었는지 기억하�
 | 단계 | 내용 | 크레딧 |
 |---|---|---|
 | 1. 기획 ✔ | 챗GPT(`CHATGPT_STORY_TEMPLATE.md`)로 장면 표 + **배치표** | 0 |
-| 2. 장면 사진 ✔ | GPT Image 2.6: 굴비 사진 5장 + 장소 배경 사진 + 프롬프트(배치표의 좌우·크기·카메라 높이) → 실사 장면 사진. **앞뒤 장면 사진을 나란히 놓고 좌우·빛·배경 점검** → 음악과 이은 미리보기 | 장당 2 |
+| 2. 장면 사진 ✔ | GPT Image 2.6: 장소 배경 사진 + 다른 동물 사진 + 프롬프트(카메라 높이·다른 동물 위치) → **굴비 없는** 실사 장면 사진. 굴비 자리는 비워 둔다. **앞뒤 장면 사진을 나란히 놓고 좌우·빛·배경 점검** → 음악과 이은 미리보기 | 장당 2 |
 | 3. 영상 생성 | MAGI-2 **참고 사진만** (§8 참고 사진 꾸러미). 시작 화면·끝 화면은 쓰지 않는다 | 10초 25 |
 | 4. 생성 후 점검 | §10 체크리스트 (컷·멈춤·얼굴·여자아이·좌우) → 틀린 장면만 다시 | 0 |
 | 5. 거친 편집본 ✔ | 멈춘 부분 자르기 + 컷만 (글자·효과 없음) | 0 |
@@ -123,10 +123,13 @@ MAGI-2는 **시작 화면과 참고 사진을 같이 넣을 수 없다.** 시작
 | 순서 | 넣는 것 | 역할 |
 |---|---|---|
 | 1~5 | 굴비만 오린 사진 5장 | 얼굴·무늬 (항상 같은 5장, 같은 순서) |
-| 6 | 장면 사진 (2단계) | 위치·크기·좌우·카메라 높이 |
+| 6 | 장면 사진 (2단계) — **굴비 없이** 배경·다른 동물만 | 장소·카메라 높이·다른 동물 위치 |
 | 7 | 장소 배경 사진 (사람·동물 없는 세트 사진) | 같은 장소 장면끼리 배경·소품 통일 |
 | 8~10 | 다른 동물 사진 (고양이 등) | 그 동물 모습 |
 
+- **참고 사진에 AI가 그린 굴비를 넣지 않는다.** 넣으면 실제 사진 5장보다 그 얼굴을 따라간다 (EP03 6번 시험: 굴비 있는 장면 사진 → 얼룩 얼굴 / 굴비 없는 장면 사진 → 실제 굴비에 가까움). 굴비 위치·크기는 프롬프트 글로 적는다
+- 장면 사진은 처음부터 굴비 없이 만든다. 만든 사진에서 굴비를 지우면 자국이 영상에 나온다
+- 굴비 묘사에 freckles(주근깨) 같은 얼룩 표현을 쓰지 않는다 → `clean white muzzle, smooth tan-brown head`
 - 프롬프트에 역할을 글로 적는다: `Images 1-5: Gulbi's identity only (face, markings). Image 6: layout and camera only — Gulbi on the LEFT facing right, the cat on the RIGHT. Image 7: location only. Image 8: the black cat's look.`
 - 앞 영상의 마지막 화면을 다음 장면의 시작 화면으로 쓰지 않는다 (얼굴 변화가 쌓임). 배치를 이어야 하면 참고 사진 6번 자리에만 넣는다
 - 첫 화면이 장면 사진과 똑같지 않을 수 있다 → 구도가 바뀌는 컷으로 이어서 문제 없게
