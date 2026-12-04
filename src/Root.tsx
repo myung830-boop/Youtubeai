@@ -108,8 +108,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep003" component={Ep003Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep003/voice.mp3", srt: "ep003/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp003} />
 
     {/* 슈크림 특집 '명품 신발 도감': public/shoe01/voice.mp3 + voice.srt (녹음 받으면 audio에 "shoe01/voice.mp3") */}
-    <Composition id="Shoe01" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3" }} calculateMetadata={calcShoe01} />
-    <Composition id="Shoe01Sample" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3", endSec: 49.5 }} calculateMetadata={calcShoe01} />
+    <Composition id="Shoe01" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/dex-groove.mp3", look: "pop" }} calculateMetadata={calcShoe01} />
+    <Composition id="Shoe01Sample" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/dex-groove.mp3", endSec: 49.5, look: "pop" }} calculateMetadata={calcShoe01} />
+    <Composition id="Shoe01SampleV02" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3", endSec: 49.5, look: "dark" }} calculateMetadata={calcShoe01} />
 
     {/* 실험 #001 스토리보드 장면 */}
     {Object.entries(EP001_SCENES).map(([k, C]) => (

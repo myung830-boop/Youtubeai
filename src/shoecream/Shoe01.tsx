@@ -5,6 +5,7 @@ import { noise } from "../motion/core";
 import { loadFonts } from "../styles/fonts";
 import { Callout, CollectStamp, CueCtx, DexBoard, DexHeader, Magnifier, Product, ScCaption, SourceTag, Studio, fadeIO, lerp, loadSerif, useCueSec, useSince, useWordSec } from "./kit";
 import { sc, scFont } from "./theme";
+import { BodyPop } from "./Shoe01Pop";
 
 loadFonts();
 loadSerif();
@@ -14,7 +15,7 @@ loadSerif();
  * 녹음 public/shoe01/voice.mp3 + 자막 voice.srt. 장면은 자막 '시작 문구'로 자동 배치.
  * Shoe01Sample = 앞 49.5초 시안 (오프닝 + M01 마르지엘라).
  */
-export type Shoe01Props = { srt: string; audio?: string; bgm?: string; cues?: Cue[]; endSec?: number };
+export type Shoe01Props = { srt: string; audio?: string; bgm?: string; cues?: Cue[]; endSec?: number; look?: "dark" | "pop" };
 
 const FPS = 30;
 const REF = "shoe01/ref";
@@ -448,12 +449,12 @@ const Body: React.FC<{ endSec: number }> = ({ endSec }) => {
   );
 };
 
-export const Shoe01Video: React.FC<Shoe01Props> = ({ audio, bgm, cues = [], endSec = 9999 }) => {
+export const Shoe01Video: React.FC<Shoe01Props> = ({ audio, bgm, cues = [], endSec = 9999, look = "pop" }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const total = durationInFrames / fps;
   return (
     <CueCtx.Provider value={cues}>
-      <Body endSec={Math.min(endSec, total)} />
+      {look === "pop" ? <BodyPop endSec={Math.min(endSec, total)} /> : <Body endSec={Math.min(endSec, total)} />}
       {audio && <Audio src={staticFile(audio)} volume={(f) => Math.min(1, Math.max(0, (total - f / fps) / 0.55))} />}
       {bgm && (
         <Audio
@@ -462,7 +463,7 @@ export const Shoe01Video: React.FC<Shoe01Props> = ({ audio, bgm, cues = [], endS
           volume={(f) => {
             const t = f / fps;
             const speaking = cues.some((c) => t >= c.start - 0.3 && t <= c.end + 0.3);
-            return (speaking ? 0.09 : 0.16) * Math.min(1, t / 1.2) * Math.min(1, Math.max(0, (total - t) / 1.2));
+            return (speaking ? 0.1 : 0.2) * Math.min(1, t / 1.2) * Math.min(1, Math.max(0, (total - t) / 1.2));
           }}
         />
       )}
