@@ -3,13 +3,13 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-const FONT = '"Pretendard", "Apple SD Gothic Neo", sans-serif';
-const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const S = (s: number) => Math.round(s * 30);
-const A = (p: string) => staticFile(`shoecream-sp01/${p}`);
+export const FONT = '"Pretendard", "Apple SD Gothic Neo", sans-serif';
+export const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const S = (s: number) => Math.round(s * 30);
+export const A = (p: string) => staticFile(`shoecream-sp01/${p}`);
 
 // 콘티용 임시 브랜드 포인트색 (공식 색 확인 전)
-const BRANDS = [
+export const BRANDS = [
   { name: "NIKE", model: "Alphafly 4", color: "#ff5f1f" },
   { name: "adidas", model: "Adios Pro 5", color: "#2f6bff" },
   { name: "ASICS", model: "Metaspeed Sky · Edge Tokyo", color: "#00a0dc" },
@@ -19,7 +19,7 @@ const BRANDS = [
 ];
 
 // 내레이션 (voice_first30.srt 와 같은 시간)
-const SUBS: Array<[number, number, string]> = [
+export const SUBS: Array<[number, number, string]> = [
   [2.6, 4.58, "나이키, 아디다스,"],
   [4.75, 9.71, "아식스, 호카. 요즘 마라톤 러너들이 주목하는 러닝화들입니다."],
   [10.15, 13.71, "그런데 같은 러닝화인데, 무엇이 이렇게 다른 걸까요?"],
@@ -29,11 +29,11 @@ const SUBS: Array<[number, number, string]> = [
 ];
 
 // ── 공통 부품
-const UPPER = "M8,-50 C-2,-90 10,-118 40,-124 L72,-112 C110,-140 170,-134 210,-112 C270,-86 340,-74 388,-52 C396,-48 394,-44 388,-44 Z";
-const MID = "M4,-50 C120,-44 300,-40 392,-44 C404,-30 398,-14 372,-8 C300,0 140,6 40,4 C14,2 0,-20 4,-50 Z";
-const SOLE_TOP = "M0,0 C0,-48 60,-62 140,-56 C220,-50 300,-78 372,-62 C414,-50 414,50 372,62 C300,78 220,50 140,56 C60,62 0,48 0,0Z";
+export const UPPER = "M8,-50 C-2,-90 10,-118 40,-124 L72,-112 C110,-140 170,-134 210,-112 C270,-86 340,-74 388,-52 C396,-48 394,-44 388,-44 Z";
+export const MID = "M4,-50 C120,-44 300,-40 392,-44 C404,-30 398,-14 372,-8 C300,0 140,6 40,4 C14,2 0,-20 4,-50 Z";
+export const SOLE_TOP = "M0,0 C0,-48 60,-62 140,-56 C220,-50 300,-78 372,-62 C414,-50 414,50 372,62 C300,78 220,50 140,56 C60,62 0,48 0,0Z";
 
-const Shoe: React.FC<{ w: number; accent?: string; dark?: boolean; dirt?: boolean; rim?: string }> = ({ w, accent, dark, dirt, rim }) => {
+export const Shoe: React.FC<{ w: number; accent?: string; dark?: boolean; dirt?: boolean; rim?: string }> = ({ w, accent, dark, dirt, rim }) => {
   const id = React.useId().replace(/:/g, "");
   return (
     <svg width={w} height={w * 0.42} viewBox="-12 -140 424 176" style={{ overflow: "visible" }}>
@@ -61,19 +61,20 @@ const Shoe: React.FC<{ w: number; accent?: string; dark?: boolean; dirt?: boolea
   );
 };
 
-const TempTag: React.FC<{ kind: "실물 촬영" | "AI 영상" | "경기 사진"; text: string }> = ({ kind, text }) => (
+const TAGC: Record<string, string> = { "실물 촬영": "#2a7bd4", "AI 영상": "#d96a00", "경기 사진": "#7a3cc4", "아카이브 사진": "#8a6a3a", "자료 이미지": "#3a8a6a" };
+export const TempTag: React.FC<{ kind: string; text: string }> = ({ kind, text }) => (
   <div style={{ position: "absolute", top: 34, right: 40, display: "flex", gap: 12, alignItems: "center", padding: "10px 18px", borderRadius: 12, background: "rgba(0,0,0,0.55)", border: "2px dashed rgba(255,255,255,0.55)", fontFamily: FONT, color: "#fff" }}>
-    <span style={{ background: kind === "AI 영상" ? "#d96a00" : kind === "경기 사진" ? "#7a3cc4" : "#2a7bd4", borderRadius: 6, padding: "3px 10px", fontWeight: 800, fontSize: 22 }}>임시 · {kind} 자리</span>
+    <span style={{ background: TAGC[kind] ?? "#2a7bd4", borderRadius: 6, padding: "3px 10px", fontWeight: 800, fontSize: 22 }}>임시 · {kind} 자리</span>
     <span style={{ fontWeight: 600, fontSize: 22, opacity: 0.92 }}>{text}</span>
   </div>
 );
 
-const Vignette: React.FC<{ k?: number }> = ({ k = 0.55 }) => (
+export const Vignette: React.FC<{ k?: number }> = ({ k = 0.55 }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,${k}) 100%)`, pointerEvents: "none" }} />
 );
 
 // ── 컷 01-A: 썸네일 → 신발 사이로 파고듦 (0~2.5초)
-const ThumbDive: React.FC = () => {
+export const ThumbDive: React.FC = () => {
   const f = useCurrentFrame();
   const s = interpolate(f, [0, 75], [1, 2.1], { ...cl, easing: Easing.in(Easing.cubic) });
   const ty = interpolate(f, [0, 75], [0, -60], { ...cl, easing: Easing.in(Easing.quad) });
@@ -91,7 +92,7 @@ const ThumbDive: React.FC = () => {
 
 // ── 컷 01-B: 지면 높이 로우앵글 — 달리는 발 (AI 영상 자리, 2.5~5초)
 const vtime = (f: number) => (f < 6 ? f : f < 18 ? 6 + (f - 6) * 0.25 : 9 + (f - 18)); // 착지 순간 0.4초 슬로모션
-const RunLow: React.FC = () => {
+export const RunLow: React.FC = () => {
   const f = useCurrentFrame();
   const vt = vtime(f);
   const scroll = vt * 70;
@@ -138,7 +139,7 @@ const RunLow: React.FC = () => {
 };
 
 // ── 컷 02: 6개 브랜드 교차편집 (0.8초씩)
-const BrandCard: React.FC<{ i: number }> = ({ i }) => {
+export const BrandCard: React.FC<{ i: number }> = ({ i }) => {
   const f = useCurrentFrame();
   const b = BRANDS[i];
   const band = interpolate(f, [0, 5], [-120, 0], { ...cl, easing: Easing.out(Easing.cubic) });
@@ -162,19 +163,19 @@ const BrandCard: React.FC<{ i: number }> = ({ i }) => {
 };
 
 // ── 컷 03: 4층 분해 + 45° 오비트
-const LAYERS = [
+export const LAYERS = [
   { name: "갑피", sub: "Upper", d: UPPER, fill: "url(#gU)", off: -250 },
   { name: "미드솔 폼", sub: "Midsole Foam", d: "M4,-50 C120,-44 300,-40 392,-44 C402,-36 400,-28 392,-24 C300,-20 140,-18 6,-22Z", fill: "url(#gM)", off: -90 },
   { name: "카본 플레이트", sub: "Carbon Plate", d: "M14,-14 C150,-8 280,-8 392,-26 L392,-18 C280,0 150,0 14,-6Z", fill: "url(#gP)", off: 50 },
   { name: "아웃솔", sub: "Outsole", d: "M30,0 C120,6 300,6 372,-6 C384,4 362,14 330,16 C240,20 100,18 40,14Z", fill: "#4a4e57", off: 190 },
 ];
-const Exploded: React.FC = () => {
+export const Exploded: React.FC<{ d?: number; icons?: boolean; orbit?: number }> = ({ d = 150, icons, orbit = 50 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const rotY = interpolate(f, [0, 150], [-28, 22], cl);
-  const rotX = interpolate(f, [0, 150], [8, 24], cl);
+  const rotY = interpolate(f, [0, d], [-28, -28 + orbit], cl);
+  const rotX = interpolate(f, [0, d], [8, 24], cl);
   const rise = interpolate(f, [0, 22], [80, 0], { ...cl, easing: Easing.out(Easing.cubic) });
-  const exitY = interpolate(f, [136, 150], [0, -1300], { ...cl, easing: Easing.in(Easing.cubic) });
+  const exitY = icons ? 0 : interpolate(f, [d - 14, d], [0, -1300], { ...cl, easing: Easing.in(Easing.cubic) });
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #1e232d 0%, #0a0b0e 70%)", overflow: "hidden", fontFamily: FONT }}>
       <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)", backgroundSize: "80px 80px", transform: "perspective(900px) rotateX(62deg) translateY(380px) scale(2)", transformOrigin: "center bottom", opacity: 0.8 }} />
@@ -197,6 +198,11 @@ const Exploded: React.FC = () => {
                   <path d={L.d} fill={L.fill} stroke={i === 2 ? "#9aa3b5" : "#8d95a3"} strokeWidth={1.6} />
                   {i === 0 && <path d="M110,-118 L150,-98 M140,-126 L178,-102 M172,-124 L206,-106" stroke="#aab0bb" strokeWidth={3} strokeLinecap="round" />}
                 </svg>
+                {icons && (
+                  <div style={{ position: "absolute", left: -110, top: 230, fontSize: 64, opacity: interpolate(f, [50 + i * 8, 62 + i * 8], [0, 1], cl) }}>
+                    <svg width="70" height="70" viewBox="-40 -60 80 120">{i < 2 ? <path d="M0,-60 C20,-30 40,-6 40,16 C40,40 22,56 0,56 C-22,56 -40,40 -40,16 C-40,-6 -20,-30 0,-60Z" fill="#d8ecff" stroke="#5aa8ff" strokeWidth="5" /> : <g><rect x="-12" y="-56" width="24" height="80" rx="12" fill="#fff" stroke="#ff8a7a" strokeWidth="5" /><circle cx="0" cy="34" r="22" fill="#ff5a4a" /></g>}</svg>
+                  </div>
+                )}
                 <div style={{ position: "absolute", left: 1010, top: 250 + (i === 0 ? -60 : 0), opacity: lab, transform: `translateX(${(1 - lab) * 30}px)`, display: "flex", alignItems: "center", gap: 18, color: "#fff", whiteSpace: "nowrap" }}>
                   <div style={{ width: 90, height: 2, background: "rgba(255,255,255,0.7)" }} />
                   <div>
@@ -216,19 +222,19 @@ const Exploded: React.FC = () => {
 };
 
 // ── 컷 04: 6분할 밑창 + 키워드 칩
-const Icon: React.FC<{ k: number }> = ({ k }) => {
+export const Icon: React.FC<{ k: number }> = ({ k }) => {
   if (k === 0) return (<svg width="56" height="56" viewBox="0 0 56 56">{[0, 1, 2].map((j) => <rect key={j} x="8" y={10 + j * 12} width="40" height="10" rx="4" fill="#6fb6ff" opacity={1 - j * 0.2} />)}</svg>);
   if (k === 1) return (<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="#7dffb0" strokeWidth="4" /><path d="M18,38 L38,18 M24,18 L38,18 L38,32" stroke="#7dffb0" strokeWidth="5" fill="none" strokeLinecap="round" /></svg>);
   if (k === 2) return (<svg width="56" height="56" viewBox="0 0 56 56"><path d="M6,34 C16,20 34,16 50,20 L48,28 C34,26 18,30 8,40Z" fill="#3a3d44" stroke="#c9ced8" strokeWidth="2" />{[0, 1, 2, 3, 4].map((j) => <line key={j} x1={14 + j * 8} y1="34" x2={20 + j * 8} y2="22" stroke="#8a909c" strokeWidth="1.5" />)}</svg>);
   return (<svg width="56" height="56" viewBox="0 0 56 56"><path d="M8,48 C20,30 34,16 50,8 C46,24 34,40 8,48Z" fill="#e8f4ff" stroke="#9fd0ff" strokeWidth="2" /><path d="M8,48 C24,34 36,22 50,8" stroke="#9fd0ff" strokeWidth="2" /></svg>);
 };
-const CHIPS = [
+export const CHIPS = [
   { t: "쿠셔닝", at: S(15.1) - 450 },
   { t: "반발력", at: S(15.86) - 450 },
   { t: "카본 플레이트", at: S(16.68) - 450 },
   { t: "경량화", at: S(18.4) - 450 },
 ];
-const SoleGrid: React.FC = () => {
+export const SoleGrid: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = interpolate(f, [132, 150], [1, 0.08], { ...cl, easing: Easing.in(Easing.cubic) });
@@ -269,7 +275,7 @@ const SoleGrid: React.FC = () => {
 };
 
 // ── 컷 05: 기록 시계 1:59:30 → 오염된 레이싱화 매치컷
-const RaceClock: React.FC = () => {
+export const RaceClock: React.FC = () => {
   const f = useCurrentFrame();
   const sec = Math.min(30, Math.floor(interpolate(f, [0, 75], [0, 30], { ...cl, easing: Easing.out(Easing.quad) })));
   const frozen = f >= 75;
@@ -302,7 +308,7 @@ const RaceClock: React.FC = () => {
   );
 };
 
-const Workbench: React.FC<{ lift?: number; scale?: number; label: string; children?: React.ReactNode }> = ({ lift = 0, scale = 1, label, children }) => (
+export const Workbench: React.FC<{ lift?: number; scale?: number; label: string; children?: React.ReactNode }> = ({ lift = 0, scale = 1, label, children }) => (
   <AbsoluteFill style={{ background: "linear-gradient(180deg,#2a2420 0%,#3b3029 58%,#7a5e45 58.3%,#5b4533 100%)", overflow: "hidden", fontFamily: FONT }}>
     <AbsoluteFill style={{ background: "radial-gradient(circle at 70% 20%, rgba(255,230,190,0.35), rgba(0,0,0,0) 45%)" }} />
     <AbsoluteFill style={{ transform: `scale(${scale})` }}>
@@ -317,19 +323,19 @@ const Workbench: React.FC<{ lift?: number; scale?: number; label: string; childr
 );
 
 // ── 컷 06: 전문가의 손 → 메인 타이틀
-const HandsLift: React.FC = () => {
+export const HandsLift: React.FC = () => {
   const f = useCurrentFrame();
   const lift = interpolate(f, [10, 90], [0, 90], { ...cl, easing: Easing.inOut(Easing.cubic) });
   const scale = interpolate(f, [0, 135], [1.35, 1.0], { ...cl, easing: Easing.out(Easing.cubic) });
   return <Workbench lift={lift} scale={scale} label="신발세탁전문가의 손이 오염된 신발을 들어 올림 (얼굴 없음)" />;
 };
-const DirtyShoe: React.FC = () => {
+export const DirtyShoe: React.FC = () => {
   const f = useCurrentFrame();
   const scale = interpolate(f, [0, 50], [1.08, 1.0], cl);
   return <Workbench scale={scale} label="오염된 고가 레이싱화 — 결승선 신발과 같은 각도" />;
 };
 
-const Title: React.FC = () => {
+export const Title: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const words = ["마라톤", "러닝화의", "모든 것!"];
@@ -371,7 +377,7 @@ const Subtitles: React.FC = () => {
 // 말하는 동안 음악을 낮춤
 const speaking = (f: number) => SUBS.some(([a, b]) => f / 30 >= a - 0.15 && f / 30 <= b + 0.2);
 
-const SFX: Array<[number, string, number]> = [
+export const SFX: Array<[number, string, number]> = [
   [0, "wind.wav", 0.5], [S(0.6), "breath.wav", 0.5], [S(2.45), "whoosh.wav", 0.6], [S(2.5), "step.wav", 1.0], [S(3.3), "step.wav", 0.8], [S(3.9), "step.wav", 0.8], [S(4.5), "step.wav", 0.7],
   ...BRANDS.map((_, i) => [150 + i * 24, "click.wav", 0.55] as [number, string, number]),
   [S(9.85), "whoosh.wav", 0.55],

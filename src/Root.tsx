@@ -22,6 +22,7 @@ import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
 import { SP01First30, SP01_FIRST30_FRAMES } from "./episodes/shoecream-sp01/First30";
+import { SP01Main, SP01_MAIN_FRAMES } from "./episodes/shoecream-sp01/Main";
 
 loadFonts();
 
@@ -129,5 +130,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CharacterPreview" component={CharacterPreview} width={1080} height={1080} fps={30} durationInFrames={270} />
     {/* 슈크림 특집 SP01 — 첫 30초 테스트 */}
     <Composition id="SP01First30" component={SP01First30} durationInFrames={SP01_FIRST30_FRAMES} fps={30} width={1920} height={1080} />
+    {/* 슈크림 특집 SP01 — 본편 7분 (크레딧 0 버전) */}
+    <Composition id="SP01Main" component={SP01Main} durationInFrames={SP01_MAIN_FRAMES} fps={30} width={1920} height={1080} />
   </>
 );
