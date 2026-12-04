@@ -1124,7 +1124,7 @@ const SC: Record<number, R> = {
 // 사진 속 모델이 대본의 모델과 다르면 반드시 '사진 속 모델' 을 밝힌다.
 const Note: React.FC<{ t: string; at?: number }> = ({ t, at = 6 }) => {
   const f = useCurrentFrame();
-  return <div style={{ position: "absolute", left: 70, bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.55)", color: "rgba(255,255,255,0.88)", fontFamily: FONT, fontSize: 24, fontWeight: 600, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
+  return <div style={{ position: "absolute", left: 70, bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.6)", color: "rgba(255,255,255,0.92)", fontFamily: FONT, fontSize: 30, fontWeight: 700, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
 };
 const Chip: React.FC<{ t: string; x: number; y: number; at?: number; color?: string; size?: number }> = ({ t, x, y, at = 8, color = "#ff6a4d", size = 40 }) => {
   const f = useCurrentFrame();
@@ -1142,7 +1142,7 @@ const Point: React.FC<{ x: number; y: number; tx: number; ty: number; t: string;
         <circle cx={x} cy={y} r={12 * k} fill={color} stroke="#000" strokeWidth={2} />
         <line x1={x} y1={y} x2={x + (tx - x) * k} y2={y + (ty - y) * k} stroke={color} strokeWidth={4} />
       </svg>
-      <div style={{ position: "absolute", left: tx, top: ty, transform: "translate(-50%,-50%)", opacity: k, padding: "8px 20px", borderRadius: 12, background: "rgba(10,12,16,0.85)", border: `2.5px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: 36, fontWeight: 800, whiteSpace: "nowrap" }}>{t}</div>
+      <div style={{ position: "absolute", left: tx, top: ty, transform: "translate(-50%,-50%)", opacity: k, padding: "8px 20px", borderRadius: 12, background: "rgba(10,12,16,0.85)", border: `3px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: 44, fontWeight: 900, whiteSpace: "nowrap" }}>{t}</div>
     </>
   );
 };
@@ -1411,8 +1411,506 @@ const SC_REAL: Record<number, R> = {
   83: (d) => (<AbsoluteFill><Moving v="v_budapest" alt="boston" d={d} from={CLIP.budapest[0]} move={{ s: [1.04, 1.12] }} /><Vignette k={0.4} /><Note t={VIDEO.v_budapest ? "2026 부다페스트 마라톤" : "2019 보스턴 마라톤"} at={10} /></AbsoluteFill>),
 };
 
+
+// ── 모션그래픽 v2 (2026-12-04 사장님: 글자가 작고 잘 안 보임 → 컷 29 견본 기준으로 전면 재작업)
+// 기준: 제목 88~128px · 핵심 숫자 64px 이상 · 가장 작은 글자 28px · 진한 바탕 위 흰 글자 · 내용은 y 920 위(자막 자리 비움)
+const BG2: React.FC<{ photo?: MediaKey; pos?: string; light?: boolean }> = ({ photo, pos = "50% 50%", light }) => (
+  <AbsoluteFill style={{ background: light ? "radial-gradient(ellipse at 50% 40%, #fbfaf7 0%, #e4dfd4 100%)" : "linear-gradient(135deg,#161a21 0%,#0a0b0e 100%)", overflow: "hidden" }}>
+    {photo && <Img src={A(MEDIA[photo].file)} style={{ position: "absolute", inset: -40, width: "calc(100% + 80px)", height: "calc(100% + 80px)", objectFit: "cover", objectPosition: pos, filter: "blur(16px) brightness(0.32) saturate(0.8)" }} />}
+  </AbsoluteFill>
+);
+const Head: React.FC<{ t: string; sub?: string; color?: string; at?: number; x?: number; y?: number; size?: number; box?: boolean; dark?: boolean; subColor?: string }> = ({ t, sub, color = "#ff6a4d", at = 0, x = 80, y = 64, size = 88, box, dark, subColor }) => {
+  const f = useCurrentFrame();
+  const k = lin(f, at, at + 12, 0, 1, out3);
+  const ks = lin(f, at + 6, at + 18, 0, 1, out3);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, display: "flex", gap: 22, padding: box ? "18px 30px 20px 22px" : 0, borderRadius: 20, background: box ? "rgba(8,10,14,0.78)" : "none", opacity: k, transform: `translateX(${(1 - k) * -30}px)`, fontFamily: FONT, maxWidth: 1760 }}>
+      <div style={{ width: 12, borderRadius: 6, background: color }} />
+      <div>
+        <div style={{ color: dark ? "#16181c" : "#fff", fontSize: size, fontWeight: 900, lineHeight: 1.05, letterSpacing: -1 }}>{t}</div>
+        {sub && <div style={{ color: subColor ?? (dark ? "#3a3d44" : "rgba(255,255,255,0.92)"), fontSize: 44, fontWeight: 800, marginTop: 12, opacity: ks }}>{sub}</div>}
+      </div>
+    </div>
+  );
+};
+const Card2: React.FC<{ x: number; y: number; w: number; h: number; color: string; at?: number; children: React.ReactNode; center?: boolean }> = ({ x, y, w, h, color, at = 0, children, center }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 170 } });
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", padding: "20px 26px", borderRadius: 20, background: "rgba(255,255,255,0.09)", borderTop: `10px solid ${color}`, color: "#fff", fontFamily: FONT, transform: `scale(${sp})`, opacity: Math.min(1, sp * 1.4), display: "flex", flexDirection: "column", justifyContent: "center", alignItems: center ? "center" : "flex-start", textAlign: center ? "center" : "left" }}>{children}</div>
+  );
+};
+const Foot2: React.FC<{ t: string; at?: number; y?: number; dark?: boolean }> = ({ t, at = 20, y = 862, dark }) => {
+  const f = useCurrentFrame();
+  return <div style={{ position: "absolute", left: 80, top: y, color: dark ? "#4a4d55" : "rgba(255,255,255,0.78)", fontFamily: FONT, fontSize: 30, fontWeight: 700, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
+};
+const Pill: React.FC<{ t: string; x: number; y: number; color: string; at?: number; size?: number; textColor?: string }> = ({ t, x, y, color, at = 0, size = 52, textColor = "#fff" }) => {
+  const f = useCurrentFrame();
+  const k = lin(f, at, at + 10, 0, 1, out3);
+  return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${0.8 + k * 0.2})`, opacity: k, padding: "10px 28px", borderRadius: 16, background: color, color: textColor, fontFamily: FONT, fontSize: size, fontWeight: 900, whiteSpace: "nowrap" }}>{t}</div>;
+};
+// 사진 상자 (cut 29 와 같은 adios3 옆모습). 원본 좌표 → 화면 좌표
+const PhotoBox: React.FC<{ k: MediaKey; x: number; y: number; w: number; d: number }> = ({ k, x, y, w, d }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: w * (1122 / 1920), borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
+      <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
+    </div>
+  );
+};
+const FOAM2 = ["ZoomX LT", "Lightstrike Pro", "FF LEAP / FF TURBO", "PEBA 2층", "Infinion", "PWRRUN HG + PB"];
+const QS2 = ["무엇으로\n튀어 오를까", "카본은\n어떤 모양일까", "발은 어떻게\n굴러갈까", "누구를 위한\n신발일까"];
+const Evo: React.FC<{ d: number; sub: string; freeze?: boolean }> = ({ d, sub, freeze }) => {
+  const f = useCurrentFrame();
+  const fz = freeze && f > 40;
+  const k = lin(f, 4, 18, 0, 1, out3);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 30% 45%, #1f3266 0%, #070910 75%)", fontFamily: FONT, overflow: "hidden" }}>
+      <Feather x={1240} y={fz ? 180 : 40 + f * 3.2} s={1.6} r={fz ? 18 : 18 + f * 0.5} />
+      <Feather x={1560} y={fz ? 120 : -40 + f * 2.6} s={1.0} r={-10} />
+      <div style={{ position: "absolute", left: 110, top: 200, color: "#fff", fontSize: 280, fontWeight: 900, letterSpacing: -8, lineHeight: 1, opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>97g</div>
+      <div style={{ position: "absolute", left: 120, top: 520, opacity: lin(f, 14, 26, 0, 1) }}>
+        <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 10, background: BRC.adidas, color: "#fff", fontSize: 40, fontWeight: 900 }}>adidas</div>
+        <div style={{ color: "#fff", fontSize: 72, fontWeight: 900, marginTop: 14 }}>Adios Pro Evo 3</div>
+        <div style={{ color: "rgba(255,255,255,0.9)", fontSize: 48, fontWeight: 800, marginTop: 8 }}>{sub}</div>
+      </div>
+      <Foot2 t="무게·가격: 2026.12 공식 발표 기준 · 공식 페이지 확인" at={30} />
+      {fz && <div style={{ position: "absolute", inset: 28, border: "8px solid #ff5a4a", borderRadius: 8 }} />}
+      {freeze && <Flash at={41} />}
+      <div style={{ display: "none" }}>{d}</div>
+    </AbsoluteFill>
+  );
+};
+
+const SC_MG2: Record<number, R> = {
+  13: (d) => {
+    const W = [["208g", "US10"], ["약 177g", "US9"], ["170g", "US9"], ["226g", "US10"], ["198g", "US9.5"], ["207g", ""]];
+    const L: React.FC = () => (
+      <AbsoluteFill style={{ fontFamily: FONT }}>
+        <BG2 photo="wall2" />
+        <Head t="오늘 비교할 6켤레" sub="모두 카본 플레이트를 넣은 대회용" />
+        {BRANDS.map((b, i) => (
+          <Card2 key={i} x={80 + (i % 3) * 600} y={290 + Math.floor(i / 3) * 280} w={570} h={256} color={b.color} at={8 + i * 5}>
+            <div style={{ fontSize: 34, fontWeight: 800, opacity: 0.85 }}>{b.name}</div>
+            <div style={{ fontSize: 38, fontWeight: 900, marginTop: 2, whiteSpace: "nowrap" }}>{b.model}</div>
+            <div style={{ fontSize: 68, fontWeight: 900, marginTop: 6, lineHeight: 1.05 }}>{W[i][0]}<span style={{ fontSize: 32, opacity: 0.8, fontWeight: 700 }}>  {W[i][1]}</span></div>
+          </Card2>
+        ))}
+        <Foot2 t="무게: 제조사 공표 (기준 사이즈 다름) · 가격·출시는 2026.12 기준, 공식 페이지 확인" at={30} />
+      </AbsoluteFill>
+    ); return <L />;
+  },
+  14: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const { fps } = useVideoConfig();
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 photo="berlinpros" />
+          <Head t="네 가지 질문으로 비교" />
+          {QS2.map((q, i) => {
+            const sp = spring({ frame: f - 6 - i * 12, fps, config: { damping: 11 } });
+            const zoom = i === 0 ? lin(f, d - 22, d, 1, 1.12) : 1;
+            return (
+              <div key={i} style={{ position: "absolute", left: 80 + i * 445, top: 250, width: 420, transform: `translateY(${(1 - sp) * -500}px) rotate(${(1 - sp) * (i % 2 ? 8 : -8)}deg) scale(${zoom})`, transformOrigin: "top center" }}>
+                <div style={{ width: 4, height: 50, background: "rgba(255,255,255,0.6)", margin: "0 auto" }} />
+                <div style={{ height: 470, boxSizing: "border-box", background: i === 0 ? "#fff3dc" : "#f6f5f2", borderRadius: 24, padding: "40px 22px", textAlign: "center", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                  <div style={{ color: "#e0503a", fontSize: 38, fontWeight: 900, letterSpacing: 2 }}>질문 {i + 1}</div>
+                  <div style={{ color: "#16181c", fontSize: 58, fontWeight: 900, marginTop: 18, lineHeight: 1.25, whiteSpace: "pre-line" }}>{q}</div>
+                </div>
+              </div>
+            );
+          })}
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  16: (d) => {
+    const L: React.FC = () => (
+      <AbsoluteFill style={{ fontFamily: FONT }}>
+        <BG2 photo="disrear" />
+        <Head t="폼 이름부터 다르다" sub="브랜드마다 붙인 미드솔 폼 이름" />
+        {BRANDS.map((b, i) => (
+          <Card2 key={i} x={80 + (i % 3) * 600} y={300 + Math.floor(i / 3) * 280} w={570} h={250} color={b.color} at={4 + i * 3} center>
+            <div style={{ fontSize: 36, fontWeight: 800, opacity: 0.85 }}>{b.name}</div>
+            <div style={{ fontSize: FOAM2[i].length > 14 ? 46 : 58, fontWeight: 900, marginTop: 10, whiteSpace: "nowrap" }}>{FOAM2[i]}</div>
+          </Card2>
+        ))}
+      </AbsoluteFill>
+    ); return <L />;
+  },
+  18: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const sep = lin(f, 20, 55, 0, 1);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="두 층 폼" sub="성격이 다른 폼을 위아래로 겹침" />
+          <div style={{ position: "absolute", left: 120, top: 300 }}>
+            <svg width={1250} height={530} viewBox="-12 -140 424 176" style={{ overflow: "visible" }}>
+              <path d={UPPER} fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.5)" strokeWidth={1.5} strokeDasharray="6 5" />
+              <g transform={`translate(0,${-sep * 20})`}><path d="M4,-50 C120,-44 300,-40 392,-44 C400,-38 398,-30 392,-28 C300,-24 140,-22 6,-26Z" fill="#ffb74d" stroke="#ffd59a" strokeWidth={1.5} /></g>
+              <g transform={`translate(0,${sep * 20})`}><path d="M6,-26 C140,-22 300,-24 392,-28 C404,-14 390,-6 372,-8 C300,0 140,6 40,4 C14,2 4,-10 6,-26Z" fill="#5aa8ff" stroke="#a8d0ff" strokeWidth={1.5} /></g>
+            </svg>
+          </div>
+          <Pill t="위층 폼" x={1600} y={520} color="#ffb74d" textColor="#2a1a00" at={40} size={60} />
+          <Pill t="아래층 폼" x={1600} y={700} color="#5aa8ff" textColor="#04203a" at={48} size={60} />
+          <Foot2 t="예: 써코니 · 호카 · 아식스(엣지)   ※ 구조 개념도" at={30} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  20: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const k = lin(f, 30, 60, 0, 1, out3);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="New Balance SC Elite v6" sub="미드솔 소재를 아예 바꿨다" color={BRC["New Balance"]} />
+          <div style={{ position: "absolute", left: 120, top: 380, width: 640, height: 230, borderRadius: 28, background: "#3a3d44", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 84, fontWeight: 900, opacity: 1 - k * 0.55 }}>FuelCell</div>
+          <div style={{ position: "absolute", left: 120 + 60, top: 495, width: 520 * k, height: 10, background: "#ff5a4a", borderRadius: 5 }} />
+          <div style={{ position: "absolute", left: 830, top: 420, color: "#fff", fontSize: 130, fontWeight: 900, opacity: lin(f, 20, 32, 0, 1) }}>→</div>
+          <div style={{ position: "absolute", left: 1100, top: 380, width: 700, height: 230, borderRadius: 28, background: "linear-gradient(135deg,#4fb0ff,#1f6fd6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 96, fontWeight: 900, transform: `scale(${0.7 + k * 0.3})`, opacity: k }}>Infinion</div>
+          <Label x={440} y={640} t="이전" size={44} at={0} />
+          <Label x={1450} y={640} t="새 소재" size={44} at={40} />
+          <Pill t="정답은 하나가 아니다" x={960} y={820} color="#ff6a4d" at={Math.round(d * 0.62)} size={56} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  22: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const ry = lin(f, 0, d, -25, 25);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="한 장짜리 판" sub="신발 길이만큼 이어진 카본 플레이트" />
+          <AbsoluteFill style={{ perspective: 1600, alignItems: "center", justifyContent: "center", top: 20 }}>
+            <div style={{ transform: `rotateX(52deg) rotateZ(${ry}deg)`, filter: "drop-shadow(0 40px 40px rgba(0,0,0,0.7))" }}><Plate w={1050} /></div>
+          </AbsoluteFill>
+          {["NIKE", "HOKA", "New Balance", "ASICS"].map((n, i) => <Pill key={n} t={n} x={330 + i * 420} y={860} color={BRC[n]} at={12 + i * 6} size={46} />)}
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  23: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const m = lin(f, 30, 75, 0, 1);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="adidas Adios Pro 5" sub="카본 모양: 막대형 → 테두리형" color={BRC.adidas} />
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            <g opacity={1 - m}>{[-2, -1, 0, 1, 2].map((k) => <path key={k} d={`M360,${520 + k * 26} C700,${520 + k * 46} 1100,${520 + k * 58} 1560,${520 + k * 74}`} stroke="#ff6a4d" strokeWidth={20} strokeLinecap="round" fill="none" />)}</g>
+            <g opacity={m}><path d="M360,450 C800,400 1250,400 1560,470 L1560,610 C1250,680 800,680 360,620" stroke="#ff6a4d" strokeWidth={28} fill="none" strokeLinecap="round" /></g>
+          </svg>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 730, textAlign: "center", color: "#fff" }}>
+            <div style={{ fontSize: 80, fontWeight: 900 }}>{m < 0.5 ? "EnergyRods" : "ENERGYRIM"}</div>
+            <div style={{ fontSize: 44, fontWeight: 800, opacity: 0.9 }}>{m < 0.5 ? "막대 모양 (이전)" : "테두리를 따라 두른 형태"}</div>
+          </div>
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  24: (d) => (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <BG2 />
+      <Head t="Saucony Endorphin Pro 5" sub="판에 홈을 낸 카본 플레이트" color={BRC.Saucony} />
+      <Cam d={d} s={[1, 1.12]}>
+        <div style={{ position: "absolute", left: 210, top: 360 }}><Plate w={1500} slot /></div>
+      </Cam>
+      <Pill t="홈 (Slot)" x={960} y={830} color={BRC.Saucony} textColor="#2a1c00" at={18} size={56} />
+    </AbsoluteFill>
+  ),
+  32: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      return (
+        <AbsoluteFill style={{ background: "linear-gradient(180deg,#7395bd 0%,#ecd0a6 55%,#3a3c42 55.2%,#1d1e22 100%)", overflow: "hidden", fontFamily: FONT }}>
+          <div style={{ position: "absolute", left: 958, top: 0, width: 4, height: 1080, background: "#fff" }} />
+          <Stick x={480} y={600} s={1.6} />
+          <Stick x={1440} y={600} s={1.4} />
+          {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 120 + i * 300, top: 690, opacity: f > 10 + i * 10 ? 1 : 0, transform: "rotate(-90deg)" }}><Sole w={160} fill="#55585f" /></div>)}
+          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{ position: "absolute", left: 1010 + i * 150, top: 690, opacity: f > 6 + i * 5 ? 1 : 0, transform: "rotate(-90deg)" }}><Sole w={160} fill="#55585f" /></div>)}
+          <div style={{ position: "absolute", left: 140, top: 860, width: lin(f, 10, 40, 0, 640), height: 8, background: "#ff6a4d", borderRadius: 4 }} />
+          <div style={{ position: "absolute", left: 1030, top: 860, width: lin(f, 6, 36, 0, 760), height: 8, background: "#ff6a4d", borderRadius: 4 }} />
+          {[["SKY", "보폭을 넓게 — 성큼성큼", 480, 0], ["EDGE", "발 회전을 빠르게 — 잰걸음", 1440, 14]].map(([t, s, x, at]) => (
+            <div key={t as string} style={{ position: "absolute", left: (x as number) - 420, top: 60, width: 840, textAlign: "center", opacity: lin(f, at as number, (at as number) + 10, 0, 1) }}>
+              <span style={{ display: "inline-block", padding: "12px 34px 16px", borderRadius: 20, background: "rgba(8,10,14,0.78)" }}>
+                <div style={{ color: "#fff", fontSize: 96, fontWeight: 900, lineHeight: 1 }}><span style={{ fontSize: 44, color: "#7fd6ff" }}>Metaspeed </span>{t}</div>
+                <div style={{ color: "#fff", fontSize: 44, fontWeight: 800, marginTop: 8 }}>{s}</div>
+              </span>
+            </div>
+          ))}
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  35: (d) => <Evo d={d} sub="599,000원 · 한정판" freeze />,
+  36: (d) => {
+    const WT: Array<[number, string, string]> = [[208, "208g", "US10"], [177, "약 177g", "US9"], [170, "170g", "US9"], [226, "226g", "US10"], [198, "198g", "US9.5"], [207, "207g", ""]];
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="공표 무게" sub="기준 사이즈가 달라 직접 비교는 할 수 없어요" subColor="#ffb4a0" />
+          {BRANDS.map((b, i) => {
+            const k = lin(f, 10 + i * 5, 34 + i * 5, 0, 1, out3); const y = 300 + i * 96;
+            return (
+              <div key={i}>
+                <div style={{ position: "absolute", left: 80, top: y, width: 300, height: 78, display: "flex", alignItems: "center", borderLeft: `10px solid ${b.color}`, paddingLeft: 18, color: "#fff", fontSize: 38, fontWeight: 900 }}>{b.name}</div>
+                <div style={{ position: "absolute", left: 420, top: y + 10, width: (WT[i][0] / 226) * 940 * k, height: 58, borderRadius: 10, background: b.color, opacity: 0.9 }} />
+                <div style={{ position: "absolute", left: 440 + (WT[i][0] / 226) * 940 * k, top: y, height: 78, display: "flex", alignItems: "center", gap: 12, color: "#fff", opacity: k }}>
+                  <span style={{ fontSize: 54, fontWeight: 900 }}>{WT[i][1]}</span><span style={{ fontSize: 30, fontWeight: 700, opacity: 0.8 }}>{WT[i][2]}</span>
+                </div>
+              </div>
+            );
+          })}
+          <Foot2 t="제조사 공표 기준 · 무게는 여러 기준 중 하나" at={40} y={884} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  37: (d) => {
+    const COLS = ["폼", "플레이트", "형상", "맞춤"];
+    const VAL = [["ZoomX + 에어", "한 장 판", "로커", "—"], ["Lightstrike Pro", "ENERGYRIM", "—", "—"], ["FF LEAP/TURBO", "한 장 판", "—", "SKY·EDGE"], ["PEBA 2층", "한 장 판", "메타로커", "안정감"], ["Infinion", "한 장 판", "—", "2E"], ["PWRRUN HG+PB", "홈 낸 판", "스피드롤", "—"]];
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <div style={{ position: "absolute", left: 80, top: 60, width: 1760, transform: `scale(${lin(f, d - 20, d, 1, 0.9)})`, opacity: lin(f, d - 10, d, 1, 0) }}>
+            <div style={{ display: "grid", gridTemplateColumns: "290px repeat(4, 1fr)", gap: 12 }}>
+              <div />
+              {COLS.map((c, i) => <div key={i} style={{ color: "#ff8a70", fontSize: 46, fontWeight: 900, textAlign: "center", padding: "6px 0", opacity: lin(f, 4 + i * 6, 12 + i * 6, 0, 1) }}>{c}</div>)}
+              {BRANDS.map((b, j) => (
+                <React.Fragment key={j}>
+                  <div style={{ color: "#fff", fontSize: 38, fontWeight: 900, height: 108, display: "flex", alignItems: "center", paddingLeft: 18, borderLeft: `10px solid ${b.color}` }}>{b.name}</div>
+                  {VAL[j].map((v, i) => <div key={i} style={{ background: "rgba(255,255,255,0.1)", borderRadius: 14, color: v === "—" ? "rgba(255,255,255,0.45)" : "#fff", fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", opacity: lin(f, 8 + i * 8 + j * 2, 16 + i * 8 + j * 2, 0, 1) }}>{v}</div>)}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+          <Foot2 t="키워드 정리 · 점수 매기지 않음" at={30} y={872} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  50: (d) => {
+    const L: React.FC = () => (
+      <AbsoluteFill style={{ fontFamily: FONT }}>
+        <BG2 />
+        <Head t="폼의 발전" sub="더 가볍고, 더 잘 튀어 오르게" />
+        {([["EVA", 46, "#9aa1ad"], ["TPU", 62, "#7fc4ff"], ["PEBA 계열", 82, "#7dffb0"]] as Array<[string, number, string]>).map(([n, c, col], i) => (
+          <Card2 key={i} x={80 + i * 610} y={290} w={540} h={520} color={col} at={6 + i * 12} center>
+            <svg width={480} height={330}>{Array.from({ length: Math.ceil(480 / c) }, (_, x) => Array.from({ length: Math.ceil(330 / c) }, (_, y) => <circle key={`${x}-${y}`} cx={x * c + c / 2} cy={y * c + c / 2} r={c * 0.4} fill="none" stroke={col} strokeWidth={3} />))}</svg>
+            <div style={{ fontSize: 64, fontWeight: 900, marginTop: 10 }}>{n}</div>
+          </Card2>
+        ))}
+        {[0, 1].map((i) => <div key={i} style={{ position: "absolute", left: 618 + i * 610, top: 500, color: "#fff", fontSize: 72, fontWeight: 900 }}>›</div>)}
+        <Foot2 t="※ 소재 구조 개념도" at={30} />
+      </AbsoluteFill>
+    ); return <L />;
+  },
+  51: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const c = 0.5 + 0.5 * Math.cos((f / 40) * Math.PI * 2);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <div style={{ position: "absolute", left: 360, top: 120, width: 1200, height: 150, borderRadius: 20, background: "#4a4e57", transform: `translateY(${(1 - c) * 130}px)`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 56, fontWeight: 900 }}>착지 ↓</div>
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            {Array.from({ length: 14 }, (_, i) => Array.from({ length: 5 }, (_, j) => <ellipse key={`${i}-${j}`} cx={400 + i * 85} cy={360 + (j * 72) * (0.55 + 0.45 * c) + (1 - c) * 130} rx={36} ry={28 * (0.55 + 0.45 * c)} fill="rgba(127,196,255,0.18)" stroke="#7fc4ff" strokeWidth={4} />))}
+          </svg>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 750, textAlign: "center" }}>
+            <span style={{ display: "inline-block", padding: "12px 36px", borderRadius: 20, background: c < 0.5 ? "#3a3d44" : "#ff6a4d", color: "#fff", fontSize: 64, fontWeight: 900 }}>{c < 0.5 ? "눌림" : "복원 → 에너지 일부를 돌려줌"}</span>
+          </div>
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  53: (d) => (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, #1a2a3a 0%, #05080c 75%)" }} />
+      <Head t="카본 플레이트" sub="부드러운 폼을 단단하게 잡아주는 뼈대" />
+      <Cam d={d} x={[80, -80]}>
+        <div style={{ position: "absolute", left: 260, top: 330 }}>
+          <svg width={1400} height={580} viewBox="-12 -140 424 176" style={{ overflow: "visible" }}>
+            <path d={UPPER} fill="rgba(120,180,255,0.06)" stroke="rgba(150,200,255,0.6)" strokeWidth={1.4} strokeDasharray="5 4" />
+            <path d={MID} fill="rgba(120,180,255,0.12)" stroke="rgba(150,200,255,0.6)" strokeWidth={1.4} strokeDasharray="5 4" />
+            <path d="M30,-22 C150,-18 280,-18 386,-34" stroke="#ff6a4d" strokeWidth={9} fill="none" style={{ filter: "drop-shadow(0 0 10px #ff6a4d)" }} />
+          </svg>
+        </div>
+      </Cam>
+      <Pill t="카본 플레이트" x={1500} y={820} color="#ff6a4d" at={16} size={52} />
+    </AbsoluteFill>
+  ),
+  54: (d) => {
+    const PTS: Array<[number, number]> = [[1840, 880], [1500, 945], [1100, 982], [700, 982], [420, 950], [220, 870], [100, 740]];
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      const t = lin(f, 14, d - 8, 0, 1) * (PTS.length - 1); const i = Math.min(PTS.length - 2, Math.floor(t)); const u = t - i;
+      const bx = PTS[i][0] + (PTS[i + 1][0] - PTS[i][0]) * u, by = PTS[i][1] + (PTS[i + 1][1] - PTS[i][1]) * u - 21;
+      const path = PTS.map(([x, y], j) => `${j ? "L" : "M"}${x},${y - 21}`).join(" ");
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <Photo k="adios3" d={d} move={{ s: [1.0, 1.04] }} credit={false} />
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            <path d={path} stroke="#ffd86b" strokeWidth={10} fill="none" strokeDasharray="22 12" strokeLinejoin="round" />
+            <circle cx={bx} cy={by} r={26} fill="#ff5a3c" stroke="#fff" strokeWidth={5} />
+          </svg>
+          <Pill t="앞부분이 들린 밑창" x={420} y={640} color="#ffd86b" textColor="#2a1c00" at={24} size={48} />
+          <Head t="로커 형상" sub="발이 앞으로 굴러가도록" box />
+          <Note t="사진 속 모델: adidas Adios Pro 3 (참고)" at={10} />
+          <Credit k="adios3" />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  56: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const h1 = lin(f, 6, 30, 0, 420); const h2 = lin(f, 16, 40, 0, 403);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <Head t="에너지 4% ≠ 속도 4%" sub="효과도 사람마다 다르다" />
+          <div style={{ position: "absolute", left: 300, top: 800, width: 1000, height: 6, background: "#fff" }} />
+          <div style={{ position: "absolute", left: 420, top: 800 - h1, width: 260, height: h1, background: "#8d939e", borderRadius: "12px 12px 0 0" }} />
+          <div style={{ position: "absolute", left: 900, top: 800 - h2, width: 260, height: h2, background: "#ff6a4d", borderRadius: "12px 12px 0 0" }} />
+          <Label x={550} y={800 - h1 - 110} t="100" at={30} size={84} /><Label x={1030} y={800 - h2 - 110} t="약 96" at={40} size={84} />
+          <Label x={550} y={816} t="일반 신발" size={40} at={30} /><Label x={1030} y={816} t="카본 레이싱화" size={40} at={40} />
+          <div style={{ position: "absolute", left: 1320, top: 440, color: "#ff8a70", fontSize: 130, fontWeight: 900, opacity: lin(f, 55, 65, 0, 1) }}>≠ 속도</div>
+          <div style={{ position: "absolute", right: 80, top: 300, color: "rgba(255,255,255,0.78)", fontSize: 30, fontWeight: 700 }}>에너지 소모 (상댓값)</div>
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  59: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const k = lin(f, 12, 34, 0, 1, out3);
+      const bx = 660, by = 190, sc = 1200 / 1920;
+      const hx = bx + 1690 * sc, hTop = by + 620 * sc, hBot = by + 905 * sc;
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 />
+          <PhotoBox k="adios3" x={bx} y={by} w={1200} d={d} />
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            <g opacity={k}>
+              <line x1={hx} y1={hBot} x2={hx} y2={hBot - (hBot - hTop) * k} stroke="#ff5a3c" strokeWidth={10} strokeLinecap="round" />
+              <line x1={hx - 26} y1={hBot} x2={hx + 26} y2={hBot} stroke="#ff5a3c" strokeWidth={8} strokeLinecap="round" />
+              <line x1={hx - 26} y1={hBot - (hBot - hTop) * k} x2={hx + 26} y2={hBot - (hBot - hTop) * k} stroke="#ff5a3c" strokeWidth={8} strokeLinecap="round" />
+            </g>
+          </svg>
+          <Pill t="밑창 두께" x={hx - 170} y={hTop - 50} color="#ff5a3c" at={24} size={44} />
+          <div style={{ position: "absolute", left: 80, top: 200, width: 540, color: "#fff" }}>
+            <div style={{ fontSize: 52, fontWeight: 900, opacity: lin(f, 0, 10, 0, 1) }}>세계육상연맹</div>
+            <div style={{ fontSize: 44, fontWeight: 800, marginTop: 6, opacity: lin(f, 4, 14, 0, 1) }}>도로 경기 신발 규정</div>
+            <div style={{ fontSize: 132, fontWeight: 900, color: "#ff8a70", marginTop: 40, lineHeight: 1, opacity: lin(f, 30, 42, 0, 1) }}>≤ 40mm</div>
+            <div style={{ fontSize: 44, fontWeight: 800, marginTop: 20, opacity: lin(f, 36, 48, 0, 1) }}>밑창 두께 상한</div>
+            <div style={{ fontSize: 34, fontWeight: 700, marginTop: 18, opacity: lin(f, 40, 52, 0, 1), color: "rgba(255,255,255,0.8)" }}>2020년 규정</div>
+          </div>
+          <Foot2 t="사진 속 모델: adidas Adios Pro 3 (참고) · 표시는 이해를 돕는 그림" at={10} y={by + 1200 * (1122 / 1920) + 10} />
+          <Credit k="adios3" />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  67: (d) => <Evo d={d} sub="앞에서 본, 그 가벼운 신발" />,
+  70: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const { fps } = useVideoConfig();
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 light />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 110, textAlign: "center", fontSize: 170, fontWeight: 900, color: "#16181c", letterSpacing: 8, opacity: lin(f, 0, 12, 0, 1) }}>최소세탁</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontSize: 50, fontWeight: 800, color: "#3a3d44", opacity: lin(f, 8, 20, 0, 1) }}>신발세탁전문가가 강조하는 세 가지</div>
+          {[0, 1, 2].map((i) => {
+            const sp = spring({ frame: f - 20 - i * 8, fps, config: { damping: 13 } });
+            return <div key={i} style={{ position: "absolute", left: 360 + i * 440, top: 470, width: 320, height: 340, borderRadius: 28, border: "6px dashed #6b655b", transform: `scale(${sp})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 150, fontWeight: 900, color: "#6b655b" }}>{i + 1}</div>;
+          })}
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  74: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const s = lin(f, 25, 70, 2.6, 1.7);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 light />
+          <Head t="세제를 줄이면, 헹굼 물도 줄어든다" dark size={72} />
+          <Drop x={560} y={500} s={s} c="#2a8a4a" />
+          <Drop x={1360} y={500} s={s} c="#2a7bd4" />
+          <div style={{ position: "absolute", left: 870, top: 420, fontSize: 140, color: "#e0503a", fontWeight: 900 }}>→</div>
+          <Label x={560} y={700} t="세제 ↓" color="#16181c" size={96} at={10} />
+          <Label x={1360} y={700} t="헹굼 물 ↓" color="#16181c" size={96} at={30} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  76: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const lv = lin(f, 10, 50, 0.85, 0.2);
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 light />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 90, textAlign: "center", fontSize: 140, fontWeight: 900, color: "#16181c", opacity: lin(f, 0, 12, 0, 1) }}>③ 최소 건조</div>
+          <div style={{ position: "absolute", left: 900, top: 330, width: 90, height: 400, borderRadius: 45, background: "#fff", border: "8px solid #16181c" }} />
+          <div style={{ position: "absolute", left: 921, top: 338 + 400 * (1 - lv), width: 48, height: 392 * lv, background: "#e0503a", borderRadius: 24 }} />
+          <div style={{ position: "absolute", left: 875, top: 700, width: 140, height: 140, borderRadius: 70, background: "#e0503a", border: "8px solid #16181c" }} />
+          <Pill t="과도한 열 ✕" x={500} y={560} color="#e0503a" at={30} size={60} />
+          <Pill t="자연건조 ○" x={1420} y={560} color="#2a8a4a" at={42} size={60} />
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  79: (d) => {
+    const L: React.FC = () => (
+      <AbsoluteFill style={{ fontFamily: FONT }}>
+        <Photo k="disfront" d={d} pos="50% 50%" move={{ s: [1.02, 1.1] }} filter="brightness(0.8)" credit={false} />
+        <Point x={1350} y={300} tx={1500} ty={180} t="갑피 (천 · 니트)" at={12} />
+        <Point x={560} y={560} tx={560} ty={400} t="미드솔 폼" at={22} />
+                <Head t="소재 · 구조마다" sub="수분과 열에 영향을 받는다" box />
+        <Credit k="disfront" />
+      </AbsoluteFill>
+    ); return <L />;
+  },
+  80: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      return (
+        <AbsoluteFill style={{ fontFamily: FONT }}>
+          <BG2 light />
+          {[["최소 물", "#2a7bd4"], ["최소 세제", "#2a8a4a"], ["최소 건조", "#e0503a"]].map(([t, c], i) => {
+            const at = 6 + i * 22; const s = f >= at ? 1 + 1.2 * Math.exp(-(f - at) / 3) : 0;
+            return (
+              <div key={i} style={{ position: "absolute", left: 130 + i * 580, top: 200, width: 500, height: 500, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `18px solid ${c}`, background: "rgba(255,255,255,0.6)", transform: `scale(${s}) rotate(-8deg)`, opacity: f >= at ? 0.95 : 0 }} />
+                <div style={{ position: "relative", fontSize: 92, fontWeight: 900, color: "#16181c", opacity: f >= at ? 1 : 0 }}>{t}</div>
+              </div>
+            );
+          })}
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+  84: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const { fps } = useVideoConfig(); const sp = spring({ frame: f - 4, fps, config: { damping: 14 } }); const fade = lin(f, d - 20, d, 1, 0);
+      return (
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #ffffff 0%, #ece7dc 100%)", alignItems: "center", justifyContent: "center", fontFamily: FONT, opacity: fade }}>
+          <div style={{ width: 440, height: 440, borderRadius: "50%", border: "8px dashed #6b655b", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${sp})`, color: "#16181c", fontSize: 110, fontWeight: 900, marginTop: -120 }}>슈크림</div>
+          <div style={{ marginTop: 16, fontSize: 30, color: "#6b655b", fontWeight: 700 }}>(로고 파일 받으면 교체)</div>
+          <div style={{ marginTop: 30, padding: "20px 72px", borderRadius: 60, background: "#e0312b", color: "#fff", fontSize: 60, fontWeight: 900, opacity: lin(f, 30, 40, 0, 1) }}>구독</div>
+        </AbsoluteFill>
+      );
+    }; return <L />;
+  },
+};
+
 // 장면은 자기 Sequence 안에서 그려야 useCurrentFrame 이 컷 기준 프레임이 됨
-const Scene: React.FC<{ n: number; d: number }> = ({ n, d }) => <>{(SC_REAL[n] ?? SC[n])?.(d)}</>;
+const Scene: React.FC<{ n: number; d: number }> = ({ n, d }) => <>{(SC_REAL[n] ?? SC_MG2[n] ?? SC[n])?.(d)}</>;
 
 // 컷별 효과음 [컷, 컷 안의 프레임, 파일, 볼륨]
 const SFX_CUT: Array<[number, number, string, number]> = [
