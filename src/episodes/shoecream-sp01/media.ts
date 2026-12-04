@@ -66,5 +66,7 @@ export const MEDIA = {
 export type MediaKey = keyof typeof MEDIA;
 // 영상 (내려받은 것만 등록. 없으면 장면이 대체 사진을 씀)
 export const VIDEO: Record<string, { file: string; credit: string }> = {
+  v_arakawa: { file: "video/v_arakawa.mp4", credit: "영상: Nesnad / Wikimedia Commons · CC BY 4.0" },
+  v_tokyo64: { file: "video/v_tokyo64.mp4", credit: "영상: 1964 도쿄올림픽 뉴스릴 (Universal Studios) / Wikimedia Commons · CC0" },
 };
-export const CLIP: Record<string, number[]> = { runform: [0, 4, 8], nyc: [0], london: [0, 10], arakawa: [0], budapest: [0] };
+export const CLIP: Record<string, number[]> = { runform: [0, 4, 8], nyc: [0], london: [0, 10], arakawa: [0], budapest: [0], tokyo64: [2] };

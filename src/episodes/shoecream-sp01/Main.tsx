@@ -1333,9 +1333,9 @@ const SC_REAL: Record<number, R> = {
   42: (d) => (
     <AbsoluteFill style={{ background: "#14110d", fontFamily: FONT }}>
       <PhotoCard k="bikilasprint" x={110} y={170} w={820} h={560} rot={-3} at={0} caption="1960 로마 · 맨발 · 2:15:16" />
-      <PhotoCard k="bikila64" x={990} y={150} w={820} h={560} rot={2.5} at={14} caption="1964 도쿄 · 신발 · 2:12:11" />
+      <PhotoCard k="bikila64" x={990} y={150} w={820} h={560} rot={2.5} at={14} caption="1964 도쿄 · 신발 · 2:12:11" vid={{ v: "v_tokyo64", from: CLIP.tokyo64[0], pos: "50% 45%", filter: "contrast(1.08)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 900, textAlign: "center", color: "#ffb4a0", fontSize: 30, fontWeight: 700 }}>※ 기록 차이는 신발만의 효과가 아닙니다</div>
-      <Credit k={["bikilasprint", "bikila64"]} />
+      <Credit k={VIDEO.v_tokyo64 ? ["bikilasprint"] : ["bikilasprint", "bikila64"]} v={["v_tokyo64"]} />
     </AbsoluteFill>
   ),
   43: (d) => (

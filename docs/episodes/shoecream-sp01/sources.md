@@ -71,16 +71,16 @@
 | london25 | 65 | 2025 London Marathon - 17.jpg | p_a_h | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:2025_London_Marathon_-_17.jpg |
 | london25b | 83 | 2025 London Marathon - 33.jpg | p_a_h | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:2025_London_Marathon_-_33.jpg |
 
-## 영상 (후보 — 아직 못 받음)
+## 영상 (사장님이 Drive `02_소스영상_MP4(H.264)`에 올려 주심 — 10MB 넘는 5편은 아직 못 받음)
 
-Wikimedia 원본 서버(upload.wikimedia.org)가 이 작업 환경의 요청을 계속 거절(429)해 받지 못했습니다. 해당 컷은 위 사진으로 대체했고, 영상 파일을 넣으면 `media.ts`의 `VIDEO`에 등록하는 즉시 영상으로 바뀝니다.
+Wikimedia 원본 서버가 이 작업 환경의 요청을 거절(429)해, 사장님이 직접 받아 Drive에 올려 주셨습니다(출처·라이선스: Drive `출처_라이선스.txt`). Drive 연결 도구가 10MB 넘는 파일은 못 받아서 ✅ 2편만 들어갔고, 나머지 컷은 위 사진으로 대체 중입니다. 파일을 `public/shoecream-sp01/video/`에 넣고 `media.ts`의 `VIDEO`에 등록하면 바로 영상으로 바뀝니다.
 
 | 키 | 넣을 컷 | 내용 | 작가 | 라이선스 |
 |---|---|---|---|---|
 | v_runform | 01, 25, 52 | Running form.ogv (https://commons.wikimedia.org/wiki/File:Running_form.ogv) | Bill Sodeman | CC BY-SA 2.0 |
 | v_nycstart | 30 | Wave Start at NYC Marathon, 2026.webm (https://commons.wikimedia.org/wiki/File:Wave_Start_at_NYC_Marathon,_2026.webm) | CastIronSeasoner | CC BY-SA 4.0 |
 | v_london26 | 65, 66 | 2026 London Marathon Upper Thames Street from Blackfriars Bridge and Queenhithe.webm (https://commons.wikimedia.org/wiki/File:2026_London_Marathon_Upper_Thames_Street_from_Blackfriars_Bridge_and_Queenhithe.webm) | Acabashi | CC BY-SA 4.0 |
-| v_arakawa | 81 | Jogging - near arakawa river - tokyo japan - 2022 may 3.webm (https://commons.wikimedia.org/wiki/File:Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm) | Nesnad | CC BY 4.0 |
+| v_arakawa ✅ 사용 | 81 | Jogging - near arakawa river - tokyo japan - 2022 may 3.webm (https://commons.wikimedia.org/wiki/File:Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm) | Nesnad | CC BY 4.0 |
 | v_budapest | 83 | SPAR Budapest Marathon Festival 2026.ogg (https://commons.wikimedia.org/wiki/File:SPAR_Budapest_Marathon_Festival_2026.ogg) | Elekes Andor | CC BY 4.0 |
 | v_track | (예비) | 関東インカレ 女子1部 400mH 準決勝1組 2017年5月28日(最終日).webm (https://commons.wikimedia.org/wiki/File:%E9%96%A2%E6%9D%B1%E3%82%A4%E3%83%B3%E3%82%AB%E3%83%AC_%E5%A5%B3%E5%AD%901%E9%83%A8_400mH_%E6%BA%96%E6%B1%BA%E5%8B%9D1%E7%B5%84_2017%E5%B9%B45%E6%9C%8828%E6%97%A5(%E6%9C%80%E7%B5%82%E6%97%A5).webm) | Kenichi Fukui | CC BY 3.0 |
-| v_tokyo64 | (예비, 42) | 1964 Summer Olympics – Men's marathon.webm (https://commons.wikimedia.org/wiki/File:1964_Summer_Olympics_%E2%80%93_Men%27s_marathon.webm) | Universal Studios | CC0 |
+| v_tokyo64 ✅ 사용 | 42 (오른쪽 카드, 원본 0:36~) | 1964 Summer Olympics – Men's marathon.webm (https://commons.wikimedia.org/wiki/File:1964_Summer_Olympics_%E2%80%93_Men%27s_marathon.webm) | Universal Studios | CC0 |

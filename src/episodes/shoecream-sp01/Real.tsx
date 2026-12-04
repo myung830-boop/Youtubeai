@@ -8,9 +8,9 @@ import { MEDIA, MediaKey, VIDEO } from "./media";
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // 출처 표기 (오른쪽 위, 작게)
-export const Credit: React.FC<{ k: MediaKey | MediaKey[] }> = ({ k }) => {
+export const Credit: React.FC<{ k: MediaKey | MediaKey[]; v?: string[] }> = ({ k, v = [] }) => {
   const ks = Array.isArray(k) ? k : [k];
-  const txt = ks.map((x) => MEDIA[x].credit).filter((v, i, a) => a.indexOf(v) === i).join("  ·  ");
+  const txt = [...ks.map((x) => MEDIA[x].credit), ...v.filter((x) => CLIP_SRC[x]).map((x) => CLIP_SRC[x].credit)].filter((v, i, a) => a.indexOf(v) === i).join("  ·  ");
   return (
     <div style={{ position: "absolute", right: 26, top: 22, maxWidth: 900, padding: "5px 12px", borderRadius: 8, background: "rgba(0,0,0,0.45)", color: "rgba(255,255,255,0.85)", fontFamily: FONT, fontSize: 17, fontWeight: 500, textAlign: "right", lineHeight: 1.35 }}>
       {txt}
@@ -58,13 +58,15 @@ export const Moving: React.FC<{ v: string; alt: MediaKey; d: number; from?: numb
 };
 
 // 테이프 붙인 사진 카드 (아카이브·자료용)
-export const PhotoCard: React.FC<{ k: MediaKey; x: number; y: number; w: number; h: number; rot?: number; at?: number; fit?: "cover" | "contain"; pos?: string; filter?: string; caption?: string }> = ({ k, x, y, w, h, rot = 0, at = 0, fit = "cover", pos = "50% 50%", filter, caption }) => {
+export const PhotoCard: React.FC<{ k: MediaKey; x: number; y: number; w: number; h: number; rot?: number; at?: number; fit?: "cover" | "contain"; pos?: string; filter?: string; caption?: string; vid?: { v: string; from?: number; pos?: string; filter?: string } }> = ({ k, x, y, w, h, rot = 0, at = 0, fit = "cover", pos = "50% 50%", filter, caption, vid }) => {
   const f = useCurrentFrame();
   const kk = interpolate(f, [at, at + 14], [0, 1], { ...cl, easing: Easing.out(Easing.back(1.4)) });
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, transform: `rotate(${rot}deg) scale(${0.85 + kk * 0.15})`, opacity: kk, background: "#f7f4ec", padding: 14, paddingBottom: caption ? 54 : 14, boxShadow: "0 24px 50px rgba(0,0,0,0.55)" }}>
       <div style={{ width: w - 28, height: h, overflow: "hidden", background: "#222" }}>
-        <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: pos, filter }} />
+        {vid && CLIP_SRC[vid.v]
+          ? <OffthreadVideo src={A(CLIP_SRC[vid.v].file)} muted startFrom={Math.round((vid.from ?? 0) * 30)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: vid.pos ?? "50% 50%", filter: vid.filter }} />
+          : <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: pos, filter }} />}
       </div>
       {caption && <div style={{ position: "absolute", left: 0, right: 0, bottom: 12, textAlign: "center", fontFamily: FONT, fontSize: 28, fontWeight: 700, color: "#2a2620" }}>{caption}</div>}
       <div style={{ position: "absolute", left: "50%", top: -16, width: 130, height: 34, transform: "translateX(-50%) rotate(-3deg)", background: "rgba(240,225,170,0.75)" }} />
