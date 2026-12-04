@@ -23,12 +23,9 @@
 - LeDroider · CC0 · commons.wikimedia.org/?curid=155227088
 - U.S. Marine Corps · PD · commons.wikimedia.org/?curid=54095070
 - John Robert McPherson · CC BY-SA 4.0 · commons.wikimedia.org/?curid=88888143
-- ThoroughlyReviewed · CC BY 2.0 · commons.wikimedia.org/?curid=103425809
 - Mk2010 · CC BY-SA 4.0 · commons.wikimedia.org/?curid=57232741
 - ArnoldReinhold · CC BY-SA 4.0 · commons.wikimedia.org/?curid=78127779
-- bigwavephoto · CC BY-SA 4.0 · commons.wikimedia.org/?curid=38147875
 - Todd Diemer todd_diemer · CC0 · commons.wikimedia.org/?curid=61671109
-- Chris Hunkeler · CC BY-SA 2.0 · commons.wikimedia.org/?curid=74142682
 - ANSA (작자 미상) · PD · commons.wikimedia.org/?curid=47807858
 - 작자 미상 · PD · commons.wikimedia.org/?curid=22106687
 - ANSA (작자 미상) · PD · commons.wikimedia.org/?curid=55078363
@@ -39,7 +36,6 @@
 - Triathlet 79 · CC BY-SA 4.0 · commons.wikimedia.org/?curid=83035018
 - Chad Veal · CC BY-SA 4.0 · commons.wikimedia.org/?curid=138727943
 - Leonhard Lenz · CC0 · commons.wikimedia.org/?curid=175578625
-- Leonhard Lenz · CC0 · commons.wikimedia.org/?curid=175578426
 - Ansgar Koreng · CC BY-SA 4.0 · commons.wikimedia.org/?curid=74103864
 - Leonhard Lenz · CC0 · commons.wikimedia.org/?curid=175578113
 - Leonhard Lenz · CC0 · commons.wikimedia.org/?curid=175578144
@@ -55,5 +51,14 @@
 - Ser Amantio di Nicolao · CC BY-SA 4.0 · commons.wikimedia.org/?curid=139230171
 - Brandon.wiggins · CC BY-SA 3.0 · commons.wikimedia.org/?curid=16023931
 - 미국 특허 US3793750 도면 · PD
-라이선스 원문: creativecommons.org/licenses (사진 일부를 잘라 쓰고 밝기 조정·글자·도형을 더함)
+- slgckgc · CC BY 2.0 · commons.wikimedia.org/?curid=127361364
+- Tiia Monto · CC BY-SA 4.0 · commons.wikimedia.org/?curid=109683643
+- SUNSmania41 · CC BY-SA 4.0 · commons.wikimedia.org/?curid=157243948
+- Ssu · CC BY-SA 4.0 · commons.wikimedia.org/?curid=108035281
+- Steven Pisano · CC BY 2.0 · commons.wikimedia.org/?curid=83694154
+- Josiah Mackenzie · CC BY 2.0 · commons.wikimedia.org/?curid=6453073
+- Gr5555 · CC BY-SA 3.0 · commons.wikimedia.org/?curid=32566868
+- p_a_h · CC BY 2.0 · commons.wikimedia.org/?curid=164460661
+- p_a_h · CC BY 2.0 · commons.wikimedia.org/?curid=164461328
+라이선스 원문: creativecommons.org/licenses (사진 일부를 잘라 쓰고 밝기 조정·흐림·글자·도형을 더함)
 일부 사진의 신발은 영상 속 최신 모델과 다른 이전·유사 모델이며 화면에 "참고"로 표기했습니다.
