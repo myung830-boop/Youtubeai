@@ -17,36 +17,44 @@ def lp(x, a):  # 1차 저역통과
     return y
 def env(n, att, dec):
     tt = np.arange(n) / SR; e = np.minimum(1, tt / max(att, 1e-4)) * np.exp(-tt / dec); return e
-# 발소리 (착지 "탁")
-d = t(0.25); thud = np.sin(2*np.pi*(90*np.exp(-d*18)+50)*d) * env(len(d), 0.002, 0.05)
-grit = lp(rng.standard_normal(len(d)), 0.25) * env(len(d), 0.001, 0.03)
-save('step.wav', thud * 1.0 + grit * 0.6)
-# 시계 틱
-d = t(0.06); save('tick.wav', np.sin(2*np.pi*3200*d) * env(len(d), 0.0005, 0.008) + rng.standard_normal(len(d)) * env(len(d), 0.0003, 0.004) * 0.4)
-# 분리음 (기계적 "철컥")
-d = t(0.18); save('click.wav', (np.sin(2*np.pi*1400*d) * 0.5 + rng.standard_normal(len(d)) * 0.5) * env(len(d), 0.0005, 0.02) + np.sin(2*np.pi*220*d) * env(len(d), 0.001, 0.05) * 0.6)
+# (2026-12-04 사장님 요청: 효과음을 더 부드럽게) — 고음·잡음 성분을 줄이고, 시작을 둥글게, 끝을 길게
+def soft(x, a=0.004):  # 시작 클릭 방지 페이드인
+    n = int(SR * a); x = x.copy(); x[:n] *= np.linspace(0, 1, n); return x
+def lp2(x, a):  # 2번 걸러 더 둥글게
+    return lp(lp(x, a), a)
+def verb(x, d=0.35, g=0.25):  # 짧은 잔향 (부드러운 꼬리)
+    y = x.copy()
+    for k, dl in enumerate((0.031, 0.047, 0.071, 0.103)):
+        n = int(SR * dl); y[n:] += x[:-n] * g * (0.7 ** k)
+    return y
+# 발소리: 낮고 둥근 "툭"
+d = t(0.3); thud = np.sin(2*np.pi*(70*np.exp(-d*14)+45)*d) * env(len(d), 0.006, 0.06)
+save('step.wav', soft(thud + lp2(rng.standard_normal(len(d)), 0.08) * env(len(d), 0.004, 0.025) * 0.25), 0.7)
+# 시계 틱: 높은 '틱' 대신 나무 블록 같은 '톡'
+d = t(0.12); save('tick.wav', soft(np.sin(2*np.pi*1150*d) * env(len(d), 0.002, 0.018) + np.sin(2*np.pi*2300*d) * env(len(d), 0.002, 0.008) * 0.2), 0.6)
+# 분리음: 금속 '철컥' 대신 부드러운 '뽁'(마림바 느낌)
+d = t(0.35); save('click.wav', soft(verb(np.sin(2*np.pi*660*d) * env(len(d), 0.003, 0.07) + np.sin(2*np.pi*1320*d) * env(len(d), 0.003, 0.03) * 0.25, g=0.15)), 0.65)
 # 물방울
-d = t(0.3); f = 600 + 1400 * (d / 0.3) ** 0.5
-save('drop.wav', np.sin(2*np.pi*np.cumsum(f)/SR) * env(len(d), 0.002, 0.06))
-# 휙 (스윕 노이즈)
-d = t(0.5); n = rng.standard_normal(len(d)); a = 0.02 + 0.5 * np.sin(np.pi * d / 0.5) ** 2
-y = np.zeros_like(n); s = 0
-for i, v in enumerate(n): s += a[i] * (v - s); y[i] = s
-save('whoosh.wav', y * np.sin(np.pi * d / 0.5))
-# 임팩트 (타이틀)
-d = t(1.6); boom = np.sin(2*np.pi*(55*np.exp(-d*3)+35)*d) * env(len(d), 0.003, 0.45)
-crack = lp(rng.standard_normal(len(d)), 0.5) * env(len(d), 0.001, 0.08)
-save('impact.wav', boom + crack * 0.7)
-# 라이저 (타이틀 직전)
-d = t(1.5); f = 200 + 1800 * (d / 1.5) ** 2
-save('riser.wav', (np.sin(2*np.pi*np.cumsum(f)/SR) * 0.3 + lp(rng.standard_normal(len(d)), 0.3) * 0.7) * (d / 1.5) ** 2)
+d = t(0.35); f = 500 + 900 * (d / 0.35) ** 0.6
+save('drop.wav', soft(verb(np.sin(2*np.pi*np.cumsum(f)/SR) * env(len(d), 0.004, 0.07), g=0.2)), 0.7)
+# 휙: 더 낮고 느린 바람결
+d = t(0.7); n = rng.standard_normal(len(d)); a = 0.01 + 0.12 * np.sin(np.pi * d / 0.7) ** 2
+y = np.zeros_like(n); st = 0
+for i, v in enumerate(n): st += a[i] * (v - st); y[i] = st
+save('whoosh.wav', lp(y, 0.3) * np.sin(np.pi * d / 0.7) ** 1.5, 0.6)
+# 임팩트: 갈라지는 소리 없이 낮고 둥근 '둥'
+d = t(2.0); boom = np.sin(2*np.pi*(48*np.exp(-d*2.5)+32)*d) * env(len(d), 0.012, 0.6)
+save('impact.wav', soft(verb(boom + lp2(rng.standard_normal(len(d)), 0.05) * env(len(d), 0.01, 0.12) * 0.2, g=0.2), 0.012), 0.75)
+# 라이저: 잡음 줄이고 사인파 위주
+d = t(1.5); f = 220 + 660 * (d / 1.5) ** 2
+save('riser.wav', (np.sin(2*np.pi*np.cumsum(f)/SR) * 0.6 + lp2(rng.standard_normal(len(d)), 0.06) * 0.25) * (d / 1.5) ** 2.5, 0.55)
 # 함성 (군중 노이즈)
-d = t(1.6); crowd = sum(lp(rng.standard_normal(len(d)), 0.05 + 0.03 * k) for k in range(4))
-save('crowd.wav', crowd * np.minimum(1, d / 0.25) * np.exp(-np.maximum(0, d - 0.9) * 4), 0.7)
+d = t(1.6); crowd = sum(lp(rng.standard_normal(len(d)), 0.03 + 0.02 * k) for k in range(4))
+save('crowd.wav', crowd * np.minimum(1, d / 0.35) * np.exp(-np.maximum(0, d - 0.9) * 3), 0.55)
 # 바람
-d = t(2.6); save('wind.wav', lp(rng.standard_normal(len(d)), 0.015) * np.sin(np.pi * d / 2.6), 0.6)
+d = t(2.6); save('wind.wav', lp2(rng.standard_normal(len(d)), 0.012) * np.sin(np.pi * d / 2.6), 0.5)
 # 숨소리
-d = t(0.7); save('breath.wav', lp(rng.standard_normal(len(d)), 0.18) * np.sin(np.pi * d / 0.7) ** 2, 0.5)
+d = t(0.7); save('breath.wav', lp2(rng.standard_normal(len(d)), 0.12) * np.sin(np.pi * d / 0.7) ** 2, 0.4)
 
 # ── 임시 음악: 124 BPM 스포츠 펄스 (2.5초부터, 28.5초부터 빌드업, 29.5초 정지 → 타이틀 임팩트)
 total = 32.0; bpm = 124; beat = 60 / bpm

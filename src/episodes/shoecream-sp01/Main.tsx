@@ -1257,6 +1257,65 @@ const SC_REAL: Record<number, R> = {
     </AbsoluteFill>); return <L />;
   },
   28: (d) => (<AbsoluteFill><Photo k="feet" d={d} pos="50% 60%" move={{ s: [1.05, 1.2], x: [40, -40] }} /><Cap t="Saucony · SPEEDROLL" color={BRC.Saucony} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
+  // 컷 29 재기획 (견본): 실사 옆모습 + 큰 글자. 글자 최소 30px, 핵심 숫자 64px 이상
+  29: (d) => {
+    const DROP: Array<[string, string]> = [["adidas", "4mm"], ["ASICS", "5mm"], ["HOKA", "7mm"], ["NIKE", "8mm"], ["New Balance", "8mm"], ["Saucony", "8mm"]];
+    const L: React.FC = () => {
+      const f = useCurrentFrame();
+      const { fps } = useVideoConfig();
+      const bx = 40, by = 160, sc = 0.646; // 사진 상자 (1920x1122 원본 → 1240x725)
+      const P = (x: number, y: number) => [bx + x * sc, by + y * sc];
+      const [hx, hTop] = P(1690, 640); const [, hBot] = P(1690, 905);
+      const [fx, fTop] = P(560, 715); const [, fBot] = P(560, 950);
+      const kh = lin(f, 8, 24, 0, 1, out3), kf = lin(f, 20, 36, 0, 1, out3);
+      const bracket = (x: number, top: number, bot: number, k: number, c: string) => (
+        <g opacity={k}>
+          <line x1={x} y1={bot} x2={x} y2={bot - (bot - top) * k} stroke={c} strokeWidth={10} strokeLinecap="round" />
+          <line x1={x - 26} y1={bot} x2={x + 26} y2={bot} stroke={c} strokeWidth={8} strokeLinecap="round" />
+          <line x1={x - 26} y1={bot - (bot - top) * k} x2={x + 26} y2={bot - (bot - top) * k} stroke={c} strokeWidth={8} strokeLinecap="round" />
+        </g>
+      );
+      return (
+        <AbsoluteFill style={{ background: "linear-gradient(135deg,#14171d 0%,#0a0b0e 100%)", fontFamily: FONT }}>
+          <div style={{ position: "absolute", left: bx, top: by, width: 1920 * sc, height: 1122 * sc, borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
+            <Img src={A(MEDIA.adios3.file)} style={{ width: "100%", height: "100%", transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
+          </div>
+          <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+            {bracket(hx, hTop, hBot, kh, "#ff5a3c")}
+            {bracket(fx, fTop, fBot, kf, "#3ec6ff")}
+          </svg>
+          <div style={{ position: "absolute", left: hx - 300, top: hTop - 110, width: 300, textAlign: "right", opacity: kh }}>
+            <span style={{ padding: "8px 20px", borderRadius: 12, background: "#ff5a3c", color: "#fff", fontSize: 40, fontWeight: 900 }}>뒤꿈치 높이</span>
+          </div>
+          <div style={{ position: "absolute", left: fx - 30, top: fTop - 110, opacity: kf }}>
+            <span style={{ padding: "8px 20px", borderRadius: 12, background: "#3ec6ff", color: "#06202c", fontSize: 40, fontWeight: 900 }}>앞발 높이</span>
+          </div>
+          {/* 오른쪽: 제목 + 브랜드 카드 */}
+          <div style={{ position: "absolute", left: 1320, top: 150, width: 560 }}>
+            <div style={{ color: "#fff", fontSize: 128, fontWeight: 900, lineHeight: 1, letterSpacing: -2, opacity: lin(f, 0, 10, 0, 1) }}>드롭</div>
+            <div style={{ marginTop: 18, color: "#fff", fontSize: 44, fontWeight: 800, lineHeight: 1.25, opacity: lin(f, 6, 16, 0, 1) }}>
+              <span style={{ color: "#ff8a70" }}>뒤꿈치</span> − <span style={{ color: "#7fd6ff" }}>앞발</span><br />높이 차이
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 34 }}>
+              {DROP.map(([n, v], i) => {
+                const sp = spring({ frame: f - 40 - i * 5, fps, config: { damping: 13, stiffness: 170 } });
+                return (
+                  <div key={i} style={{ height: 128, borderRadius: 18, background: "rgba(255,255,255,0.08)", borderTop: `8px solid ${BRC[n]}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `scale(${sp})`, opacity: Math.min(1, sp * 1.4) }}>
+                    <div style={{ color: "#fff", fontSize: 64, fontWeight: 900, lineHeight: 1 }}>{v}</div>
+                    <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 30, fontWeight: 700, marginTop: 8 }}>{n}</div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ marginTop: 16, color: "rgba(255,255,255,0.7)", fontSize: 28, fontWeight: 600, opacity: lin(f, 70, 80, 0, 1) }}>공식 발표 기준 · 브랜드순</div>
+          </div>
+          <div style={{ position: "absolute", left: bx, top: by + 1122 * sc + 14, color: "rgba(255,255,255,0.75)", fontSize: 28, fontWeight: 600 }}>사진 속 모델: adidas Adios Pro 3 (참고) · 표시는 이해를 돕는 그림</div>
+          <Credit k="adios3" />
+        </AbsoluteFill>
+      );
+    };
+    return <L />;
+  },
   30: (d) => (<AbsoluteFill><Moving v="v_nycstart" alt="boston" d={d} from={CLIP.nyc[0]} move={{ s: [1.05, 1.12] }} filter="brightness(0.75)" /><QCard n={4} t={QS[3]} big at={4} /><Note t={VIDEO.v_nycstart ? "2026 뉴욕 마라톤 출발" : "2019 보스턴 마라톤"} at={20} /></AbsoluteFill>),
   31: (d) => (<AbsoluteFill><Photo k="metaspeed" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="사진 속 모델: ASICS Metaspeed Edge Paris (2024 류블랴나 마라톤)" /></AbsoluteFill>),
   33: (d) => {
@@ -1383,6 +1442,7 @@ const SubsAll: React.FC = () => {
   );
 };
 const S29 = Math.round(29.5 * 30);
+const SFX_GAIN = 0.7; // 효과음 전체 음량 (사장님: 더 부드럽게)
 const speakingAll = (f: number) => CUTS_T.some((c) => f >= c.ns - 5 && f <= c.ne + 6);
 
 export const SP01_MAIN_FRAMES = TOTAL;
@@ -1405,8 +1465,8 @@ export const SP01Main: React.FC = () => (
     <SubsAll />
     <Audio src={A("voice/voice.mp3")} />
     <Audio src={A("sfx/bgm_full.mp3")} volume={(f) => (speakingAll(f) ? 0.2 : 0.45)} />
-    {SFX30.map(([at, file, v], i) => <Sequence key={`a${i}`} from={at} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v} /></Sequence>)}
-    {SFX_CUT.map(([n, off, file, v], i) => { const c = CUTS_T.find((x) => x.n === n)!; return <Sequence key={`b${i}`} from={c.s + off} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v} /></Sequence>; })}
+    {SFX30.map(([at, file, v], i) => <Sequence key={`a${i}`} from={at} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v * SFX_GAIN} /></Sequence>)}
+    {SFX_CUT.map(([n, off, file, v], i) => { const c = CUTS_T.find((x) => x.n === n)!; return <Sequence key={`b${i}`} from={c.s + off} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v * SFX_GAIN} /></Sequence>; })}
   </AbsoluteFill>
 );
 void Icon; void RaceClock; void MEDIA;
