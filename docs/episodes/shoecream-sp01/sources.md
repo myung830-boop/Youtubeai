@@ -71,9 +71,10 @@
 | london25 | 65 | 2025 London Marathon - 17.jpg | p_a_h | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:2025_London_Marathon_-_17.jpg |
 | london25b | 83 | 2025 London Marathon - 33.jpg | p_a_h | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:2025_London_Marathon_-_33.jpg |
 
-## 영상 (사장님이 Drive `02_소스영상_MP4(H.264)`에 올려 주심 — 10MB 넘는 5편은 아직 못 받음)
+## 영상
 
-Wikimedia 원본 서버가 이 작업 환경의 요청을 거절(429)해, 사장님이 직접 받아 Drive에 올려 주셨습니다(출처·라이선스: Drive `출처_라이선스.txt`). Drive 연결 도구가 10MB 넘는 파일은 못 받아서 ✅ 2편만 들어갔고, 나머지 컷은 위 사진으로 대체 중입니다. 파일을 `public/shoecream-sp01/video/`에 넣고 `media.ts`의 `VIDEO`에 등록하면 바로 영상으로 바뀝니다.
+사장님이 Drive `02_소스영상_MP4(H.264)`에 올려 주신 7편 중 받을 수 있었던 2편(✅)만 씁니다 (사장님 결정 2026-12-04: "있는 영상만 넣자").
+나머지는 Drive 연결 도구의 10MB 제한으로 받지 못해, 해당 컷은 위 표의 사진으로 갑니다. 출처·라이선스 원문: Drive `출처_라이선스.txt`.
 
 | 키 | 넣을 컷 | 내용 | 작가 | 라이선스 |
 |---|---|---|---|---|
