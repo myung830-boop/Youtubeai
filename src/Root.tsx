@@ -21,6 +21,7 @@ import { calcEp005, Ep005Video } from "./episodes/ep005/Ep005Video";
 import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
+import { calcShoe01, Shoe01Video } from "./shoecream/Shoe01";
 
 loadFonts();
 
@@ -105,6 +106,10 @@ export const RemotionRoot: React.FC = () => (
 
     {/* 실험 #003: public/ep003/voice.mp3 + voice.srt */}
     <Composition id="Ep003" component={Ep003Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep003/voice.mp3", srt: "ep003/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp003} />
+
+    {/* 슈크림 특집 '명품 신발 도감': public/shoe01/voice.mp3 + voice.srt (녹음 받으면 audio에 "shoe01/voice.mp3") */}
+    <Composition id="Shoe01" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3" }} calculateMetadata={calcShoe01} />
+    <Composition id="Shoe01Sample" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3", endSec: 49.5 }} calculateMetadata={calcShoe01} />
 
     {/* 실험 #001 스토리보드 장면 */}
     {Object.entries(EP001_SCENES).map(([k, C]) => (
