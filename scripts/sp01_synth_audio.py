@@ -1,0 +1,76 @@
+"""슈크림 SP01 첫 30초 테스트용 임시 효과음·음악 합성 (무료, 라이선스 문제 없음).
+실행: python3 scripts/sp01_synth_audio.py → public/shoecream-sp01/sfx/*.wav, bgm_test.wav"""
+import numpy as np, wave, os
+SR = 48000
+OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'shoecream-sp01', 'sfx')
+os.makedirs(OUT, exist_ok=True)
+rng = np.random.default_rng(7)
+def save(name, x, peak=0.9):
+    x = np.asarray(x, dtype=np.float64); m = np.max(np.abs(x)) or 1
+    x = (x / m * peak * 32767).astype(np.int16)
+    with wave.open(os.path.join(OUT, name), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())
+def t(d): return np.arange(int(SR * d)) / SR
+def lp(x, a):  # 1차 저역통과
+    y = np.zeros_like(x); s = 0.0
+    for i, v in enumerate(x): s += a * (v - s); y[i] = s
+    return y
+def env(n, att, dec):
+    tt = np.arange(n) / SR; e = np.minimum(1, tt / max(att, 1e-4)) * np.exp(-tt / dec); return e
+# 발소리 (착지 "탁")
+d = t(0.25); thud = np.sin(2*np.pi*(90*np.exp(-d*18)+50)*d) * env(len(d), 0.002, 0.05)
+grit = lp(rng.standard_normal(len(d)), 0.25) * env(len(d), 0.001, 0.03)
+save('step.wav', thud * 1.0 + grit * 0.6)
+# 시계 틱
+d = t(0.06); save('tick.wav', np.sin(2*np.pi*3200*d) * env(len(d), 0.0005, 0.008) + rng.standard_normal(len(d)) * env(len(d), 0.0003, 0.004) * 0.4)
+# 분리음 (기계적 "철컥")
+d = t(0.18); save('click.wav', (np.sin(2*np.pi*1400*d) * 0.5 + rng.standard_normal(len(d)) * 0.5) * env(len(d), 0.0005, 0.02) + np.sin(2*np.pi*220*d) * env(len(d), 0.001, 0.05) * 0.6)
+# 물방울
+d = t(0.3); f = 600 + 1400 * (d / 0.3) ** 0.5
+save('drop.wav', np.sin(2*np.pi*np.cumsum(f)/SR) * env(len(d), 0.002, 0.06))
+# 휙 (스윕 노이즈)
+d = t(0.5); n = rng.standard_normal(len(d)); a = 0.02 + 0.5 * np.sin(np.pi * d / 0.5) ** 2
+y = np.zeros_like(n); s = 0
+for i, v in enumerate(n): s += a[i] * (v - s); y[i] = s
+save('whoosh.wav', y * np.sin(np.pi * d / 0.5))
+# 임팩트 (타이틀)
+d = t(1.6); boom = np.sin(2*np.pi*(55*np.exp(-d*3)+35)*d) * env(len(d), 0.003, 0.45)
+crack = lp(rng.standard_normal(len(d)), 0.5) * env(len(d), 0.001, 0.08)
+save('impact.wav', boom + crack * 0.7)
+# 라이저 (타이틀 직전)
+d = t(1.5); f = 200 + 1800 * (d / 1.5) ** 2
+save('riser.wav', (np.sin(2*np.pi*np.cumsum(f)/SR) * 0.3 + lp(rng.standard_normal(len(d)), 0.3) * 0.7) * (d / 1.5) ** 2)
+# 함성 (군중 노이즈)
+d = t(1.6); crowd = sum(lp(rng.standard_normal(len(d)), 0.05 + 0.03 * k) for k in range(4))
+save('crowd.wav', crowd * np.minimum(1, d / 0.25) * np.exp(-np.maximum(0, d - 0.9) * 4), 0.7)
+# 바람
+d = t(2.6); save('wind.wav', lp(rng.standard_normal(len(d)), 0.015) * np.sin(np.pi * d / 2.6), 0.6)
+# 숨소리
+d = t(0.7); save('breath.wav', lp(rng.standard_normal(len(d)), 0.18) * np.sin(np.pi * d / 0.7) ** 2, 0.5)
+
+# ── 임시 음악: 124 BPM 스포츠 펄스 (2.5초부터, 28.5초부터 빌드업, 29.5초 정지 → 타이틀 임팩트)
+total = 32.0; bpm = 124; beat = 60 / bpm
+mus = np.zeros(int(SR * total))
+def add(x, at, g=1.0):
+    i = int(at * SR); j = min(len(mus), i + len(x)); mus[i:j] += x[:j - i] * g
+dk = t(0.35); kick = np.sin(2*np.pi*(110*np.exp(-dk*25)+45)*dk) * env(len(dk), 0.001, 0.12)
+dh = t(0.06); hat = (rng.standard_normal(len(dh)) - lp(rng.standard_normal(len(dh)), 0.6)) * env(len(dh), 0.0005, 0.015)
+ds = t(0.2); snare = rng.standard_normal(len(ds)) * env(len(ds), 0.001, 0.06) * 0.7 + np.sin(2*np.pi*190*ds) * env(len(ds), 0.001, 0.05)
+dbass = t(beat * 0.9)
+roots = [55.0, 55.0, 65.41, 49.0]
+tt = 2.5; k = 0
+while tt < 29.4:
+    add(kick, tt, 0.9)
+    if k % 2 == 1: add(snare, tt, 0.45)
+    add(hat, tt + beat / 2, 0.25)
+    if tt > 10: add(hat, tt + beat / 4, 0.12); add(hat, tt + 3 * beat / 4, 0.12)
+    r = roots[(k // 4) % 4]
+    add(np.sin(2*np.pi*r*dbass) * env(len(dbass), 0.01, 0.25) * 0.8 + np.sin(2*np.pi*2*r*dbass) * env(len(dbass), 0.01, 0.15) * 0.2, tt + beat / 2, 0.55)
+    tt += beat; k += 1
+pad_t = t(total); pad = np.zeros_like(pad_t)
+for f0 in (220, 277.18, 329.63):
+    pad += np.sin(2*np.pi*f0*pad_t + 0.3 * np.sin(2*np.pi*0.2*pad_t))
+pad *= np.clip((pad_t - 2.5) / 3, 0, 1) * np.clip((29.5 - pad_t) / 0.05, 0, 1) * 0.05
+mus += pad
+save('bgm_test.wav', mus, 0.8)
+print('ok', sorted(os.listdir(OUT)))
