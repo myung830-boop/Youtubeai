@@ -1,11 +1,15 @@
-// 슈크림 특집 SP01 — 본편 7분 (크레딧 0: 썸네일 + 모션그래픽 + 임시 화면)
+// 슈크림 특집 SP01 — 본편 7분 (실사 무료 자료 + 모션그래픽). 실사 장면은 SC_REAL, 설명 그래픽은 SC
 // 컷 시간은 data.ts (녹음 timing.json 기준). 실물 촬영·AI·자료 사진 자리는 TempTag 로 표시.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { CUTS_T, TOTAL } from "./data";
 import {
-  A, BRANDS, BrandCard, cl, DirtyShoe, Exploded, FONT, HandsLift, Icon, MID, RaceClock, RunLow, SFX as SFX30, Shoe, SOLE_TOP, SoleGrid, TempTag, ThumbDive, Title, UPPER, Vignette,
+  A, BRANDS, cl, Exploded, FONT, Icon, MID, RaceClock, SFX as SFX30, Shoe, SOLE_TOP, ThumbDive, Title, UPPER, Vignette,
 } from "./First30";
+import { Credit, Moving, Photo, PhotoCard, Shade, Split } from "./Real";
+import { CLIP, MEDIA, MediaKey, VIDEO } from "./media";
+// 남은 모션그래픽 컷은 의도한 설명 화면이므로 '임시 자리' 표시를 쓰지 않는다
+const TempTag: React.FC<{ kind: string; text: string }> = () => null;
 
 const io = Easing.inOut(Easing.cubic);
 const out3 = Easing.out(Easing.cubic);
@@ -1115,8 +1119,241 @@ const SC: Record<number, R> = {
   },
 };
 
+
+// ── 실사 장면 (무료 자료: Wikimedia Commons · 출처 표기) — 자료 목록 docs/episodes/shoecream-sp01/sources.md
+// 사진 속 모델이 대본의 모델과 다르면 반드시 '사진 속 모델' 을 밝힌다.
+const Note: React.FC<{ t: string; at?: number }> = ({ t, at = 6 }) => {
+  const f = useCurrentFrame();
+  return <div style={{ position: "absolute", left: 70, bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.55)", color: "rgba(255,255,255,0.88)", fontFamily: FONT, fontSize: 24, fontWeight: 600, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
+};
+const Chip: React.FC<{ t: string; x: number; y: number; at?: number; color?: string; size?: number }> = ({ t, x, y, at = 8, color = "#ff6a4d", size = 40 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 160 } });
+  return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${sp})`, padding: "10px 26px", borderRadius: 40, background: "rgba(10,12,16,0.82)", border: `3px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: size, fontWeight: 800, whiteSpace: "nowrap" }}>{t}</div>;
+};
+// 사진 위 가리킴 선 + 라벨
+const Point: React.FC<{ x: number; y: number; tx: number; ty: number; t: string; at?: number; color?: string }> = ({ x, y, tx, ty, t, at = 10, color = "#ffd86b" }) => {
+  const f = useCurrentFrame();
+  const k = lin(f, at, at + 12, 0, 1, out3);
+  return (
+    <>
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <circle cx={x} cy={y} r={12 * k} fill={color} stroke="#000" strokeWidth={2} />
+        <line x1={x} y1={y} x2={x + (tx - x) * k} y2={y + (ty - y) * k} stroke={color} strokeWidth={4} />
+      </svg>
+      <div style={{ position: "absolute", left: tx, top: ty, transform: "translate(-50%,-50%)", opacity: k, padding: "8px 20px", borderRadius: 12, background: "rgba(10,12,16,0.85)", border: `2.5px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: 36, fontWeight: 800, whiteSpace: "nowrap" }}>{t}</div>
+    </>
+  );
+};
+const Flash: React.FC<{ at: number }> = ({ at }) => { const f = useCurrentFrame(); return <AbsoluteFill style={{ background: "#fff", opacity: f >= at ? Math.exp(-(f - at) / 4) * 0.7 : 0 }} />; };
+
+// 오프닝 (첫 30초 실사판)
+const OpRun: React.FC = () => (<AbsoluteFill><Moving v="v_runform" alt="feet" altPos="50% 70%" d={75} from={CLIP.runform[0]} rate={0.6} move={{ s: [1.15, 1.05] }} /><Vignette k={0.5} /></AbsoluteFill>);
+const OP_BRAND: Array<{ k: MediaKey; pos: string; note: string }> = [
+  { k: "vfwear", pos: "50% 60%", note: "사진 속 모델: Nike Vaporfly Next% (참고)" },
+  { k: "adios3", pos: "50% 55%", note: "사진 속 모델: adidas Adios Pro 3 (참고)" },
+  { k: "metaspeed", pos: "60% 60%", note: "사진 속 모델: ASICS Metaspeed Edge Paris (참고)" },
+  { k: "hokafoot", pos: "50% 45%", note: "사진 속 모델: HOKA 러닝화 (참고)" },
+  { k: "track", pos: "50% 60%", note: "" },
+  { k: "sunrise", pos: "50% 60%", note: "" },
+];
+const OpBrand: React.FC<{ i: number }> = ({ i }) => {
+  const f = useCurrentFrame();
+  const b = BRANDS[i];
+  const o = OP_BRAND[i];
+  const band = lin(f, 0, 5, -40, 0, out3);
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", fontFamily: FONT }}>
+      <Photo k={o.k} d={24} pos={o.pos} move={{ s: [1.12, 1.02], x: [30, -20] }} credit={false} />
+      <div style={{ position: "absolute", left: `${band}%`, top: -200, width: 520, height: 1500, background: b.color, transform: "skewX(-14deg)", transformOrigin: "top left", opacity: 0.85, mixBlendMode: "multiply" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)" }} />
+      <div style={{ position: "absolute", right: 110, top: 170, textAlign: "right", color: "#fff", textShadow: "0 4px 20px rgba(0,0,0,0.7)" }}>
+        <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>{b.name}</div>
+        <div style={{ display: "inline-block", marginTop: 22, padding: "10px 24px", borderRadius: 40, border: `3px solid ${b.color}`, background: "rgba(0,0,0,0.45)", fontSize: 40, fontWeight: 700 }}>{b.model}</div>
+      </div>
+      {o.note && <Note t={o.note} at={0} />}
+      <Credit k={o.k} />
+    </AbsoluteFill>
+  );
+};
+const OpWhat: React.FC = () => (
+  <AbsoluteFill>
+    <Photo k="wall2" d={150} move={{ s: [1.0, 1.18], x: [0, -60] }} />
+    <Shade top={0.2} bottom={0.5} />
+    <Chip t="무엇이 다를까?" x={960} y={440} at={20} size={70} color="#fff" />
+  </AbsoluteFill>
+);
+const OP_KEYS: Array<{ k?: MediaKey; t: string; pos?: string }> = [
+  { k: "disrear", t: "쿠셔닝", pos: "40% 60%" }, { k: "afzoom", t: "반발력", pos: "50% 50%" }, { t: "카본 플레이트" }, { k: "vfwear", t: "경량화", pos: "50% 70%" },
+];
+const OpKeys: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: "#0b0c0f", fontFamily: FONT }}>
+      {OP_KEYS.map((q, i) => {
+        const x = (i % 2) * 962, y = Math.floor(i / 2) * 542;
+        const k = lin(f, 6 + i * 16, 18 + i * 16, 0, 1, out3);
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: y, width: 958, height: 538, overflow: "hidden", opacity: k, transform: `scale(${0.9 + k * 0.1})` }}>
+            {q.k ? <Img src={A(MEDIA[q.k].file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: q.pos, transform: `scale(${1.05 + f / 1500})` }} />
+              : <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, #262b35 0%, #050506 75%)", alignItems: "center", justifyContent: "center", perspective: 1200 }}><div style={{ transform: `rotateX(50deg) rotateZ(${-20 + f * 0.3}deg)` }}><Plate w={760} /></div></AbsoluteFill>}
+            <div style={{ position: "absolute", left: 28, top: 28, padding: "8px 24px", borderRadius: 30, background: "rgba(10,12,16,0.85)", border: "3px solid #ff6a4d", color: "#fff", fontSize: 48, fontWeight: 800 }}>{q.t}</div>
+          </div>
+        );
+      })}
+      <Credit k={["disrear", "afzoom", "vfwear"]} />
+    </AbsoluteFill>
+  );
+};
+const OpClock: React.FC = () => {
+  const f = useCurrentFrame();
+  const sec = Math.min(30, Math.floor(lin(f, 0, 75, 0, 30, Easing.out(Easing.quad))));
+  const frozen = f >= 75;
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <Photo k="berlinpack" d={100} pos="50% 45%" move={{ s: [1.05, 1.15], x: [20, -40] }} filter="brightness(0.65)" />
+      <Clock t={`1:59:${String(sec).padStart(2, "0")}`} size={200} y="42%" scale={frozen ? 1 + 0.12 * Math.exp(-(f - 75) / 5) : 1} />
+      <Flash at={75} />
+    </AbsoluteFill>
+  );
+};
+const OpDirty: React.FC = () => <AbsoluteFill><Photo k="muddy" d={50} move={{ s: [1.12, 1.02] }} /><Vignette k={0.5} /></AbsoluteFill>;
+const OpHands: React.FC = () => <AbsoluteFill><Photo k="shoewash" d={135} pos="50% 55%" move={{ s: [1.3, 1.05], y: [-30, 0] }} /><Vignette k={0.5} /></AbsoluteFill>;
+
+// 컷 07~84 실사판 (없는 컷은 아래 SC 의 모션그래픽 그대로)
+const SC_REAL: Record<number, R> = {
+  7: (d) => {
+    const L: React.FC = () => (<AbsoluteFill>
+      <Photo k="wall1" d={d} move={{ s: [1.15, 1.02], x: [-40, 40] }} />
+      <Shade top={0.1} bottom={0.4} />
+      {["데일리", "템포", "안정화", "트레일", "레이싱"].map((t, i) => <Chip key={i} t={t} x={260 + i * 350} y={480} at={6 + i * 6} />)}
+    </AbsoluteFill>); return <L />;
+  },
+  8: (d) => (<AbsoluteFill><Photo k="mist" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -80] }} /><Shade /><BigChip t="데일리 러닝화" top={120} /><Note t="쿠션 · 내구성" at={30} /></AbsoluteFill>),
+  9: (d) => (<AbsoluteFill><Photo k="trackman" d={d} pos="50% 55%" move={{ s: [1.2, 1.05], x: [-60, 20] }} /><Shade /><BigChip t="템포화" top={120} /><Note t="가볍고 경쾌하게" at={30} /></AbsoluteFill>),
+  10: (d) => <Split a="kayano" b="altra" d={d} pa="50% 55%" pb="40% 55%" la="안정화" sa="발 안쪽 지지 · 사진: ASICS GEL-Kayano 19" lb="트레일화" sb="산길용 · 사진: Altra Lone Peak" />,
+  11: (d) => {
+    const L: React.FC = () => { const f = useCurrentFrame(); const k = lin(f, 6, 20, 0, 1); return (<AbsoluteFill style={{ fontFamily: FONT }}>
+      <Photo k="berlinpros" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], y: [0, -30] }} filter="brightness(0.8)" />
+      <Shade top={0.4} bottom={0.4} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center", color: "#fff", fontSize: 110, fontWeight: 800, opacity: k, transform: `translateY(${(1 - k) * 30}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>레이싱화 = 대회용</div>
+      <Note t="2025 베를린 마라톤 엘리트 그룹" at={20} />
+    </AbsoluteFill>); }; return <L />;
+  },
+  12: (d) => <Split a="pegasus" b="vfwear" d={d} pa="40% 55%" pb="50% 65%" la="훈련화" sa="사진: Nike Pegasus 38" lb="대회용" sb="사진: Nike Vaporfly Next%" />,
+  15: (d) => (<AbsoluteFill><Photo k="disrear" d={d} pos="45% 60%" move={{ s: [1.05, 1.3], x: [0, 60] }} /><QCard n={1} t={QS[0]} at={50} /><Note t="잘라 본 러닝화 속 미드솔 폼 (참고 사진)" at={10} /></AbsoluteFill>),
+  17: (d) => (<AbsoluteFill><Photo k="adios3" d={d} pos="50% 55%" move={{ s: [1.05, 1.15], x: [0, -40] }} /><BigChip t="단일 폼 — 한 가지 폼으로 채움" top={110} size={42} /><Note t="사진 속 모델: adidas Adios Pro 3 (이전 세대)" /></AbsoluteFill>),
+  19: (d) => (<AbsoluteFill><Photo k="afzoom" d={d} pos="50% 50%" move={{ s: [1.25, 1.05] }} /><Cap t="나이키 · 폼 속 공기 쿠션 (Air Zoom 유닛)" color={BRC.NIKE} /><Note t="사진 속 모델: Nike Alphafly Next% (1세대)" /></AbsoluteFill>),
+  21: (d) => (<AbsoluteFill><Photo k="kipberlin" d={d} pos="55% 75%" move={{ s: [1.6, 1.8], x: [0, -40], y: [-120, -160] }} filter="brightness(0.7)" /><QCard n={2} t={QS[1]} big at={4} /></AbsoluteFill>),
+  25: (d) => (<AbsoluteFill><Moving v="v_runform" alt="runstyles" altPos="50% 85%" d={d} from={CLIP.runform[1]} rate={0.5} move={{ s: [1.2, 1.3] }} /><Vignette k={0.5} /></AbsoluteFill>),
+  26: (d) => (<AbsoluteFill><Photo k="track" d={d} pos="50% 70%" move={{ s: [1.05, 1.25], y: [0, -60] }} filter="brightness(0.75)" /><QCard n={3} t={QS[2]} big at={4} /></AbsoluteFill>),
+  27: (d) => {
+    const L: React.FC = () => (<AbsoluteFill>
+      <Photo k="hokafoot" d={d} pos="50% 42%" move={{ s: [1.05, 1.12] }} />
+      <svg width={1920} height={1080} style={{ position: "absolute" }}><Draw d="M560,700 C760,820 1180,830 1420,640" at={12} dur={30} stroke="#ffd86b" w={10} len={1200} /></svg>
+      <Cap t="HOKA · 메타로커 — 앞부분이 들린 밑창" color={BRC.HOKA} />
+      <Note t="사진 속 모델: HOKA 러닝화 (Rocket X 3 아님 · 참고)" />
+    </AbsoluteFill>); return <L />;
+  },
+  28: (d) => (<AbsoluteFill><Photo k="feet" d={d} pos="50% 60%" move={{ s: [1.05, 1.2], x: [40, -40] }} /><Cap t="Saucony · SPEEDROLL" color={BRC.Saucony} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
+  30: (d) => (<AbsoluteFill><Moving v="v_nycstart" alt="boston" d={d} from={CLIP.nyc[0]} move={{ s: [1.05, 1.12] }} filter="brightness(0.75)" /><QCard n={4} t={QS[3]} big at={4} /><Note t={VIDEO.v_nycstart ? "2026 뉴욕 마라톤 출발" : "2019 보스턴 마라톤"} at={20} /></AbsoluteFill>),
+  31: (d) => (<AbsoluteFill><Photo k="metaspeed" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="사진 속 모델: ASICS Metaspeed Edge Paris (2024 류블랴나 마라톤)" /></AbsoluteFill>),
+  33: (d) => {
+    const L: React.FC = () => { const f = useCurrentFrame(); return (<AbsoluteFill>
+      <Photo k="brannock2" d={d} pos="50% 50%" move={{ s: [1.1, 1.25], r: [0, 2] }} />
+      <div style={{ position: "absolute", left: 760, top: 520, width: lin(f, 15, 45, 0, 400), height: 8, background: "#e0503a", boxShadow: "0 0 12px rgba(0,0,0,0.5)" }} />
+      <Cap t="New Balance SC Elite v6 · 2E(넓은 발볼) 출시" color={BRC["New Balance"]} />
+      <Note t="발 길이·발볼을 재는 측정기 (참고 사진)" />
+    </AbsoluteFill>); }; return <L />;
+  },
+  34: (d) => (<AbsoluteFill><Photo k="hokadisp" d={d} pos="50% 60%" move={{ s: [1.05, 1.2] }} /><Cap t="HOKA · 안정적인 착지감" color={BRC.HOKA} /><Note t="출처: RUN(Outside) · Find My Footwear 리뷰 / 사진: HOKA 매장 진열 (참고)" /></AbsoluteFill>),
+  38: (d) => (<AbsoluteFill><Photo k="brannock" d={d} pos="50% 50%" move={{ s: [1.3, 1.05], r: [-3, 0] }} /><BigChip t="기록보다 먼저 — 내 주법 · 발 모양" top={120} size={42} /></AbsoluteFill>),
+  39: (d) => {
+    const L: React.FC = () => { const f = useCurrentFrame(); const sat = lin(f, 0, d, 1, 0); return (<AbsoluteFill style={{ background: "#0b0b0c", fontFamily: FONT }}>
+      <AbsoluteFill style={{ filter: `saturate(${sat})` }}><Photo k="zatopek" d={d} fit="contain" move={{ s: [0.9, 1.1] }} bg="#0b0b0c" /></AbsoluteFill>
+      <div style={{ position: "absolute", right: 80, top: 120, color: "#ff8a70", fontSize: 40, fontWeight: 800 }}>◀◀ REWIND</div>
+      <Note t="1948년 에밀 자토페크의 러닝화 (전시품)" at={8} />
+    </AbsoluteFill>); }; return <L />;
+  },
+  40: (d) => (<AbsoluteFill><Photo k="bikila60b" d={d} pos="70% 40%" move={{ s: [1.05, 1.25], x: [0, -80] }} /><Grain op={0.15} /><Cap t="1960 로마 올림픽 마라톤" at={10} /></AbsoluteFill>),
+  41: (d) => (<AbsoluteFill><Photo k="bikila60a" d={d} pos="50% 40%" move={{ s: [1.3, 1.08], y: [-40, 0] }} /><Grain op={0.15} /><Cap t="아베베 비킬라 · 2:15:16 (당시 세계 최고 기록)" at={14} /></AbsoluteFill>),
+  42: (d) => (
+    <AbsoluteFill style={{ background: "#14110d", fontFamily: FONT }}>
+      <PhotoCard k="bikilasprint" x={110} y={170} w={820} h={560} rot={-3} at={0} caption="1960 로마 · 맨발 · 2:15:16" />
+      <PhotoCard k="bikila64" x={990} y={150} w={820} h={560} rot={2.5} at={14} caption="1964 도쿄 · 신발 · 2:12:11" />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 900, textAlign: "center", color: "#ffb4a0", fontSize: 30, fontWeight: 700 }}>※ 기록 차이는 신발만의 효과가 아닙니다</div>
+      <Credit k={["bikilasprint", "bikila64"]} />
+    </AbsoluteFill>
+  ),
+  43: (d) => (
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #3a3127 0%, #15110c 100%)", fontFamily: FONT }}>
+      <Photo k="waffleiron" d={d} pos="50% 45%" move={{ s: [1.0, 1.1] }} filter="brightness(0.55)" credit={false} />
+      <PhotoCard k="bowerman" x={160} y={190} w={520} h={640} rot={-4} at={4} caption="빌 바우어만" />
+      <Cap t="육상 코치 · 나이키 공동창업자 · 1970년대 초 와플 실험" at={30} />
+      <Note t="오른쪽: 옛 와플 기계 (참고 사진 · 박물관 소장품)" at={20} />
+      <Credit k={["bowerman", "waffleiron"]} />
+    </AbsoluteFill>
+  ),
+  44: (d) => (<AbsoluteFill><Photo k="waffleracer" d={d} pos="50% 55%" move={{ s: [1.05, 1.3], r: [-4, 0] }} /><Cap t="와플 밑창 · Nike Waffle Racer (빈티지)" at={10} /></AbsoluteFill>),
+  45: (d) => {
+    const L: React.FC = () => (<AbsoluteFill style={{ background: "#e9e4d8", fontFamily: FONT }}>
+      <PhotoCard k="patent1" x={180} y={110} w={720} h={860} rot={-2} at={0} fit="contain" />
+      <PhotoCard k="patent2" x={1010} y={130} w={720} h={860} rot={2} at={14} fit="contain" />
+      <Chip t="US 3,793,750 · 1974" x={960} y={560} at={34} size={56} />
+      <Credit k="patent1" />
+    </AbsoluteFill>); return <L />;
+  },
+  46: (d) => (<AbsoluteFill><Photo k="tailwind" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [0, -40] }} /><Cap t="1978 · Nike Air (Tailwind)" at={8} color={BRC.NIKE} /><Note t="사진: 재출시 모델 (참고)" /></AbsoluteFill>),
+  47: (d) => {
+    const L: React.FC = () => { const f = useCurrentFrame(); const two = f > d * 0.5; return (<AbsoluteFill>
+      {!two ? <><Photo k="gel" d={d} pos="50% 55%" move={{ s: [1.05, 1.15] }} /><Cap t="1986 · ASICS GEL" color={BRC.ASICS} at={4} /><Note t="사진: GEL-1130 (참고)" at={4} /></>
+        : <Sequence from={Math.ceil(d * 0.5)}><Photo k="kipberlin" d={d} pos="50% 70%" move={{ s: [1.2, 1.35] }} /><Cap t="2010년대 후반 · 카본 플레이트의 시대" at={2} /><Note t="2023 베를린 마라톤" at={2} /></Sequence>}
+    </AbsoluteFill>); }; return <L />;
+  },
+  48: (d) => (<AbsoluteFill><Photo k="vfcut" d={d} pos="50% 70%" move={{ s: [1.12, 1.3], x: [0, -40] }} /><Note t="레이싱화를 반으로 자르는 모습 (Nike Vaporfly)" at={8} /></AbsoluteFill>),
+  49: (d) => (<AbsoluteFill><Photo k="disfront" d={d} pos="50% 55%" move={{ s: [1.08, 1.2] }} /><BigChip t="미드솔 = 발밑의 폼" top={110} /><Note t="잘라 본 러닝화 (참고 사진)" /></AbsoluteFill>),
+  52: (d) => (<AbsoluteFill><Moving v="v_runform" alt="berlinpros" altPos="50% 88%" d={d} from={CLIP.runform[2]} rate={0.5} move={{ s: [1.4, 1.55] }} /><BigChip t="반발력 = Energy Return" top={120} /></AbsoluteFill>),
+  55: (d) => (<AbsoluteFill><Photo k="treadmill" d={d} pos="50% 50%" move={{ s: [1.05, 1.18] }} /><Shade /><Cap t="에너지 소모 평균 약 4% 감소 · 출처: Hoogkamer 외 (2018), Sports Medicine" size={32} /><Note t="러닝머신 위 러너 (참고 사진)" /></AbsoluteFill>),
+  57: (d) => (<AbsoluteFill><Photo k="vfwear2" d={d} pos="50% 96%" move={{ s: [1.15, 1.3], y: [0, -30] }} /><BigChip t="갑피 — 얇은 니트 · 메쉬" top={110} /><Note t="사진 속 모델: Nike Vaporfly Next%" /></AbsoluteFill>),
+  58: (d) => (<AbsoluteFill><Photo k="freesole" d={d} pos="50% 50%" move={{ s: [0.92, 1.0], r: [2, 0] }} bg="#1a1712" /><BigChip t="밑창 고무 — 필요한 곳에만" top={110} /><Note t="러닝화 밑창 (참고 사진)" /></AbsoluteFill>),
+  60: (d) => (<AbsoluteFill><Photo k="berlinpack" d={d} pos="50% 50%" move={{ s: [1.05, 1.15], x: [40, -40] }} /><Shade /><Note t="2025 베를린 마라톤" /></AbsoluteFill>),
+  61: (d) => (<AbsoluteFill><Photo k="stopwatch" d={d} pos="50% 50%" move={{ s: [1.0, 1.25] }} filter="brightness(0.6)" /><Clock t="2:00:00" size={180} y="45%" /></AbsoluteFill>),
+  62: (d) => (<AbsoluteFill><Photo k="kiplondon" d={d} pos="60% 45%" move={{ s: [1.05, 1.2], x: [-30, 30] }} /><Cap t="2017 브레이킹2 (몬차) · 2:00:25 · 비공인" /><Note t="사진: 엘리우드 킵초게, 2018 런던 마라톤 (참고)" /></AbsoluteFill>),
+  63: (d) => (
+    <AbsoluteFill style={{ background: "#0b0c0f", fontFamily: FONT }}>
+      <Photo k="ineoslast" d={d} pos="50% 45%" move={{ s: [1.02, 1.12] }} credit={false} />
+      <PhotoCard k="ineosform" x={1330} y={300} w={460} h={520} rot={3} at={40} fit="contain" caption="페이스메이커 대형" />
+      <Cap t="2019 빈 · 1:59:40 · 페이스메이커 교대 등 특별 조건 → 비공인" size={32} />
+      <Credit k={["ineoslast", "ineosform"]} />
+    </AbsoluteFill>
+  ),
+  64: (d) => (<AbsoluteFill><Photo k="kiptum" d={d} pos="50% 30%" move={{ s: [1.05, 1.2], y: [0, 40] }} /><Cap t="2023 시카고 · 켈빈 킵툼 · 2:00:35 · 당시 세계기록" /></AbsoluteFill>),
+  65: (d) => (<AbsoluteFill><Moving v="v_london26" alt="sawe2" d={d} from={CLIP.london[0]} move={{ s: [1.05, 1.12] }} /><Cap t="2026.4.26 런던 마라톤" />{!VIDEO.v_london26 && <Note t="사진: 사바스찬 사웨, 2025 베를린 마라톤 (참고)" />}</AbsoluteFill>),
+  66: (d) => {
+    const L: React.FC = () => { const f = useCurrentFrame(); const tick = Math.min(30, Math.floor(lin(f, 0, 36, 24, 30, Easing.linear))); return (<AbsoluteFill style={{ fontFamily: FONT }}>
+      <Moving v="v_london26" alt="sawe" altPos="50% 25%" d={d} from={CLIP.london[1]} move={{ s: [1.1, 1.2] }} filter={f < 39 ? "brightness(0.55)" : "brightness(0.85)"} />
+      <Clock t={`1:59:${String(tick).padStart(2, "0")}`} size={180} y="40%" scale={f >= 39 ? 1 + 0.12 * Math.exp(-(f - 39) / 5) : 1} />
+      <Flash at={39} />
+      <Cap t="사바스찬 사웨 · 1:59:30 · 세계육상연맹 공인 세계기록" at={45} />
+      <Note t={VIDEO.v_london26 ? "같은 대회 2위 요미프 케젤차도 2시간 이내" : "사진: 사바스찬 사웨, 2025 베를린 마라톤 (참고) · 같은 대회 2위 케젤차도 2시간 이내"} at={60} />
+    </AbsoluteFill>); }; return <L />;
+  },
+  68: (d) => (<AbsoluteFill><Photo k="tamalpais" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [0, -60] }} /><Chip t="훈련" x={560} y={300} at={20} /><Chip t="코스" x={960} y={300} at={34} /><Chip t="날씨" x={1360} y={300} at={48} /></AbsoluteFill>),
+  69: (d) => (<AbsoluteFill><Photo k="muddy" d={d} pos="50% 50%" move={{ s: [1.2, 1.05] }} /><Vignette k={0.5} /></AbsoluteFill>),
+  71: (d) => (<AbsoluteFill><Photo k="drop" d={d} pos="50% 50%" move={{ s: [1.05, 1.15] }} /><BigChip t="① 최소 물" top={140} size={70} /></AbsoluteFill>),
+  72: (d) => (<AbsoluteFill><Photo k="drop2" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="필요한 만큼만 · 수분 노출 ↓" top={140} size={42} /></AbsoluteFill>),
+  73: (d) => (<AbsoluteFill><Photo k="foam" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="② 최소 세제" top={140} size={70} /></AbsoluteFill>),
+  75: (d) => (<AbsoluteFill><Photo k="shoewash" d={d} pos="50% 75%" move={{ s: [1.2, 1.35], y: [0, -40] }} /><Note t="세제 잔여물은 충분히 제거 · 사진: 신발 세척 (참고)" /></AbsoluteFill>),
+  77: (d) => (<AbsoluteFill><Photo k="dryline" d={d} pos="50% 50%" move={{ s: [1.05, 1.18], x: [30, -30] }} /><Chip t="과도한 열 ✕" x={560} y={240} at={20} color="#e0503a" /><Chip t="통풍 ○" x={1360} y={240} at={36} color="#4fc3a1" /></AbsoluteFill>),
+  78: (d) => (<AbsoluteFill><Photo k="drywall" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="충분히 자연건조" top={140} /></AbsoluteFill>),
+  81: (d) => (<AbsoluteFill><Moving v="v_arakawa" alt="mist" d={d} from={CLIP.arakawa[0]} move={{ s: [1.02, 1.1] }} /><Vignette k={0.4} /></AbsoluteFill>),
+  82: (d) => (<AbsoluteFill><Photo k="shoewash2" d={d} pos="50% 30%" move={{ s: [1.25, 1.1] }} /><BigChip t="그 이상은 → 신발세탁전문가에게" top={120} size={42} /></AbsoluteFill>),
+  83: (d) => (<AbsoluteFill><Moving v="v_budapest" alt="boston" d={d} from={CLIP.budapest[0]} move={{ s: [1.04, 1.12] }} /><Vignette k={0.4} /><Note t={VIDEO.v_budapest ? "2026 부다페스트 마라톤" : "2019 보스턴 마라톤"} at={10} /></AbsoluteFill>),
+};
+
 // 장면은 자기 Sequence 안에서 그려야 useCurrentFrame 이 컷 기준 프레임이 됨
-const Scene: React.FC<{ n: number; d: number }> = ({ n, d }) => <>{SC[n]?.(d)}</>;
+const Scene: React.FC<{ n: number; d: number }> = ({ n, d }) => <>{(SC_REAL[n] ?? SC[n])?.(d)}</>;
 
 // 컷별 효과음 [컷, 컷 안의 프레임, 파일, 볼륨]
 const SFX_CUT: Array<[number, number, string, number]> = [
@@ -1153,13 +1390,13 @@ export const SP01Main: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     {/* 첫 30초 (테스트와 동일) */}
     <Sequence from={0} durationInFrames={75}><ThumbDive /></Sequence>
-    <Sequence from={75} durationInFrames={75}><RunLow /></Sequence>
-    {BRANDS.map((_, i) => <Sequence key={i} from={150 + i * 24} durationInFrames={i === 5 ? 30 : 24}><BrandCard i={i} /></Sequence>)}
-    <Sequence from={300} durationInFrames={150}><Exploded /></Sequence>
-    <Sequence from={450} durationInFrames={150}><SoleGrid /></Sequence>
-    <Sequence from={600} durationInFrames={100}><RaceClock /></Sequence>
-    <Sequence from={700} durationInFrames={50}><DirtyShoe /></Sequence>
-    <Sequence from={750} durationInFrames={135}><HandsLift /></Sequence>
+    <Sequence from={75} durationInFrames={75}><OpRun /></Sequence>
+    {BRANDS.map((_, i) => <Sequence key={i} from={150 + i * 24} durationInFrames={i === 5 ? 30 : 24}><OpBrand i={i} /></Sequence>)}
+    <Sequence from={300} durationInFrames={150}><OpWhat /></Sequence>
+    <Sequence from={450} durationInFrames={150}><OpKeys /></Sequence>
+    <Sequence from={600} durationInFrames={100}><OpClock /></Sequence>
+    <Sequence from={700} durationInFrames={50}><OpDirty /></Sequence>
+    <Sequence from={750} durationInFrames={135}><OpHands /></Sequence>
     <Sequence from={S29} durationInFrames={930 - S29}><Title /></Sequence>
     {/* 컷 07~84 */}
     {CUTS_T.filter((c) => c.n >= 7).map((c) => (
@@ -1172,4 +1409,4 @@ export const SP01Main: React.FC = () => (
     {SFX_CUT.map(([n, off, file, v], i) => { const c = CUTS_T.find((x) => x.n === n)!; return <Sequence key={`b${i}`} from={c.s + off} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>
 );
-void Icon; void RaceClock;
+void Icon; void RaceClock; void MEDIA;
