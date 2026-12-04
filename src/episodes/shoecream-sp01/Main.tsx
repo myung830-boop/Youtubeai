@@ -8,6 +8,7 @@ import {
 } from "./First30";
 import { Credit, Moving, Photo, PhotoCard, Shade, Split } from "./Real";
 import { CLIP, MEDIA, MediaKey, VIDEO } from "./media";
+import { Count, DISPLAY, Echo, Marker, Rise, Track, useGrow } from "./Type";
 // 남은 모션그래픽 컷은 의도한 설명 화면이므로 '임시 자리' 표시를 쓰지 않는다
 const TempTag: React.FC<{ kind: string; text: string }> = () => null;
 
@@ -20,12 +21,13 @@ const BRC = Object.fromEntries(BRANDS.map((b) => [b.name, b.color]));
 // ── 공통 부품
 const Cap: React.FC<{ t: string; at?: number; color?: string; size?: number; top?: number }> = ({ t, at = 8, color = "#fff", size = 36, top = 64 }) => {
   const f = useCurrentFrame();
-  const k = lin(f, at, at + 12, 0, 1, out3);
+  const k = lin(f, at, at + 10, 0, 1, out3);
+  const g = useGrow(at, 8);
   if (!t) return null;
   return (
-    <div style={{ position: "absolute", left: 70, top, display: "flex", alignItems: "stretch", gap: 16, padding: "10px 22px 10px 12px", borderRadius: 12, background: "rgba(8,10,14,0.62)", opacity: k, transform: `translateX(${(1 - k) * -30}px)`, fontFamily: FONT, maxWidth: 1180 }}>
-      <div style={{ width: 6, background: color, borderRadius: 3 }} />
-      <div style={{ color: "#fff", fontSize: size, fontWeight: 700, lineHeight: 1.3, textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>{t}</div>
+    <div style={{ position: "absolute", left: 70, top, display: "flex", alignItems: "stretch", gap: 16, padding: "10px 22px 10px 12px", borderRadius: 12, background: `rgba(8,10,14,${0.62 * k})`, fontFamily: FONT, maxWidth: 1180 }}>
+      <div style={{ width: 6, background: color, borderRadius: 3, transform: `scaleY(${g})`, transformOrigin: "50% 0" }} />
+      <Rise t={t} at={at + 3} stagger={0.7} dur={14} style={{ color: "#fff", fontSize: size, fontWeight: 700, lineHeight: 1.3, textShadow: "0 2px 8px rgba(0,0,0,0.8)" }} />
     </div>
   );
 };
@@ -35,7 +37,7 @@ const BigChip: React.FC<{ t: string; at?: number; top?: number; color?: string; 
   const sp = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 150 } });
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", fontFamily: FONT }}>
-      <div style={{ padding: "12px 34px", borderRadius: 60, background: "rgba(10,12,16,0.7)", border: `2.5px solid ${color}`, color: "#fff", fontSize: size, fontWeight: 800, transform: `scale(${sp})`, opacity: f >= at ? 1 : 0, whiteSpace: "nowrap" }}>{t}</div>
+      <div style={{ padding: "12px 34px", borderRadius: 60, background: "rgba(10,12,16,0.7)", border: `2.5px solid ${color}`, color: "#fff", fontSize: size, fontWeight: 800, transform: `scale(${0.6 + sp * 0.4})`, opacity: f >= at ? Math.min(1, sp * 2) : 0, whiteSpace: "nowrap" }}><Rise t={t} at={at + 3} stagger={0.9} dur={14} /></div>
     </div>
   );
 };
@@ -49,9 +51,9 @@ const Label: React.FC<{ x: number; y: number; t: string; sub?: string; at?: numb
   const f = useCurrentFrame();
   const k = lin(f, at, at + 10, 0, 1, out3);
   return (
-    <div style={{ position: "absolute", left: x, top: y, transform: `translate(${align === "center" ? "-50%" : "0"}, ${(1 - k) * 16}px)`, opacity: k, textAlign: align, fontFamily: FONT, color, whiteSpace: "nowrap" }}>
-      <div style={{ fontSize: size, fontWeight: 800 }}>{t}</div>
-      {sub && <div style={{ fontSize: size * 0.55, fontWeight: 600, opacity: 0.7, marginTop: 4 }}>{sub}</div>}
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(${align === "center" ? "-50%" : "0"}, 0)`, textAlign: align, fontFamily: FONT, color, whiteSpace: "nowrap" }}>
+      {/^[\d≤≥약~.,% ]+[a-zA-Z%]*$/.test(t) ? <Count t={t} at={at} style={{ fontSize: size * 1.1, fontFamily: DISPLAY, lineHeight: 1.05, transformOrigin: "50% 70%" }} unitStyle={{ fontFamily: FONT, fontWeight: 800, fontSize: "0.6em" }} /> : <Rise t={t} at={at} stagger={1.2} style={{ fontSize: size, fontWeight: 800 }} />}
+      {sub && <div style={{ fontSize: size * 0.55, fontWeight: 600, opacity: 0.7 * k, marginTop: 4 }}>{sub}</div>}
     </div>
   );
 };
@@ -223,8 +225,8 @@ const QCard: React.FC<{ n: number; t: string; at?: number; big?: boolean }> = ({
   const sp = spring({ frame: f - at, fps, config: { damping: 13 } });
   return (
     <div style={{ position: "absolute", left: "50%", top: big ? "40%" : 140, transform: `translate(-50%,-50%) scale(${sp})`, fontFamily: FONT, textAlign: "center", background: "rgba(12,14,18,0.82)", border: "2px solid rgba(255,255,255,0.3)", borderRadius: 26, padding: big ? "34px 70px" : "16px 44px" }}>
-      <div style={{ color: "#ff7a5c", fontSize: big ? 40 : 28, fontWeight: 800, letterSpacing: 4 }}>QUESTION {n}</div>
-      <div style={{ color: "#fff", fontSize: big ? 84 : 48, fontWeight: 800, marginTop: 6 }}>{t}</div>
+      <Track t={`QUESTION ${n}`} at={at + 2} style={{ color: "#ff7a5c", fontSize: big ? 52 : 34, fontFamily: DISPLAY }} />
+      <Rise t={t} at={at + 8} stagger={1.3} style={{ color: "#fff", fontSize: big ? 84 : 48, fontWeight: 800, marginTop: 6 }} />
     </div>
   );
 };
@@ -1142,7 +1144,7 @@ const Point: React.FC<{ x: number; y: number; tx: number; ty: number; t: string;
         <circle cx={x} cy={y} r={12 * k} fill={color} stroke="#000" strokeWidth={2} />
         <line x1={x} y1={y} x2={x + (tx - x) * k} y2={y + (ty - y) * k} stroke={color} strokeWidth={4} />
       </svg>
-      <div style={{ position: "absolute", left: tx, top: ty, transform: "translate(-50%,-50%)", opacity: k, padding: "8px 20px", borderRadius: 12, background: "rgba(10,12,16,0.85)", border: `3px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: 44, fontWeight: 900, whiteSpace: "nowrap" }}>{t}</div>
+      <div style={{ position: "absolute", left: tx, top: ty, transform: "translate(-50%,-50%)", opacity: k, padding: "8px 20px", borderRadius: 12, background: "rgba(10,12,16,0.85)", border: `3px solid ${color}`, color: "#fff", fontFamily: FONT, fontSize: 44, fontWeight: 900, whiteSpace: "nowrap" }}><Rise t={t} at={at + 4} stagger={1} dur={14} /></div>
     </>
   );
 };
@@ -1169,7 +1171,7 @@ const OpBrand: React.FC<{ i: number }> = ({ i }) => {
       <div style={{ position: "absolute", left: `${band}%`, top: -200, width: 520, height: 1500, background: b.color, transform: "skewX(-14deg)", transformOrigin: "top left", opacity: 0.85, mixBlendMode: "multiply" }} />
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)" }} />
       <div style={{ position: "absolute", right: 110, top: 170, textAlign: "right", color: "#fff", textShadow: "0 4px 20px rgba(0,0,0,0.7)" }}>
-        <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>{b.name}</div>
+        <Rise t={b.name.toUpperCase()} at={1} stagger={0.9} dur={12} style={{ fontSize: 132, fontFamily: DISPLAY, letterSpacing: 1, lineHeight: 1 }} />
         <div style={{ display: "inline-block", marginTop: 22, padding: "10px 24px", borderRadius: 40, border: `3px solid ${b.color}`, background: "rgba(0,0,0,0.45)", fontSize: 40, fontWeight: 700 }}>{b.model}</div>
       </div>
       {o.note && <Note t={o.note} at={0} />}
@@ -1237,7 +1239,7 @@ const SC_REAL: Record<number, R> = {
     const L: React.FC = () => { const f = useCurrentFrame(); const k = lin(f, 6, 20, 0, 1); return (<AbsoluteFill style={{ fontFamily: FONT }}>
       <Photo k="berlinpros" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], y: [0, -30] }} filter="brightness(0.8)" />
       <Shade top={0.4} bottom={0.4} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center", color: "#fff", fontSize: 110, fontWeight: 800, opacity: k, transform: `translateY(${(1 - k) * 30}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>레이싱화 = 대회용</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center", color: "#fff", fontSize: 110, fontWeight: 800, textShadow: "0 6px 30px rgba(0,0,0,0.8)", opacity: Math.max(k, 1) }}><Rise t="레이싱화 = 대회용" at={6} stagger={1.6} /></div>
       <Note t="2025 베를린 마라톤 엘리트 그룹" at={20} />
     </AbsoluteFill>); }; return <L />;
   },
@@ -1292,7 +1294,7 @@ const SC_REAL: Record<number, R> = {
           </div>
           {/* 오른쪽: 제목 + 브랜드 카드 */}
           <div style={{ position: "absolute", left: 1320, top: 150, width: 560 }}>
-            <div style={{ color: "#fff", fontSize: 128, fontWeight: 900, lineHeight: 1, letterSpacing: -2, opacity: lin(f, 0, 10, 0, 1) }}>드롭</div>
+            <div style={{ position: "relative" }}><Echo t="드롭" at={2} n={2} gap={0.5} style={{ fontSize: 128, fontWeight: 900, lineHeight: 1, letterSpacing: -2 }} /><Rise t="드롭" at={0} stagger={3} dur={18} style={{ position: "relative", color: "#fff", fontSize: 128, fontWeight: 900, lineHeight: 1, letterSpacing: -2 }} /></div>
             <div style={{ marginTop: 18, color: "#fff", fontSize: 44, fontWeight: 800, lineHeight: 1.25, opacity: lin(f, 6, 16, 0, 1) }}>
               <span style={{ color: "#ff8a70" }}>뒤꿈치</span> − <span style={{ color: "#7fd6ff" }}>앞발</span><br />높이 차이
             </div>
@@ -1415,13 +1417,14 @@ const BG2: React.FC<{ photo?: MediaKey; pos?: string; light?: boolean }> = ({ ph
 const Head: React.FC<{ t: string; sub?: string; color?: string; at?: number; x?: number; y?: number; size?: number; box?: boolean; dark?: boolean; subColor?: string }> = ({ t, sub, color = "#ff6a4d", at = 0, x = 80, y = 64, size = 88, box, dark, subColor }) => {
   const f = useCurrentFrame();
   const k = lin(f, at, at + 12, 0, 1, out3);
-  const ks = lin(f, at + 6, at + 18, 0, 1, out3);
+  const g = useGrow(at, 10);
+  const nT = Array.from(t).length;
   return (
-    <div style={{ position: "absolute", left: x, top: y, display: "flex", gap: 22, padding: box ? "18px 30px 20px 22px" : 0, borderRadius: 20, background: box ? "rgba(8,10,14,0.78)" : "none", opacity: k, transform: `translateX(${(1 - k) * -30}px)`, fontFamily: FONT, maxWidth: 1760 }}>
-      <div style={{ width: 12, borderRadius: 6, background: color }} />
+    <div style={{ position: "absolute", left: x, top: y, display: "flex", gap: 22, padding: box ? "18px 30px 20px 22px" : 0, borderRadius: 20, background: box ? `rgba(8,10,14,${0.78 * k})` : "none", fontFamily: FONT, maxWidth: 1760 }}>
+      <div style={{ width: 12, borderRadius: 6, background: color, transform: `scaleY(${g})`, transformOrigin: "50% 0" }} />
       <div>
-        <div style={{ color: dark ? "#16181c" : "#fff", fontSize: size, fontWeight: 900, lineHeight: 1.05, letterSpacing: -1 }}>{t}</div>
-        {sub && <div style={{ color: subColor ?? (dark ? "#3a3d44" : "rgba(255,255,255,0.92)"), fontSize: 44, fontWeight: 800, marginTop: 12, opacity: ks }}>{sub}</div>}
+        <Rise t={t} at={at + 4} stagger={nT > 14 ? 0.8 : 1.4} dur={16} style={{ color: dark ? "#16181c" : "#fff", fontSize: size, fontWeight: 900, lineHeight: 1.05, letterSpacing: -1 }} />
+        {sub && <Rise t={sub} at={at + 10 + Math.min(nT, 14)} stagger={0.5} dur={14} style={{ color: subColor ?? (dark ? "#3a3d44" : "rgba(255,255,255,0.92)"), fontSize: 44, fontWeight: 700, marginTop: 12 }} />}
       </div>
     </div>
   );
@@ -1440,8 +1443,8 @@ const Foot2: React.FC<{ t: string; at?: number; y?: number; dark?: boolean }> = 
 };
 const Pill: React.FC<{ t: string; x: number; y: number; color: string; at?: number; size?: number; textColor?: string }> = ({ t, x, y, color, at = 0, size = 52, textColor = "#fff" }) => {
   const f = useCurrentFrame();
-  const k = lin(f, at, at + 10, 0, 1, out3);
-  return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${0.8 + k * 0.2})`, opacity: k, padding: "10px 28px", borderRadius: 16, background: color, color: textColor, fontFamily: FONT, fontSize: size, fontWeight: 900, whiteSpace: "nowrap" }}>{t}</div>;
+  const k = lin(f, at, at + 12, 0, 1, Easing.bezier(0.16, 1, 0.3, 1));
+  return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) skewX(${(1 - k) * -12}deg)`, clipPath: `inset(-4px ${(1 - k) * 100}% -4px 0 round 16px)`, padding: "10px 28px", borderRadius: 16, background: color, color: textColor, fontFamily: FONT, fontSize: size, fontWeight: 900, whiteSpace: "nowrap" }}><Rise t={t} at={at + 4} stagger={0.8} dur={14} /></div>;
 };
 // 사진 상자 (cut 29 와 같은 adios3 옆모습). 원본 좌표 → 화면 좌표
 const PhotoBox: React.FC<{ k: MediaKey; x: number; y: number; w: number; d: number }> = ({ k, x, y, w, d }) => {
@@ -1462,11 +1465,14 @@ const Evo: React.FC<{ d: number; sub: string; freeze?: boolean }> = ({ d, sub, f
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 30% 45%, #1f3266 0%, #070910 75%)", fontFamily: FONT, overflow: "hidden" }}>
       <Feather x={1240} y={fz ? 180 : 40 + f * 3.2} s={1.6} r={fz ? 18 : 18 + f * 0.5} />
       <Feather x={1560} y={fz ? 120 : -40 + f * 2.6} s={1.0} r={-10} />
-      <div style={{ position: "absolute", left: 110, top: 200, color: "#fff", fontSize: 280, fontWeight: 900, letterSpacing: -8, lineHeight: 1, opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>97g</div>
+      <div style={{ position: "absolute", left: 110, top: 190, opacity: Math.max(k, 1) }}>
+        <Echo t="97g" at={14} n={3} gap={0.22} color="rgba(140,180,255,0.7)" style={{ fontSize: 300, fontFamily: DISPLAY, lineHeight: 1, letterSpacing: 2 }} />
+        <Count t="97g" at={4} dur={22} style={{ position: "relative", color: "#fff", fontSize: 300, fontFamily: DISPLAY, lineHeight: 1, letterSpacing: 2 }} unitStyle={{ fontSize: "0.7em" }} />
+      </div>
       <div style={{ position: "absolute", left: 120, top: 520, opacity: lin(f, 14, 26, 0, 1) }}>
         <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 10, background: BRC.adidas, color: "#fff", fontSize: 40, fontWeight: 900 }}>adidas</div>
-        <div style={{ color: "#fff", fontSize: 72, fontWeight: 900, marginTop: 14 }}>Adios Pro Evo 3</div>
-        <div style={{ color: "rgba(255,255,255,0.9)", fontSize: 48, fontWeight: 800, marginTop: 8 }}>{sub}</div>
+        <Rise t="Adios Pro Evo 3" at={18} stagger={1} style={{ color: "#fff", fontSize: 72, fontWeight: 900, marginTop: 14 }} />
+        <Rise t={sub} at={26} stagger={0.8} style={{ color: "rgba(255,255,255,0.9)", fontSize: 48, fontWeight: 700, marginTop: 8 }} />
       </div>
       <Foot2 t="무게·가격: 2026.12 공식 발표 기준 · 공식 페이지 확인" at={30} />
       {fz && <div style={{ position: "absolute", inset: 28, border: "8px solid #ff5a4a", borderRadius: 8 }} />}
@@ -1487,7 +1493,7 @@ const SC_MG2: Record<number, R> = {
           <Card2 key={i} x={80 + (i % 3) * 600} y={290 + Math.floor(i / 3) * 280} w={570} h={256} color={b.color} at={8 + i * 5}>
             <div style={{ fontSize: 34, fontWeight: 800, opacity: 0.85 }}>{b.name}</div>
             <div style={{ fontSize: 38, fontWeight: 900, marginTop: 2, whiteSpace: "nowrap" }}>{b.model}</div>
-            <div style={{ fontSize: 68, fontWeight: 900, marginTop: 6, lineHeight: 1.05 }}>{W[i][0]}<span style={{ fontSize: 32, opacity: 0.8, fontWeight: 700 }}>  {W[i][1]}</span></div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 6 }}><Count t={W[i][0]} at={14 + i * 5} style={{ fontSize: 76, fontFamily: DISPLAY, lineHeight: 1.05 }} unitStyle={{ fontFamily: FONT, fontWeight: 800, fontSize: "0.55em" }} /><span style={{ fontSize: 32, opacity: 0.8, fontWeight: 700 }}>{W[i][1]}</span></div>
           </Card2>
         ))}
         <Foot2 t="무게: 제조사 공표 (기준 사이즈 다름) · 가격·출시는 2026.12 기준, 공식 페이지 확인" at={30} />
@@ -1508,8 +1514,8 @@ const SC_MG2: Record<number, R> = {
               <div key={i} style={{ position: "absolute", left: 80 + i * 445, top: 250, width: 420, transform: `translateY(${(1 - sp) * -500}px) rotate(${(1 - sp) * (i % 2 ? 8 : -8)}deg) scale(${zoom})`, transformOrigin: "top center" }}>
                 <div style={{ width: 4, height: 50, background: "rgba(255,255,255,0.6)", margin: "0 auto" }} />
                 <div style={{ height: 470, boxSizing: "border-box", background: i === 0 ? "#fff3dc" : "#f6f5f2", borderRadius: 24, padding: "40px 22px", textAlign: "center", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                  <div style={{ color: "#e0503a", fontSize: 38, fontWeight: 900, letterSpacing: 2 }}>질문 {i + 1}</div>
-                  <div style={{ color: "#16181c", fontSize: 58, fontWeight: 900, marginTop: 18, lineHeight: 1.25, whiteSpace: "pre-line" }}>{q}</div>
+                  <Track t={`Q${i + 1}`} at={12 + i * 12} to={0.06} style={{ color: "#e0503a", fontSize: 64, fontFamily: DISPLAY, lineHeight: 1 }} />
+                  <Rise t={q} at={16 + i * 12} stagger={1} style={{ color: "#16181c", fontSize: 58, fontWeight: 900, marginTop: 18, lineHeight: 1.25 }} />
                 </div>
               </div>
             );
@@ -1563,7 +1569,7 @@ const SC_MG2: Record<number, R> = {
           <div style={{ position: "absolute", left: 120, top: 380, width: 640, height: 230, borderRadius: 28, background: "#3a3d44", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 84, fontWeight: 900, opacity: 1 - k * 0.55 }}>FuelCell</div>
           <div style={{ position: "absolute", left: 120 + 60, top: 495, width: 520 * k, height: 10, background: "#ff5a4a", borderRadius: 5 }} />
           <div style={{ position: "absolute", left: 830, top: 420, color: "#fff", fontSize: 130, fontWeight: 900, opacity: lin(f, 20, 32, 0, 1) }}>→</div>
-          <div style={{ position: "absolute", left: 1100, top: 380, width: 700, height: 230, borderRadius: 28, background: "linear-gradient(135deg,#4fb0ff,#1f6fd6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 96, fontWeight: 900, transform: `scale(${0.7 + k * 0.3})`, opacity: k }}>Infinion</div>
+          <div style={{ position: "absolute", left: 1100, top: 380, width: 700, height: 230, borderRadius: 28, background: "linear-gradient(135deg,#4fb0ff,#1f6fd6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 96, fontWeight: 900, transform: `scale(${0.7 + k * 0.3})`, opacity: k }}><Rise t="Infinion" at={34} stagger={1.2} /></div>
           <Label x={440} y={640} t="이전" size={44} at={0} />
           <Label x={1450} y={640} t="새 소재" size={44} at={40} />
           <Pill t="정답은 하나가 아니다" x={960} y={820} color="#ff6a4d" at={Math.round(d * 0.62)} size={56} />
@@ -1598,8 +1604,8 @@ const SC_MG2: Record<number, R> = {
             <g opacity={m}><path d="M360,450 C800,400 1250,400 1560,470 L1560,610 C1250,680 800,680 360,620" stroke="#ff6a4d" strokeWidth={28} fill="none" strokeLinecap="round" /></g>
           </svg>
           <div style={{ position: "absolute", left: 0, right: 0, top: 730, textAlign: "center", color: "#fff" }}>
-            <div style={{ fontSize: 80, fontWeight: 900 }}>{m < 0.5 ? "EnergyRods" : "ENERGYRIM"}</div>
-            <div style={{ fontSize: 44, fontWeight: 800, opacity: 0.9 }}>{m < 0.5 ? "막대 모양 (이전)" : "테두리를 따라 두른 형태"}</div>
+            <Rise key={m < 0.5 ? "a" : "b"} t={m < 0.5 ? "ENERGYRODS" : "ENERGYRIM"} at={m < 0.5 ? 4 : 53} stagger={1.2} style={{ fontSize: 104, fontFamily: DISPLAY, letterSpacing: 2, lineHeight: 1.05 }} />
+            <Rise key={m < 0.5 ? "c" : "d"} t={m < 0.5 ? "막대 모양 (이전)" : "테두리를 따라 두른 형태"} at={m < 0.5 ? 10 : 60} stagger={0.8} style={{ fontSize: 44, fontWeight: 800, opacity: 0.9, marginTop: 6 }} />
           </div>
         </AbsoluteFill>
       );
@@ -1630,8 +1636,8 @@ const SC_MG2: Record<number, R> = {
           {[["SKY", "보폭을 넓게 — 성큼성큼", 480, 0], ["EDGE", "발 회전을 빠르게 — 잰걸음", 1440, 14]].map(([t, s, x, at]) => (
             <div key={t as string} style={{ position: "absolute", left: (x as number) - 420, top: 60, width: 840, textAlign: "center", opacity: lin(f, at as number, (at as number) + 10, 0, 1) }}>
               <span style={{ display: "inline-block", padding: "12px 34px 16px", borderRadius: 20, background: "rgba(8,10,14,0.78)" }}>
-                <div style={{ color: "#fff", fontSize: 96, fontWeight: 900, lineHeight: 1 }}><span style={{ fontSize: 44, color: "#7fd6ff" }}>Metaspeed </span>{t}</div>
-                <div style={{ color: "#fff", fontSize: 44, fontWeight: 800, marginTop: 8 }}>{s}</div>
+                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 16, color: "#fff", lineHeight: 1 }}><Track t="METASPEED" at={at as number} to={0.08} style={{ fontSize: 44, color: "#7fd6ff", fontFamily: DISPLAY }} /><Rise t={t as string} at={(at as number) + 4} stagger={2} style={{ fontSize: 120, fontFamily: DISPLAY, letterSpacing: 3 }} /></div>
+                <Rise t={s as string} at={(at as number) + 10} stagger={0.6} style={{ color: "#fff", fontSize: 44, fontWeight: 800, marginTop: 8 }} />
               </span>
             </div>
           ))}
@@ -1655,7 +1661,7 @@ const SC_MG2: Record<number, R> = {
                 <div style={{ position: "absolute", left: 80, top: y, width: 300, height: 78, display: "flex", alignItems: "center", borderLeft: `10px solid ${b.color}`, paddingLeft: 18, color: "#fff", fontSize: 38, fontWeight: 900 }}>{b.name}</div>
                 <div style={{ position: "absolute", left: 420, top: y + 10, width: (WT[i][0] / 226) * 940 * k, height: 58, borderRadius: 10, background: b.color, opacity: 0.9 }} />
                 <div style={{ position: "absolute", left: 440 + (WT[i][0] / 226) * 940 * k, top: y, height: 78, display: "flex", alignItems: "center", gap: 12, color: "#fff", opacity: k }}>
-                  <span style={{ fontSize: 54, fontWeight: 900 }}>{WT[i][1]}</span><span style={{ fontSize: 30, fontWeight: 700, opacity: 0.8 }}>{WT[i][2]}</span>
+                  <Count t={WT[i][1]} at={10 + i * 5} dur={24} style={{ fontSize: 62, fontFamily: DISPLAY }} unitStyle={{ fontFamily: FONT, fontWeight: 800, fontSize: "0.55em" }} /><span style={{ fontSize: 30, fontWeight: 700, opacity: 0.8 }}>{WT[i][2]}</span>
                 </div>
               </div>
             );
@@ -1698,7 +1704,7 @@ const SC_MG2: Record<number, R> = {
         {([["EVA", 46, "#9aa1ad"], ["TPU", 62, "#7fc4ff"], ["PEBA 계열", 82, "#7dffb0"]] as Array<[string, number, string]>).map(([n, c, col], i) => (
           <Card2 key={i} x={80 + i * 610} y={290} w={540} h={520} color={col} at={6 + i * 12} center>
             <svg width={480} height={330}>{Array.from({ length: Math.ceil(480 / c) }, (_, x) => Array.from({ length: Math.ceil(330 / c) }, (_, y) => <circle key={`${x}-${y}`} cx={x * c + c / 2} cy={y * c + c / 2} r={c * 0.4} fill="none" stroke={col} strokeWidth={3} />))}</svg>
-            <div style={{ fontSize: 64, fontWeight: 900, marginTop: 10 }}>{n}</div>
+            <Rise t={n} at={14 + i * 12} stagger={1.4} style={{ fontSize: 76, fontFamily: DISPLAY, letterSpacing: 2, marginTop: 10 }} />
           </Card2>
         ))}
         {[0, 1].map((i) => <div key={i} style={{ position: "absolute", left: 618 + i * 610, top: 500, color: "#fff", fontSize: 72, fontWeight: 900 }}>›</div>)}
@@ -1773,7 +1779,7 @@ const SC_MG2: Record<number, R> = {
           <div style={{ position: "absolute", left: 900, top: 800 - h2, width: 260, height: h2, background: "#ff6a4d", borderRadius: "12px 12px 0 0" }} />
           <Label x={550} y={800 - h1 - 110} t="100" at={30} size={84} /><Label x={1030} y={800 - h2 - 110} t="약 96" at={40} size={84} />
           <Label x={550} y={816} t="일반 신발" size={40} at={30} /><Label x={1030} y={816} t="카본 레이싱화" size={40} at={40} />
-          <div style={{ position: "absolute", left: 1320, top: 440, color: "#ff8a70", fontSize: 130, fontWeight: 900, opacity: lin(f, 55, 65, 0, 1) }}>≠ 속도</div>
+          <Rise t="≠ 속도" at={55} stagger={3} dur={18} style={{ position: "absolute", left: 1320, top: 440, color: "#ff8a70", fontSize: 130, fontWeight: 900 }} />
           <div style={{ position: "absolute", right: 80, top: 300, color: "rgba(255,255,255,0.78)", fontSize: 30, fontWeight: 700 }}>에너지 소모 (상댓값)</div>
         </AbsoluteFill>
       );
@@ -1797,9 +1803,9 @@ const SC_MG2: Record<number, R> = {
           </svg>
           <Pill t="밑창 두께" x={hx - 170} y={hTop - 50} color="#ff5a3c" at={24} size={44} />
           <div style={{ position: "absolute", left: 80, top: 200, width: 540, color: "#fff" }}>
-            <div style={{ fontSize: 52, fontWeight: 900, opacity: lin(f, 0, 10, 0, 1) }}>세계육상연맹</div>
-            <div style={{ fontSize: 44, fontWeight: 800, marginTop: 6, opacity: lin(f, 4, 14, 0, 1) }}>도로 경기 신발 규정</div>
-            <div style={{ fontSize: 132, fontWeight: 900, color: "#ff8a70", marginTop: 40, lineHeight: 1, opacity: lin(f, 30, 42, 0, 1) }}>≤ 40mm</div>
+            <Rise t="세계육상연맹" at={0} stagger={1.4} style={{ fontSize: 52, fontWeight: 900 }} />
+            <Rise t="도로 경기 신발 규정" at={8} stagger={0.7} style={{ fontSize: 44, fontWeight: 700, marginTop: 6 }} />
+            <div style={{ marginTop: 34 }}><Marker at={44} color="rgba(255,90,60,0.5)" h="22%"><Count t="≤ 40mm" at={30} dur={20} style={{ display: "inline-block", fontSize: 150, fontFamily: DISPLAY, color: "#ff8a70", lineHeight: 1 }} /></Marker></div>
             <div style={{ fontSize: 44, fontWeight: 800, marginTop: 20, opacity: lin(f, 36, 48, 0, 1) }}>밑창 두께 상한</div>
             <div style={{ fontSize: 34, fontWeight: 700, marginTop: 18, opacity: lin(f, 40, 52, 0, 1), color: "rgba(255,255,255,0.8)" }}>2020년 규정</div>
           </div>
@@ -1816,11 +1822,14 @@ const SC_MG2: Record<number, R> = {
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
           <BG2 light />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 110, textAlign: "center", fontSize: 170, fontWeight: 900, color: "#16181c", letterSpacing: 8, opacity: lin(f, 0, 12, 0, 1) }}>최소세탁</div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontSize: 50, fontWeight: 800, color: "#3a3d44", opacity: lin(f, 8, 20, 0, 1) }}>신발세탁전문가가 강조하는 세 가지</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 110, display: "flex", justifyContent: "center" }}><div style={{ position: "relative" }}>
+            <Echo t="최소세탁" at={10} n={2} gap={-0.32} color="rgba(22,24,28,0.25)" style={{ fontSize: 170, fontWeight: 900, letterSpacing: 8 }} />
+            <Rise t="최소세탁" at={0} stagger={3} dur={18} style={{ position: "relative", fontSize: 170, fontWeight: 900, color: "#16181c", letterSpacing: 8 }} />
+          </div></div>
+          <Rise t="신발세탁전문가가 강조하는 세 가지" at={14} stagger={0.6} align="center" style={{ position: "absolute", left: 0, right: 0, top: 330, fontSize: 50, fontWeight: 700, color: "#3a3d44" }} />
           {[0, 1, 2].map((i) => {
             const sp = spring({ frame: f - 20 - i * 8, fps, config: { damping: 13 } });
-            return <div key={i} style={{ position: "absolute", left: 360 + i * 440, top: 470, width: 320, height: 340, borderRadius: 28, border: "6px dashed #6b655b", transform: `scale(${sp})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 150, fontWeight: 900, color: "#6b655b" }}>{i + 1}</div>;
+            return <div key={i} style={{ position: "absolute", left: 360 + i * 440, top: 470, width: 320, height: 340, borderRadius: 28, border: "6px dashed #6b655b", transform: `scale(${sp})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 190, fontFamily: DISPLAY, color: "#6b655b" }}>{i + 1}</div>;
           })}
         </AbsoluteFill>
       );
@@ -1848,7 +1857,7 @@ const SC_MG2: Record<number, R> = {
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
           <BG2 light />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 90, textAlign: "center", fontSize: 140, fontWeight: 900, color: "#16181c", opacity: lin(f, 0, 12, 0, 1) }}>③ 최소 건조</div>
+          <Rise t="③ 최소 건조" at={0} stagger={2} dur={18} align="center" style={{ position: "absolute", left: 0, right: 0, top: 90, fontSize: 140, fontWeight: 900, color: "#16181c" }} />
           <div style={{ position: "absolute", left: 900, top: 330, width: 90, height: 400, borderRadius: 45, background: "#fff", border: "8px solid #16181c" }} />
           <div style={{ position: "absolute", left: 921, top: 338 + 400 * (1 - lv), width: 48, height: 392 * lv, background: "#e0503a", borderRadius: 24 }} />
           <div style={{ position: "absolute", left: 875, top: 700, width: 140, height: 140, borderRadius: 70, background: "#e0503a", border: "8px solid #16181c" }} />
@@ -1880,7 +1889,7 @@ const SC_MG2: Record<number, R> = {
             return (
               <div key={i} style={{ position: "absolute", left: 130 + i * 580, top: 200, width: 500, height: 500, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `18px solid ${c}`, background: "rgba(255,255,255,0.6)", transform: `scale(${s}) rotate(-8deg)`, opacity: f >= at ? 0.95 : 0 }} />
-                <div style={{ position: "relative", fontSize: 92, fontWeight: 900, color: "#16181c", opacity: f >= at ? 1 : 0 }}>{t}</div>
+                <Rise t={t} at={at + 2} stagger={1.6} dur={12} style={{ position: "relative", fontSize: 92, fontWeight: 900, color: "#16181c" }} />
               </div>
             );
           })}
