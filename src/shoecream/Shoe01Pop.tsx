@@ -155,7 +155,9 @@ const O3: React.FC<{ f: number }> = ({ f }) => {
 
 const O4: React.FC<{ f: number; menAt: number; womenAt: number; tenAt: number }> = ({ f, menAt, womenAt, tenAt }) => {
   const half = (side: "M" | "W") => {
-    const at = side === "M" ? menAt : womenAt;
+    const at = side === "M" ? 0 : 5; // 장면 시작과 동시에 반반이 들어옴 (남자/여자 단어에선 글자가 튐)
+    const wordAt = side === "M" ? menAt : womenAt;
+    const bump = interpolate(f - wordAt, [0, 4, 8], [1, 1.25, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const p = spring({ frame: f - at, fps: FPS, config: { damping: 13, stiffness: 140 } });
     const ten = interpolate(f - tenAt - (side === "W" ? 4 : 0), [0, 4, 7, 10], [3, 0.9, 1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const show10 = f >= tenAt + (side === "W" ? 4 : 0);
@@ -163,7 +165,7 @@ const O4: React.FC<{ f: number; menAt: number; womenAt: number; tenAt: number }>
       <div style={{ position: "absolute", top: 0, bottom: 0, left: side === "M" ? 0 : 960, width: 960, overflow: "hidden", transform: `translateY(${(1 - p) * (side === "M" ? -1080 : 1080)}px)` }}>
         <Drench c={side === "M" ? pop.cobalt : pop.pink}>
           <Marquee text={side === "M" ? "MEN" : "WOMEN"} y={side === "M" ? -60 : 790} size={220} speed={side === "M" ? 6 : -6} color={pop.white} outline opacity={0.35} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", fontFamily: popFont.display, fontSize: 120, color: pop.white, letterSpacing: "0.04em" }}>{side === "M" ? "MEN" : "WOMEN"}</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", fontFamily: popFont.display, fontSize: 120, color: pop.white, letterSpacing: "0.04em", transform: `scale(${bump})` }}>{side === "M" ? "MEN" : "WOMEN"}</div>
           {show10 && (
             <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontFamily: popFont.display, fontSize: 420, lineHeight: 1, color: side === "M" ? pop.lime : pop.ink, transform: `scale(${ten}) rotate(${side === "M" ? -5 : 5}deg)`, textShadow: "14px 16px 0 rgba(0,0,0,0.25)" }}>
               10
