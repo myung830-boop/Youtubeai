@@ -225,7 +225,7 @@ const PRODUCTS: Prod[] = [
           return {
             st: [{ at: T(15) + 6, x: 430, y: 200, text: "새 신발인데…", bg: pop.white, size: 64 }],
             sc: [{ at: T([15, "낡아"]), x: tx, y: ty, rx: 120, ry: 70 }],
-            sp: [{ at: T([15, "낡아"]) + 6, x: 1420, y: 250, text: "VINTAGE", sub: "일부러 낡게 가공", size: 130, rot: 8 }],
+            sp: [{ at: T([15, "낡아"]) + 6, x: 1330, y: 330, text: "VINTAGE", sub: "일부러 낡게 가공", size: 130, rot: 8 }],
           };
         },
       },
@@ -1021,7 +1021,7 @@ const PRODUCTS: Prod[] = [
               <div style={{ position: "absolute", left: 120, top: 330, transform: `translateX(${(1 - a) * -900}px) rotate(-4deg)` }}>
                 <Illust id="care" w={640} bleed={0} />
               </div>
-              <div style={{ position: "absolute", left: 870, top: 300, fontFamily: popFont.display, fontSize: 260, color: pop.red, transform: `scale(${b})` }}>≠</div>
+              <div style={{ position: "absolute", left: 870, top: 300, fontFamily: popFont.display, fontSize: 200, color: pop.red, transform: `scale(${b})` }}>VS</div>
               <ArtBox art={ART.w05} L={lay(ART.w05, 1450, 520, 520, 560)} style={{ transform: `translateX(${(1 - b) * 900}px) rotate(3deg)` }} />
               <ColorFlash f={f} c={pop.white} dur={3} />
             </Paper>
@@ -1389,7 +1389,7 @@ const PRODUCTS: Prod[] = [
       },
       {
         at: 115,
-        r: ({ f, d }) => <Hero f={f} d={d} bg={C.sky} under={<><Sun f={f} x={1600} y={240} /><Waves f={f} /></>} art={ART.w10} L={lay(ART.w10, 640, 500, 520, 560)} cam="push" enter="drop" />,
+        r: ({ f, d }) => <Hero f={f} d={d} bg={C.sky} under={<><Sun f={f} x={1640} y={500} /><Waves f={f} /></>} art={ART.w10} L={lay(ART.w10, 640, 500, 520, 560)} cam="push" enter="drop" />,
         ov: (T) => ({ st: [{ at: T([115, "휴양지"]), x: 1240, y: 330, text: "휴양지에 가져가고 싶은 신발", bg: pop.white, size: 52 }] }),
       },
     ],
@@ -1666,7 +1666,7 @@ const CARE_BEATS: Beat[] = [
       </Drench>
     ),
     ov: (T) => ({
-      sp: [{ at: T(123) + 6, x: 470, y: 330, text: "✓", size: 260, c: C.cobalt, rot: -6 }],
+      sp: [{ at: T(123) + 6, x: 330, y: 560, text: "✓", size: 220, c: C.cobalt, rot: -6 }],
       st: [{ at: T([123, "가벼운"]), x: 1530, y: 640, text: "가벼운 오염만!", bg: pop.white, size: 60, rot: 6 }],
     }),
   },
