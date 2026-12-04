@@ -58,7 +58,7 @@ export const Moving: React.FC<{ v: string; alt: MediaKey; d: number; from?: numb
 };
 
 // 테이프 붙인 사진 카드 (아카이브·자료용)
-export const PhotoCard: React.FC<{ k: MediaKey; x: number; y: number; w: number; h: number; rot?: number; at?: number; fit?: "cover" | "contain"; pos?: string; filter?: string; caption?: string; vid?: { v: string; from?: number; pos?: string; filter?: string } }> = ({ k, x, y, w, h, rot = 0, at = 0, fit = "cover", pos = "50% 50%", filter, caption, vid }) => {
+export const PhotoCard: React.FC<{ k: MediaKey; x: number; y: number; w: number; h: number; rot?: number; at?: number; fit?: "cover" | "contain"; pos?: string; filter?: string; caption?: string; serif?: boolean; vid?: { v: string; from?: number; pos?: string; filter?: string } }> = ({ k, x, y, w, h, rot = 0, at = 0, fit = "cover", pos = "50% 50%", filter, caption, serif, vid }) => {
   const f = useCurrentFrame();
   const kk = interpolate(f, [at, at + 14], [0, 1], { ...cl, easing: Easing.out(Easing.back(1.4)) });
   return (
@@ -68,7 +68,7 @@ export const PhotoCard: React.FC<{ k: MediaKey; x: number; y: number; w: number;
           ? <OffthreadVideo src={A(CLIP_SRC[vid.v].file)} muted startFrom={Math.round((vid.from ?? 0) * 30)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: vid.pos ?? "50% 50%", filter: vid.filter }} />
           : <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: pos, filter }} />}
       </div>
-      {caption && <div style={{ position: "absolute", left: 0, right: 0, bottom: 12, textAlign: "center", fontFamily: FONT, fontSize: 28, fontWeight: 700, color: "#2a2620" }}>{caption}</div>}
+      {caption && <div style={{ position: "absolute", left: 0, right: 0, bottom: 12, textAlign: "center", fontFamily: serif ? `"Noto Serif KR", ${FONT}` : FONT, fontSize: serif ? 30 : 28, fontWeight: serif ? 900 : 700, color: "#2a2620", textShadow: serif ? "1.5px 1px 0 rgba(214,58,46,0.45), -1px -0.5px 0 rgba(30,140,200,0.35)" : undefined }}>{caption}</div>}
       <div style={{ position: "absolute", left: "50%", top: -16, width: 130, height: 34, transform: "translateX(-50%) rotate(-3deg)", background: "rgba(240,225,170,0.75)" }} />
     </div>
   );

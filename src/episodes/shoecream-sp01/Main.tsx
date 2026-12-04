@@ -8,7 +8,7 @@ import {
 } from "./First30";
 import { Credit, Moving, Photo, PhotoCard, Shade, Split } from "./Real";
 import { CLIP, MEDIA, MediaKey, VIDEO } from "./media";
-import { Count, DISPLAY, Echo, Marker, Rise, Track, useGrow } from "./Type";
+import { Count, DISPLAY, Echo, Halftone, Lanes, Marker, Press, Rise, RingGauge, SLANT, Slip, Track, TrackGauge, useGrow } from "./Type";
 // 남은 모션그래픽 컷은 의도한 설명 화면이므로 '임시 자리' 표시를 쓰지 않는다
 const TempTag: React.FC<{ kind: string; text: string }> = () => null;
 
@@ -257,7 +257,7 @@ const Bokeh: React.FC<{ pan: number }> = ({ pan }) => (
   </>
 );
 const Clock: React.FC<{ t: string; size?: number; y?: string; scale?: number }> = ({ t, size = 200, y = "44%", scale = 1 }) => (
-  <div style={{ position: "absolute", left: "50%", top: y, transform: `translate(-50%,-50%) scale(${scale})`, padding: "16px 50px", borderRadius: 24, background: "rgba(0,0,0,0.72)", border: "2px solid rgba(255,255,255,0.25)", color: "#fff", fontSize: size, fontWeight: 800, letterSpacing: 4, fontVariantNumeric: "tabular-nums", fontFamily: FONT }}>{t}</div>
+  <div style={{ position: "absolute", left: "50%", top: y, transform: `translate(-50%,-50%) scale(${scale})`, padding: "16px 50px", borderRadius: 24, background: "rgba(0,0,0,0.72)", border: "2px solid rgba(255,255,255,0.25)", color: "#fff", fontSize: size * 1.08, letterSpacing: 6, fontVariantNumeric: "tabular-nums", fontFamily: DISPLAY }}><div style={{ transform: SLANT }}>{t}</div></div>
 );
 const RaceShot: React.FC<{ d: number; clock: string; freeze?: boolean; arms?: boolean }> = ({ d, clock, freeze, arms }) => {
   const f = useCurrentFrame();
@@ -657,7 +657,7 @@ const SC: Record<number, R> = {
         <div style={{ position: "absolute", left: "50%", top: "50%", width: 1200 * k, height: 650 * k, transform: "translate(-50%,-50%)", background: "#f4f2ec", borderRadius: 12, opacity: lin(f, 30, 45, 1, 0), display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 8, padding: 20 * k }}>
           {Array.from({ length: 35 }, (_, i) => <div key={i} style={{ background: i % 5 === 0 ? "#ccc" : "#e4e1d9", borderRadius: 6 }} />)}
         </div>
-        <div style={{ position: "absolute", right: 80, top: 120, color: "#ff8a70", fontSize: 40, fontWeight: 800 }}>◀◀ REWIND</div>
+        <div style={{ position: "absolute", right: 80, top: 110 }}><Slip t="◀◀ REWIND" seed={9} size={44} bg="#d8392b" color="#fff4e6" rot={2} /></div>
       </AbsoluteFill>); };
     return <L />;
   },
@@ -1124,9 +1124,9 @@ const SC: Record<number, R> = {
 
 // ── 실사 장면 (무료 자료: Wikimedia Commons · 출처 표기) — 자료 목록 docs/episodes/shoecream-sp01/sources.md
 // 사진 속 모델이 대본의 모델과 다르면 반드시 '사진 속 모델' 을 밝힌다.
-const Note: React.FC<{ t: string; at?: number }> = ({ t, at = 6 }) => {
+const Note: React.FC<{ t: string; at?: number; right?: boolean }> = ({ t, at = 6, right }) => {
   const f = useCurrentFrame();
-  return <div style={{ position: "absolute", left: 70, bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.6)", color: "rgba(255,255,255,0.92)", fontFamily: FONT, fontSize: 30, fontWeight: 700, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
+  return <div style={{ position: "absolute", ...(right ? { right: 70 } : { left: 70 }), bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.6)", color: "rgba(255,255,255,0.92)", fontFamily: FONT, fontSize: 30, fontWeight: 700, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
 };
 const Chip: React.FC<{ t: string; x: number; y: number; at?: number; color?: string; size?: number }> = ({ t, x, y, at = 8, color = "#ff6a4d", size = 40 }) => {
   const f = useCurrentFrame();
@@ -1326,43 +1326,43 @@ const SC_REAL: Record<number, R> = {
   39: (d) => {
     const L: React.FC = () => { const f = useCurrentFrame(); const sat = lin(f, 0, d, 1, 0); return (<AbsoluteFill style={{ background: "#0b0b0c", fontFamily: FONT }}>
       <AbsoluteFill style={{ filter: `saturate(${sat})` }}><Photo k="zatopek" d={d} fit="contain" move={{ s: [0.9, 1.1] }} bg="#0b0b0c" /></AbsoluteFill>
-      <div style={{ position: "absolute", right: 80, top: 120, color: "#ff8a70", fontSize: 40, fontWeight: 800 }}>◀◀ REWIND</div>
+      <div style={{ position: "absolute", right: 80, top: 110 }}><Slip t="◀◀ REWIND" seed={9} size={44} bg="#d8392b" color="#fff4e6" rot={2} /></div>
       <Note t="1948년 에밀 자토페크의 러닝화 (전시품)" at={8} />
     </AbsoluteFill>); }; return <L />;
   },
-  40: (d) => (<AbsoluteFill><Photo k="bikila60b" d={d} pos="70% 40%" move={{ s: [1.05, 1.25], x: [0, -80] }} /><Grain op={0.15} /><Cap t="1960 로마 올림픽 마라톤" at={10} /></AbsoluteFill>),
-  41: (d) => (<AbsoluteFill><Photo k="bikila60a" d={d} pos="50% 40%" move={{ s: [1.3, 1.08], y: [-40, 0] }} /><Grain op={0.15} /><Cap t="아베베 비킬라 · 2:15:16 (당시 세계 최고 기록)" at={14} /></AbsoluteFill>),
+  40: (d) => (<AbsoluteFill><Photo k="bikila60b" d={d} pos="70% 40%" move={{ s: [1.05, 1.25], x: [0, -80] }} /><Halftone op={0.18} /><Grain op={0.15} /><Press t="1960 · 로마 올림픽 마라톤" at={10} size={46} seed={4} first={{ bg: "#d8392b", color: "#fff4e6" }} /></AbsoluteFill>),
+  41: (d) => (<AbsoluteFill><Photo k="bikila60a" d={d} pos="50% 40%" move={{ s: [1.3, 1.08], y: [-40, 0] }} /><Halftone op={0.18} /><Grain op={0.15} /><Press t="아베베 비킬라 · 2:15:16 · (당시 세계 최고 기록)" at={14} size={44} seed={5} /></AbsoluteFill>),
   42: (d) => (
     <AbsoluteFill style={{ background: "#14110d", fontFamily: FONT }}>
-      <PhotoCard k="bikilasprint" x={110} y={170} w={820} h={560} rot={-3} at={0} caption="1960 로마 · 맨발 · 2:15:16" />
-      <PhotoCard k="bikila64" x={990} y={150} w={820} h={560} rot={2.5} at={14} caption="1964 도쿄 · 신발 · 2:12:11" vid={{ v: "v_tokyo64", from: CLIP.tokyo64[0], pos: "50% 45%", filter: "contrast(1.08)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 900, textAlign: "center", color: "#ffb4a0", fontSize: 30, fontWeight: 700 }}>※ 기록 차이는 신발만의 효과가 아닙니다</div>
+      <PhotoCard k="bikilasprint" x={110} y={170} w={820} h={560} rot={-3} at={0} caption="1960 로마 · 맨발 · 2:15:16" serif />
+      <PhotoCard k="bikila64" x={990} y={150} w={820} h={560} rot={2.5} at={14} caption="1964 도쿄 · 신발 · 2:12:11" serif vid={{ v: "v_tokyo64", from: CLIP.tokyo64[0], pos: "50% 45%", filter: "contrast(1.08)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 838, textAlign: "center" }}><Slip t="※ 기록 차이는 신발만의 효과가 아닙니다" seed={12} size={32} rot={-1} /></div>
       <Credit k={VIDEO.v_tokyo64 ? ["bikilasprint"] : ["bikilasprint", "bikila64"]} v={["v_tokyo64"]} />
     </AbsoluteFill>
   ),
   43: (d) => (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #3a3127 0%, #15110c 100%)", fontFamily: FONT }}>
       <Photo k="waffleiron" d={d} pos="50% 45%" move={{ s: [1.0, 1.1] }} filter="brightness(0.55)" credit={false} />
-      <PhotoCard k="bowerman" x={160} y={190} w={520} h={640} rot={-4} at={4} caption="빌 바우어만" />
-      <Cap t="육상 코치 · 나이키 공동창업자 · 1970년대 초 와플 실험" at={30} />
-      <Note t="오른쪽: 옛 와플 기계 (참고 사진 · 박물관 소장품)" at={20} />
+      <PhotoCard k="bowerman" x={160} y={190} w={520} h={640} rot={-4} at={4} caption="빌 바우어만" serif />
+      <Press t="육상 코치 · 나이키 공동창업자 · 1970년대 초 와플 실험" at={30} x={740} y={110} size={40} seed={6} first={{ bg: "#d8392b", color: "#fff4e6" }} />
+      <Note t="뒤: 옛 와플 기계 (참고 사진 · 박물관 소장품)" at={20} right />
       <Credit k={["bowerman", "waffleiron"]} />
     </AbsoluteFill>
   ),
-  44: (d) => (<AbsoluteFill><Photo k="waffleracer" d={d} pos="50% 55%" move={{ s: [1.05, 1.3], r: [-4, 0] }} /><Cap t="와플 밑창 · Nike Waffle Racer (빈티지)" at={10} /></AbsoluteFill>),
+  44: (d) => (<AbsoluteFill><Photo k="waffleracer" d={d} pos="50% 55%" move={{ s: [1.05, 1.3], r: [-4, 0] }} /><Halftone op={0.12} /><Press t="와플 밑창 · Nike Waffle Racer (빈티지)" at={10} size={44} seed={7} first={{ bg: "#d8392b", color: "#fff4e6" }} /></AbsoluteFill>),
   45: (d) => {
     const L: React.FC = () => (<AbsoluteFill style={{ background: "#e9e4d8", fontFamily: FONT }}>
       <PhotoCard k="patent1" x={180} y={110} w={720} h={860} rot={-2} at={0} fit="contain" />
       <PhotoCard k="patent2" x={1010} y={130} w={720} h={860} rot={2} at={14} fit="contain" />
-      <Chip t="US 3,793,750 · 1974" x={960} y={560} at={34} size={56} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 500, display: "flex", justifyContent: "center" }}><div style={{ position: "relative", width: 1000, height: 90 }}><Press t="미국 특허 · US 3,793,750 · 1974" at={34} x={0} y={0} size={52} seed={8} first={{ bg: "#d8392b", color: "#fff4e6" }} /></div></div>
       <Credit k="patent1" />
     </AbsoluteFill>); return <L />;
   },
-  46: (d) => (<AbsoluteFill><Photo k="tailwind" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [0, -40] }} /><Cap t="1978 · Nike Air (Tailwind)" at={8} color={BRC.NIKE} /><Note t="사진: 재출시 모델 (참고)" /></AbsoluteFill>),
+  46: (d) => (<AbsoluteFill><Photo k="tailwind" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [0, -40] }} /><Press t="1978 · Nike Air (Tailwind)" at={8} size={46} seed={9} first={{ bg: "#d8392b", color: "#fff4e6" }} /><Note t="사진: 재출시 모델 (참고)" /></AbsoluteFill>),
   47: (d) => {
     const L: React.FC = () => { const f = useCurrentFrame(); const two = f > d * 0.5; return (<AbsoluteFill>
-      {!two ? <><Photo k="gel" d={d} pos="50% 55%" move={{ s: [1.05, 1.15] }} /><Cap t="1986 · ASICS GEL" color={BRC.ASICS} at={4} /><Note t="사진: GEL-1130 (참고)" at={4} /></>
-        : <Sequence from={Math.ceil(d * 0.5)}><Photo k="kipberlin" d={d} pos="50% 70%" move={{ s: [1.2, 1.35] }} /><Cap t="2010년대 후반 · 카본 플레이트의 시대" at={2} /><Note t="2023 베를린 마라톤" at={2} /></Sequence>}
+      {!two ? <><Photo k="gel" d={d} pos="50% 55%" move={{ s: [1.05, 1.15] }} /><Press t="1986 · ASICS GEL" at={4} size={46} seed={10} first={{ bg: "#d8392b", color: "#fff4e6" }} /><Note t="사진: GEL-1130 (참고)" at={4} /></>
+        : <Sequence from={Math.ceil(d * 0.5)}><Photo k="kipberlin" d={d} pos="50% 70%" move={{ s: [1.2, 1.35] }} /><Press t="2010년대 후반 · 카본 플레이트의 시대" at={2} size={46} seed={11} first={{ bg: "#d8392b", color: "#fff4e6" }} /><Note t="2023 베를린 마라톤" at={2} /></Sequence>}
     </AbsoluteFill>); }; return <L />;
   },
   48: (d) => (<AbsoluteFill><Photo k="vfcut" d={d} pos="50% 70%" move={{ s: [1.12, 1.3], x: [0, -40] }} /><Note t="레이싱화를 반으로 자르는 모습 (Nike Vaporfly)" at={8} /></AbsoluteFill>),
@@ -1372,7 +1372,18 @@ const SC_REAL: Record<number, R> = {
   57: (d) => (<AbsoluteFill><Photo k="vfwear2" d={d} pos="50% 96%" move={{ s: [1.15, 1.3], y: [0, -30] }} /><BigChip t="갑피 — 얇은 니트 · 메쉬" top={110} /><Note t="사진 속 모델: Nike Vaporfly Next%" /></AbsoluteFill>),
   58: (d) => (<AbsoluteFill><Photo k="freesole" d={d} pos="50% 50%" move={{ s: [0.92, 1.0], r: [2, 0] }} bg="#1a1712" /><BigChip t="밑창 고무 — 필요한 곳에만" top={110} /><Note t="러닝화 밑창 (참고 사진)" /></AbsoluteFill>),
   60: (d) => (<AbsoluteFill><Photo k="boston14" d={d} pos="50% 50%" move={{ s: [1.05, 1.15], x: [40, -40] }} /><Shade /><Note t="2014 보스턴 마라톤 선두 그룹" /></AbsoluteFill>),
-  61: (d) => (<AbsoluteFill><Photo k="stopwatch" d={d} pos="50% 50%" move={{ s: [1.0, 1.25] }} filter="brightness(0.6)" /><Clock t="2:00:00" size={180} y="45%" /></AbsoluteFill>),
+  61: (d) => {
+    const L: React.FC = () => {
+      const f = useCurrentFrame(); const p = lin(f, 4, d - 34, 0, 1, Easing.inOut(Easing.quad)); const sec = Math.round(p * 7200);
+      const t = `${Math.floor(sec / 3600)}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      return (<AbsoluteFill style={{ fontFamily: FONT }}>
+        <Photo k="stopwatch" d={d} pos="50% 50%" move={{ s: [1.0, 1.15] }} filter="brightness(0.32) blur(3px)" />
+        <TrackGauge cx={960} cy={470} w={1420} h={640} p={p} mark={0} markLabel="FINISH" />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", color: "#fff", fontFamily: DISPLAY, fontSize: 210, lineHeight: 1, fontVariantNumeric: "tabular-nums", transform: `${SLANT} scale(${p >= 1 ? 1 + 0.1 * Math.exp(-(f - (d - 34)) / 5) : 1})` }}>{t}</div>
+        <Track t="42.195 KM" at={8} to={0.2} style={{ position: "absolute", left: 0, right: 0, top: 570, textAlign: "center", color: "#ffd86b", fontFamily: DISPLAY, fontSize: 56 }} />
+      </AbsoluteFill>);
+    }; return <L />;
+  },
   62: (d) => (<AbsoluteFill><Photo k="kiplondon" d={d} pos="60% 45%" move={{ s: [1.05, 1.2], x: [-30, 30] }} /><Cap t="2017 브레이킹2 (몬차) · 2:00:25 · 비공인" /><Note t="사진: 엘리우드 킵초게, 2018 런던 마라톤 (참고)" /></AbsoluteFill>),
   63: (d) => (
     <AbsoluteFill style={{ background: "#0b0c0f", fontFamily: FONT }}>
@@ -1387,7 +1398,8 @@ const SC_REAL: Record<number, R> = {
   66: (d) => {
     const L: React.FC = () => { const f = useCurrentFrame(); const tick = Math.min(30, Math.floor(lin(f, 0, 36, 24, 30, Easing.linear))); return (<AbsoluteFill style={{ fontFamily: FONT }}>
       <Moving v="v_london26" alt="sawe" altPos="50% 25%" d={d} from={CLIP.london[1]} move={{ s: [1.1, 1.2] }} filter={f < 39 ? "brightness(0.55)" : "brightness(0.85)"} />
-      <Clock t={`1:59:${String(tick).padStart(2, "0")}`} size={180} y="40%" scale={f >= 39 ? 1 + 0.12 * Math.exp(-(f - 39) / 5) : 1} />
+      <TrackGauge cx={960} cy={430} w={1380} h={600} p={lin(f, 0, 39, 0.8, 1, Easing.out(Easing.quad))} mark={0} markLabel={f >= 39 ? "2:00:00" : "2:00:00 벽"} markDone={f >= 39} color="#ffd86b" />
+      <Clock t={`1:59:${String(tick).padStart(2, "0")}`} size={170} y="40%" scale={f >= 39 ? 1 + 0.12 * Math.exp(-(f - 39) / 5) : 1} />
       <Flash at={39} />
       <Cap t="사바스찬 사웨 · 1:59:30 · 세계육상연맹 공인 세계기록" at={45} />
       <Note t={VIDEO.v_london26 ? "같은 대회 2위 요미프 케젤차도 2시간 이내" : "사진: 사바스찬 사웨, 2025 베를린 마라톤 (참고) · 같은 대회 2위 케젤차도 2시간 이내"} at={60} />
@@ -1423,8 +1435,9 @@ const Head: React.FC<{ t: string; sub?: string; color?: string; at?: number; x?:
     <div style={{ position: "absolute", left: x, top: y, display: "flex", gap: 22, padding: box ? "18px 30px 20px 22px" : 0, borderRadius: 20, background: box ? `rgba(8,10,14,${0.78 * k})` : "none", fontFamily: FONT, maxWidth: 1760 }}>
       <div style={{ width: 12, borderRadius: 6, background: color, transform: `scaleY(${g})`, transformOrigin: "50% 0" }} />
       <div>
-        <Rise t={t} at={at + 4} stagger={nT > 14 ? 0.8 : 1.4} dur={16} style={{ color: dark ? "#16181c" : "#fff", fontSize: size, fontWeight: 900, lineHeight: 1.05, letterSpacing: -1 }} />
+        <Rise t={t} at={at + 4} stagger={nT > 14 ? 0.8 : 1.4} dur={16} style={{ color: dark ? "#16181c" : "#fff", fontSize: size, fontWeight: 900, lineHeight: 1.05, letterSpacing: -1, transform: "skewX(-6deg)", transformOrigin: "0 100%" }} />
         {sub && <Rise t={sub} at={at + 10 + Math.min(nT, 14)} stagger={0.5} dur={14} style={{ color: subColor ?? (dark ? "#3a3d44" : "rgba(255,255,255,0.92)"), fontSize: 44, fontWeight: 700, marginTop: 12 }} />}
+        {!box && <Lanes at={at + 8} w={Math.min(760, Math.max(420, nT * size * 0.62))} color={color} dark={dark} />}
       </div>
     </div>
   );
@@ -1769,16 +1782,16 @@ const SC_MG2: Record<number, R> = {
   },
   56: (d) => {
     const L: React.FC = () => {
-      const f = useCurrentFrame(); const h1 = lin(f, 6, 30, 0, 420); const h2 = lin(f, 16, 40, 0, 403);
+      const f = useCurrentFrame(); const p1 = lin(f, 6, 30, 0, 1, out3); const p2 = lin(f, 16, 40, 0, 0.96, out3);
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
           <BG2 />
           <Head t="에너지 4% ≠ 속도 4%" sub="효과도 사람마다 다르다" />
-          <div style={{ position: "absolute", left: 300, top: 800, width: 1000, height: 6, background: "#fff" }} />
-          <div style={{ position: "absolute", left: 420, top: 800 - h1, width: 260, height: h1, background: "#8d939e", borderRadius: "12px 12px 0 0" }} />
-          <div style={{ position: "absolute", left: 900, top: 800 - h2, width: 260, height: h2, background: "#ff6a4d", borderRadius: "12px 12px 0 0" }} />
-          <Label x={550} y={800 - h1 - 110} t="100" at={30} size={84} /><Label x={1030} y={800 - h2 - 110} t="약 96" at={40} size={84} />
-          <Label x={550} y={816} t="일반 신발" size={40} at={30} /><Label x={1030} y={816} t="카본 레이싱화" size={40} at={40} />
+          <RingGauge cx={520} cy={590} r={175} p={p1} color="#8d939e" />
+          <RingGauge cx={1000} cy={590} r={175} p={p2} color="#ff6a4d" showGap={f >= 44} />
+          <Label x={520} y={530} t="100" at={30} size={84} /><Label x={1000} y={530} t="약 96" at={40} size={84} />
+          <Pill t="−4%" x={1000} y={352} color="#ffd86b" textColor="#2a1c00" at={44} size={44} />
+          <Label x={520} y={800} t="일반 신발" size={40} at={30} /><Label x={1000} y={800} t="카본 레이싱화" size={40} at={40} />
           <Rise t="≠ 속도" at={55} stagger={3} dur={18} style={{ position: "absolute", left: 1320, top: 440, color: "#ff8a70", fontSize: 130, fontWeight: 900 }} />
           <div style={{ position: "absolute", right: 80, top: 300, color: "rgba(255,255,255,0.78)", fontSize: 30, fontWeight: 700 }}>에너지 소모 (상댓값)</div>
         </AbsoluteFill>
