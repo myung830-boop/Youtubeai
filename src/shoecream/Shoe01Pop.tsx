@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { CueCtx, ScCaption, SourceTag, lerp, useCueSec, useSince, useWordSec } from "./kit";
+import { FullScenes, useFullCollects, useFullStart } from "./Shoe01Full";
 import { BEAT_F, BigStamp, ColorFlash, Drench, DuoPhoto, HandArrow, Halftone, Marquee, Paper, PopBoard, Scribble, Shoe, Sticker, Tape, TornWipe, beatPulse, loadAnton, pop, popFont } from "./pop";
 
 loadAnton();
@@ -459,6 +460,9 @@ export const BodyPop: React.FC<{ endSec: number }> = ({ endSec }) => {
     heel: useCueSec("로고가 크지 않아도"),
     everyday: useWordSec("로고가 크지 않아도", "매일"),
   };
+  const fullStart = useFullStart();
+  const fullCollects = useFullCollects();
+  const endingSec = useCueSec("마음에 드는 신발");
   const F = (x: number) => Math.round(x * FPS);
   const seq = (from: number, to: number, el: (f: number) => React.ReactNode) => {
     const f = frame - F(from);
@@ -484,8 +488,16 @@ export const BodyPop: React.FC<{ endSec: number }> = ({ endSec }) => {
         <M01Detail f={f} t={{ detail: 0, leather: F(s.leather - s.detail), suede: F(s.suede - s.detail), sole: F(s.sole - s.detail), plain: F(s.plain - s.detail), denim: 0, heel: 0, everyday: 0, collect: 0 }} />
       ))}
       {seq(s.denim, s.heel, (f) => <M01Denim f={f} />)}
-      {seq(s.heel, endSec + 1, (f) => <M01Heel f={f} everyday={F(s.everyday - s.heel)} collect={F(collect - s.heel)} />)}
-      {frame >= F(s.m01) && <PopBoard f={frame - F(s.m01) - 10} filled={frame >= F(collect) + 12 ? 1 : 0} flashAt={F(collect) + 12 - F(s.m01) - 10} />}
+      {seq(s.heel, Math.min(endSec + 1, fullStart), (f) => <M01Heel f={f} everyday={F(s.everyday - s.heel)} collect={F(collect - s.heel)} />)}
+      {frame >= F(fullStart) && <FullScenes endSec={endSec} />}
+      {frame >= F(s.m01) &&
+        (endingSec <= 0 || frame < F(endingSec)) &&
+        (() => {
+          const fills = [collect, ...fullCollects].map((c) => F(c) + 12);
+          const filled = fills.filter((x) => frame >= x).length;
+          const last = filled ? fills[filled - 1] : 0;
+          return <PopBoard f={frame - F(s.m01) - 10} filled={filled} flashAt={last - F(s.m01) - 10} />;
+        })()}
       {[s.o2, s.o3, s.o4, s.o6, s.m01, s.denim].map((x, i) => (
         <ColorFlash key={i} f={frame - F(x)} c={pop.white} dur={3} />
       ))}
@@ -496,7 +508,7 @@ export const BodyPop: React.FC<{ endSec: number }> = ({ endSec }) => {
       {frame >= F(s.detail) && frame < F(s.denim) && <SourceTag>제품 사진: SSENSE</SourceTag>}
       {frame >= F(s.m01) && frame < F(s.detail) && <SourceTag>제품 사진: SSENSE</SourceTag>}
       {frame >= F(s.denim) && frame < F(s.heel) && <SourceTag>착용 사진: SSENSE · 오른쪽은 코디 그래픽</SourceTag>}
-      {frame >= F(s.heel) && <SourceTag>제품 사진: SSENSE</SourceTag>}
+      {frame >= F(s.heel) && frame < F(fullStart) && <SourceTag>제품 사진: SSENSE</SourceTag>}
       <AbsoluteFill style={{ background: "#000", opacity: fadeOut, pointerEvents: "none" }} />
 
       {/* 효과음: 컷마다 휙, 스티커마다 톡, 도장 쾅 */}

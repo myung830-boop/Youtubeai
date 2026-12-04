@@ -184,3 +184,17 @@ V02(다크 차콜 + 금색)는 "칙칙하다" → 밝고 빠르게. 참고한 �
 - 폰트: Anton(큰 영문, OFL) + Pretendard(한글) + Cormorant(이탤릭 포인트, OFL)
 
 참고 자료: [NIKE – So Many Ways to Air (Behance, 키네틱 타이포)](https://www.behance.com/gallery/68247459/NIKE-So-Many-Ways-to-Air) · [adidas NMD_V3 Motion (Behance)](https://www.behance.com/gallery/178281059/adidas-NMD_V3) · [Sneaker launch motion 예시 (떠 있는 신발 + 반복 단어)](https://open-design.ai/showcase/sneaker-launch-motion-video-design/) · [Andriy Kostyuk — 찢어진 종이·매거진 레이아웃 모션](https://creativepool.com/andrii-kostiuk/projects/motion-graphics) · [Envato 2026 트렌드: 칙칙함 → 밝은 색·키네틱](https://elements.envato.com/learn/branding-trends)
+
+## 10. 전체 제작 (V03 스타일 확정, 2026-12-04)
+사장님 지시 "지금 이 스타일로 만들어" → 7분 30초 전체를 V03 '팝 도감'으로 제작.
+
+- **녹음:** `public/shoe01/voice.mp3` (사장님이 직접 업로드, git 제외). 자막은 Drive 자막과 동일.
+- **자막 대조:** `scripts/transcribe.py` + `scripts/check_srt.py` → 127줄 모두 녹음과 맞음 (경고 1건은 '에요' 오탐). 고친 줄 없음.
+- **단어 시각:** 음성인식 결과를 `src/shoecream/shoe01Words.ts`로 저장 → 스티커·확대·도장이 **실제로 그 단어를 말하는 순간**에 뜸 (글자 위치 추정 대신)
+- **코드 구조**
+  - `popScenes.tsx` — 공통 장면 틀: `Intro`(등장) · `Hero`(제품+카메라) · `Zoom`(말하는 부위 확대 n/N) · `Outfit`(코디 카드) · `TypeSlam`(큰 글자) · `Magnifier` · `Overlays`(스티커·손그림·도장, 효과음 자동)
+  - `Illust.tsx` — 일러스트 6종(M04·M06·M08·W01·W03·W04) + 관리 코너 예시 신발 + 코디 옷 그림. 로고는 그리지 않음(라이톤은 'LOGO' 점선 상자)
+  - `Shoe01Full.tsx` — M02~W10 비트표(자막 번호 기준), 남→여 전환, 관리 꿀팁, 엔딩(슈크림 로고 원본 그대로)
+- **사진 처리:** 배경이 지워지는 사진은 누끼(M09·M10), 흰 신발·잘린 사진(M03·W06)과 착용 컷(M05·W05·W08·W10)은 테이프 붙인 **사진 카드**로 (콜라주 스타일과 맞음)
+- **번호:** 도감 번호 No.01~No.20 (여성편 = No.11~20), 판매 순위 아님
+- M09 로로피아나는 '조용한 명품' → 효과음·박자 펀치를 빼고 느린 카메라
