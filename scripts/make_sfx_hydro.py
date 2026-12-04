@@ -50,3 +50,9 @@ x = np.sin(2 * np.pi * (70 + 40 * np.exp(-tt / 0.03)) * tt) * np.exp(-tt / 0.08)
 x += lp(rng.normal(0, 1, len(tt)), 600) * np.exp(-tt / 0.02) * 3
 save("thud", x, 0.8)
 print("ok")
+
+# 째깍 (tick): 시계 초침 한 번
+d = 0.08; tt = np.arange(int(SR * d)) / SR
+x = hp(rng.normal(0, 1, len(tt)), 2500) * np.exp(-tt / 0.003) + np.sin(2 * np.pi * 3200 * tt) * np.exp(-tt / 0.006) * 0.5
+save("tick", x, 0.6)
+print("tick ok")

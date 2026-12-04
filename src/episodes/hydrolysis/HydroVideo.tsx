@@ -46,7 +46,7 @@ export const calcHydro: CalculateMetadataFunction<HydroProps> = async ({ props }
   } catch {
     clips = {};
   }
-  const end = cues[cues.length - 1].end + 2.5;
+  const end = COLD_OPEN + cues[cues.length - 1].end + 2.5;
   return { durationInFrames: Math.ceil(end * FPS), props: { ...props, cues, clips } };
 };
 
@@ -61,20 +61,23 @@ const useSp = (f: number, damping = 13) => {
 const ClipsCtx = React.createContext<Record<string, number>>({});
 
 /** 장면 배경: 클립이 있으면 클립(필요하면 느리게), 없으면 첫 프레임 Ken Burns */
-const Shot: React.FC<{ id: string; dur: number; zoom?: [number, number]; origin?: string; blur?: number; img?: string }> = ({
+const Shot: React.FC<{ id: string; dur: number; zoom?: [number, number]; origin?: string; blur?: number; img?: string; start?: number; rate?: number; base?: number }> = ({
   id,
   dur,
   zoom = [1.0, 1.08],
   origin = "50% 50%",
   blur = 0,
   img,
+  start = 0,
+  rate: rateIn,
+  base = 1,
 }) => {
   const f = useCurrentFrame();
   const clips = React.useContext(ClipsCtx);
   const has = !img && clips[id] !== undefined;
   const clipLen = clips[id] ?? 5.2;
-  const rate = has ? Math.max(0.55, Math.min(1, clipLen / Math.max(dur, 0.1))) : 1;
-  const s = interpolate(f, [0, dur * FPS], has ? [1.0, 1.03] : zoom, { extrapolateRight: "clamp" });
+  const rate = rateIn ?? (has ? Math.max(0.55, Math.min(1, (clipLen - start) / Math.max(dur, 0.1))) : 1);
+  const s = interpolate(f, [0, dur * FPS], has ? [base, base * 1.03] : zoom, { extrapolateRight: "clamp" });
   const style: React.CSSProperties = {
     position: "absolute",
     inset: 0,
@@ -87,7 +90,7 @@ const Shot: React.FC<{ id: string; dur: number; zoom?: [number, number]; origin?
   };
   return (
     <AbsoluteFill style={{ background: C.paper, overflow: "hidden" }}>
-      {has ? <OffthreadVideo src={P(`clips/${id}.mp4`)} playbackRate={rate} muted style={style} /> : <Img src={P(img ?? `frames/${id}.jpg`)} style={style} />}
+      {has ? <OffthreadVideo src={P(`clips/${id}.mp4`)} startFrom={Math.round(start * FPS)} playbackRate={rate} muted style={style} /> : <Img src={P(img ?? `frames/${id}.jpg`)} style={style} />}
     </AbsoluteFill>
   );
 };
@@ -305,15 +308,20 @@ const at = (abs: number, base: number) => abs - base; // 장면 안 상대 시�
 
 const SCENES: Scene[] = [
   { t: 0, id: "S01", render: (d) => (<>
-    <Shot id="S01" dur={d} zoom={[1.0, 1.12]} />
-    <In at={1.0} style={{ left: 0, right: 0, bottom: 210, textAlign: "center" }}><Pill size={58}>₩1,000,000 <span style={{ color: C.red }}>· LIMITED</span></Pill></In>
+    <Sequence durationInFrames={Math.round(2.3 * FPS)}><Shot id="S01" dur={2.3} /></Sequence>
+    <Sequence from={Math.round(2.3 * FPS)}><Shot id="S01" dur={d - 2.3} start={2.8} base={1.35} rate={1} origin="50% 60%" /></Sequence>
+    <In at={0.5} style={{ left: 0, right: 0, bottom: 200, textAlign: "center" }} out={2.25}><Pill size={58}>₩1,000,000 <span style={{ color: C.red }}>· LIMITED</span></Pill></In>
+    <In at={2.35} style={{ left: 0, right: 0, top: 120, textAlign: "center" }}><Pill size={110} style={{ padding: "18px 56px" }}>₩1,000,000</Pill></In>
   </>) },
-  { t: 4.54, id: "S02", render: (d) => <Shot id="S02" dur={d} /> },
+  { t: 4.54, id: "S02", render: (d) => <Shot id="S02" dur={d} rate={1.5} /> },
   { t: 7.98, id: "S03", render: (d) => {
-    const Year = () => { const f = useCurrentFrame(); const y = Math.round(lerp(f, 6, 45, 2016, 2026)); return <Pill size={96} style={{ fontVariantNumeric: "tabular-nums" }}>{y}</Pill>; };
-    return (<><Shot id="S03" dur={d} /><In at={0.1} style={{ right: 120, top: 90 }}><Year /></In></>);
+    const Year = () => { const f = useCurrentFrame(); const y = Math.round(lerp(f, 3, 42, 2016, 2026)); return <Pill size={130} style={{ fontVariantNumeric: "tabular-nums", padding: "14px 50px" }}>{y}</Pill>; };
+    return (<><Shot id="S03" dur={d} rate={3} /><In at={0} style={{ left: 0, right: 0, top: 110, textAlign: "center" }} from={0}><Year /></In></>);
   } },
-  { t: 9.64, id: "S04", render: (d) => <Shot id="S04" dur={d} /> },
+  { t: 9.64, id: "S04", render: (d) => (<>
+    <Sequence durationInFrames={Math.round(1.6 * FPS)}><Shot id="S04" dur={1.6} /></Sequence>
+    <Sequence from={Math.round(1.6 * FPS)}><Shot id="S04" dur={d - 1.6} start={2.4} base={1.4} rate={0.8} origin="35% 75%" /></Sequence>
+  </>) },
   { t: 12.86, id: "S05", render: (d) => <Shot id="S05" dur={d} img={undefined} /> },
   { t: 17.18, id: "S06", render: (d) => <Shot id="S06" dur={d} zoom={[1.06, 1.0]} /> },
   { t: 19.46, id: "S07", render: (d) => (<><Shot id="S07" dur={d} /><Stamp at={0.5} text="범인: 수분 H₂O" style={{ left: 560, top: 380 }} /></>) },
@@ -538,7 +546,11 @@ const Captions: React.FC<{ cues: Cue[] }> = ({ cues }) => {
 const SNAPS: Array<[number, string, number]> = Array.from({ length: 8 }, (_, k) => [55.0 + k * 0.62, "snap", 0.4]);
 const SFX: Array<[number, string, number]> = [
   [1.0, "pop", 0.3], // 가격표
-  [7.98, "whoosh", 0.3], [8.3, "key", 0.25], [8.6, "key", 0.25], [8.9, "key", 0.25], [9.2, "key", 0.25], // 10년 타임랩스·연도
+  [2.3, "whoosh", 0.25], // 클로즈업 컷
+  [7.32, "thud", 0.45], // 상자 뚜껑 닫힘
+  ...Array.from({ length: 7 }, (_, k): [number, string, number] => [8.0 + k * 0.24, "tick", 0.45]), // 10년 째깍
+  [9.64, "whoosh", 0.22],
+  [11.9, "rise", 0.4], // 부서지기 직전 긴장
   [14.7, "crunch", 0.75], // ★ 밑창 부서짐
   [19.96, "stamp", 0.5], // 범인: 수분
   [21.76, "pop", 0.3], [24.72, "pop", 0.3], [27.36, "pop", 0.3], // 질문 카드 3장
@@ -578,6 +590,30 @@ const SFX: Array<[number, string, number]> = [
   [277.16, "sparkle", 0.4], // 늦출 수는 있다
 ];
 
+/** 첫 3초: 결론(밑창이 부서지는 장면)부터 — 썸네일과 같은 장면 */
+export const COLD_OPEN = 3.0;
+const ColdOpen: React.FC = () => {
+  const f = useCurrentFrame();
+  const flash = interpolate(f, [7, 10, 17], [0, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const shake = f >= 8 && f < 19 ? Math.sin(f * 2.1) * (19 - f) * 0.9 : 0;
+  const out = interpolate(f, [COLD_OPEN * FPS - 8, COLD_OPEN * FPS], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ background: "#fff", opacity: out }}>
+      <AbsoluteFill style={{ transform: `translate(${shake}px, ${shake * 0.4}px)` }}>
+        <Shot id="S05" dur={COLD_OPEN} start={1.8} rate={0.6} base={1.12} origin="50% 78%" />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+      <In at={0.1} style={{ left: 0, right: 0, top: 70, textAlign: "center" }} from={-30}>
+        <Pill size={76} bg={C.ink} color="#fff" style={{ padding: "18px 48px" }}>10년 동안 <span style={{ color: "#FFD34D" }}>한 번도 안 신었는데</span></Pill>
+      </In>
+      <In at={1.3} style={{ left: 0, right: 0, top: 210, textAlign: "center" }}>
+        <Pill size={92} color={C.red} style={{ padding: "16px 52px" }}>왜 부서졌을까?</Pill>
+      </In>
+    </AbsoluteFill>
+  );
+};
+const COLD_SFX: Array<[number, string, number]> = [[0.28, "crunch", 0.85], [1.3, "stamp", 0.35], [2.75, "whoosh", 0.35]];
+
 export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips = {} }) => {
   const { durationInFrames } = useVideoConfig();
   const total = durationInFrames / FPS;
@@ -589,6 +625,11 @@ export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips 
   return (
     <ClipsCtx.Provider value={clips}>
       <AbsoluteFill style={{ background: C.paper }}>
+        <Sequence durationInFrames={Math.round(COLD_OPEN * FPS)}><ColdOpen /></Sequence>
+        {COLD_SFX.map(([t, n, v], i) => (
+          <Sequence key={`c${i}`} from={Math.round(t * FPS)} durationInFrames={FPS * 3}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>
+        ))}
+        <Sequence from={Math.round(COLD_OPEN * FPS)}>
         {SCENES.map((s, i) => {
           const from = Math.round(s.t * FPS);
           const to = i + 1 < SCENES.length ? Math.round(SCENES[i + 1].t * FPS) : durationInFrames;
@@ -600,7 +641,6 @@ export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips 
           );
         })}
         <Captions cues={cues} />
-        <div style={{ position: "absolute", right: 28, bottom: 18, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "rgba(0,0,0,0.35)" }}>AI 생성 영상</div>
         <Audio src={staticFile(audio)} />
         {bgm && <Audio src={staticFile(bgm)} loop volume={vol} />}
         {SFX.filter(([, , v]) => v > 0).map(([t, n, v], i) => (
@@ -608,6 +648,8 @@ export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips 
             <Audio src={staticFile(`sfx/${n}.wav`)} volume={v} />
           </Sequence>
         ))}
+        </Sequence>
+        <div style={{ position: "absolute", right: 28, bottom: 18, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "rgba(0,0,0,0.35)" }}>AI 생성 영상</div>
       </AbsoluteFill>
     </ClipsCtx.Provider>
   );
