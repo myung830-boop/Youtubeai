@@ -612,7 +612,14 @@ const ColdOpen: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const COLD_SFX: Array<[number, string, number]> = [[0.28, "crunch", 0.85], [1.3, "stamp", 0.35], [2.75, "whoosh", 0.35]];
+/** 첫 3초 효과음 (Epidemic Sound, Higgsfield 경유) — 시작점·정점을 파형으로 확인해 화면에 맞춤
+ *  at: 재생 시작(초), vol: 음량, fadeFrom/fadeTo: 이 구간(영상 시간)에서 0으로 줄임 */
+const COLD_SFX: Array<{ at: number; src: string; vol: number; fadeFrom?: number; fadeTo?: number }> = [
+  { at: 0.22, src: "sfx/es/boom_deep.mp3", vol: 0.45 }, // 정점 0.32s = 밑창 갈라짐(0.25s)
+  { at: 0.05, src: "sfx/es/crumble_biscuit.mp3", vol: 0.85 }, // 0.25~1.3s 과자처럼 부서짐
+  { at: 0.5, src: "sfx/es/debris_fall.mp3", vol: 0.6, fadeFrom: 2.4, fadeTo: 2.95 }, // 부스러기 떨어짐
+  { at: 0.45, src: "sfx/es/riser_suspense.mp3", vol: 1.0, fadeFrom: 3.0, fadeTo: 3.35 }, // 정점 3.0s = 본편 전환
+];
 
 export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips = {} }) => {
   const { durationInFrames } = useVideoConfig();
@@ -626,8 +633,17 @@ export const HydroVideo: React.FC<HydroProps> = ({ audio, bgm, cues = [], clips 
     <ClipsCtx.Provider value={clips}>
       <AbsoluteFill style={{ background: C.paper }}>
         <Sequence durationInFrames={Math.round(COLD_OPEN * FPS)}><ColdOpen /></Sequence>
-        {COLD_SFX.map(([t, n, v], i) => (
-          <Sequence key={`c${i}`} from={Math.round(t * FPS)} durationInFrames={FPS * 3}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>
+        {COLD_SFX.map((c, i) => (
+          <Sequence key={`c${i}`} from={Math.round(c.at * FPS)} durationInFrames={Math.round((3.5 - c.at) * FPS)}>
+            <Audio
+              src={staticFile(c.src)}
+              volume={(fr) => {
+                const t = c.at + fr / FPS;
+                if (c.fadeFrom === undefined || c.fadeTo === undefined) return c.vol;
+                return c.vol * interpolate(t, [c.fadeFrom, c.fadeTo], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+              }}
+            />
+          </Sequence>
         ))}
         <Sequence from={Math.round(COLD_OPEN * FPS)}>
         {SCENES.map((s, i) => {

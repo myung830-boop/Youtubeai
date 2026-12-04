@@ -1,3 +1,6 @@
 node_modules/
 out/
 .DS_Store
+
+# Epidemic Sound 효과음 원본 (라이선스: 영상에 넣어서만 사용, 파일 재배포 금지)
+public/sfx/es/
