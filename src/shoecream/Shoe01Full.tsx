@@ -29,17 +29,17 @@ export const ART = {
   m01: cut("m01-side.png", 1800 / 735, "SSENSE"),
   m02: cut("m02-superstar.png", 826 / 425, "Golden Goose 공식"),
   m03: photo("m03-oversole.jpg", 1400 / 1167, "Alexander McQueen 공식"),
-  m04: ill("m04"),
+  m04: cut("m04-3xl.png", 800 / 400, "StockX"),
   m05: photo("m05-bouncing.jpg", 1, "Hermès 공식"),
-  m06: ill("m06"),
+  m06: cut("m06-lvtrainer.png", 800 / 418, "StockX"),
   m07: cut("m07-b27.png", 1400 / 711, "StockX"),
-  m08: ill("m08"),
+  m08: cut("m08-rhyton.png", 800 / 399, "StockX"),
   m09: cut("m09-summerwalk.png", 899 / 1105, "Clothbase"),
   m10: cut("m10-izmir.png", 889 / 352, "Hermès 공식"),
-  w01: ill("w01"),
+  w01: photo("w01-superstar.jpg", 960 / 560, "Golden Goose 공식"),
   w02: cut("w02-oran.png", 939 / 354, "1stDibs"),
-  w03: ill("w03"),
-  w04: ill("w04"),
+  w03: cut("w03-ballerina.png", 1094 / 402, "Fashionphile"),
+  w04: cut("w04-chanel.png", 1091 / 580, "Fashionphile"),
   w05: photo("w05-walk.jpg", 1400 / 1502, "Dior 공식"),
   w06: photo("w06-monolith.jpg", 1, "luxboy"),
   w07: cut("w07-miumiu.png", 1138 / 1153, "Yahoo 쇼핑"),
@@ -332,21 +332,23 @@ const PRODUCTS: Prod[] = [
       { at: 23, r: ({ f }) => <Intro f={f} no={4} brand="BALENCIAGA" ko="발렌시아가 3XL" en="3XL" c={C.orange} mq="3XL" art={ART.m04} />, tear: true },
       {
         at: 24,
-        r: ({ f, d, T }) => {
-          const a = T([24, "겹겹"]);
-          const b = T([24, "옆으로"]);
-          const e = interpolate(f, [a, a + 14, b - 6, b + 6], [0, 1, 1, 0], CL);
-          return <Hero f={f} d={d} bg="paper" halftone={C.orange} art={ART.m04} L={lay(ART.m04, 960, 520, 1100)} cam="still" enter="none" ill={{ explode: e }} />;
-        },
+        r: ({ f, T }) => (
+          <Zoom
+            f={f}
+            art={ART.m04}
+            hl={C.orange}
+            pts={[
+              { at: T([24, "메시"]), nx: 0.45, ny: 0.4, label: "겹겹이 메시", sub: "mesh", c: pop.white },
+              { at: T([24, "패널"]), nx: 0.22, ny: 0.44, label: "여러 겹 패널", sub: "panels", c: C.orange },
+            ]}
+            after={T([24, "옆으로"]) - 4}
+          />
+        ),
         ov: (T) => {
-          const L = lay(ART.m04, 960, 520, 1100);
-          const [, sy] = L.p(0.5, 0.86);
+          const L = ZP(ART.m04);
+          const sy = 540 + (L.p(0.5, 0.88)[1] - 540) * 0.92;
           return {
-            st: [
-              { at: T([24, "메시"]), x: 330, y: 200, text: "메시", sub: "mesh", size: 64 },
-              { at: T([24, "패널"]), x: 1330, y: 210, text: "여러 겹 패널", bg: C.orange, size: 60 },
-              { at: T([24, "밑창"]), x: 960, y: 870, text: "↔ 옆으로 넓게 퍼진 밑창", bg: pop.ink, fg: pop.white, size: 50 },
-            ],
+            st: [{ at: T([24, "밑창"]), x: 960, y: 930, text: "↔ 옆으로 넓게 퍼진 밑창", bg: pop.ink, fg: pop.white, size: 50 }],
             ar: [
               { at: T([24, "옆으로"]) + 4, x1: 760, y1: sy, x2: 330, y2: sy, c: pop.red, bend: 0 },
               { at: T([24, "옆으로"]) + 4, x1: 1160, y1: sy, x2: 1590, y2: sy, c: pop.red, bend: 0 },
@@ -450,10 +452,10 @@ const PRODUCTS: Prod[] = [
         ov: (T) => {
           const L = lay(ART.m06, 960, 560, 1300);
           const pts: [number, number][] = [
-            [0.428, 0.168],
-            [0.204, 0.524],
-            [0.44, 0.58],
-            [0.855, 0.762],
+            [0.37, 0.37],
+            [0.3, 0.62],
+            [0.61, 0.6],
+            [0.15, 0.88],
           ];
           const t0 = T([35, "디테일"]);
           return {
@@ -575,13 +577,13 @@ const PRODUCTS: Prod[] = [
     collect: [49, "주목", 0.6],
     beats: [
       { at: 44, r: ({ f }) => <Intro f={f} no={8} brand="GUCCI" ko="구찌 라이톤" en="Rhyton" c={C.purple} mq="RHYTON" mqc="rgba(255,255,255,0.5)" numC={pop.white} art={ART.m08} />, tear: true },
-      { at: 45, r: ({ f, T }) => <Zoom f={f} art={ART.m08} hl={C.purple} pts={[{ at: T([45, "로고"]), nx: 0.495, ny: 0.49, label: "큼직한 로고", sub: "※ 로고는 그림에서 생략", c: C.lime, z: 1.7 }]} /> },
+      { at: 45, r: ({ f, T }) => <Zoom f={f} art={ART.m08} hl={C.purple} pts={[{ at: T([45, "로고"]), nx: 0.41, ny: 0.5, label: "큼직한 로고", sub: "GUCCI vintage logo", c: C.lime, z: 1.45 }]} /> },
       {
         at: 46,
         r: ({ f, d }) => <Hero f={f} d={d} bg="paper" halftone={C.purple} art={ART.m08} L={lay(ART.m08, 960, 560, 1200)} cam="push" enter="none" />,
         ov: (T) => {
           const L = lay(ART.m08, 960, 560, 1200);
-          const [sx, sy] = L.p(0.5, 0.82);
+          const [sx, sy] = L.p(0.5, 0.88);
           return {
             sc: [
               { at: T([46, "밑창"]), x: sx, y: sy, rx: 520, ry: 60, c: C.purple },
@@ -714,7 +716,7 @@ const PRODUCTS: Prod[] = [
     art: ART.w01,
     collect: [68, "멋스럽"],
     beats: [
-      { at: 65, r: ({ f }) => <Intro f={f} no={11} brand="GOLDEN GOOSE" ko="골든구스 슈퍼스타" en="Super-Star · Women" c={C.pink} mq="SUPER-STAR" art={ART.w01} ill={{ t: f }} />, tear: true },
+      { at: 65, r: ({ f }) => <Intro f={f} no={11} brand="GOLDEN GOOSE" ko="골든구스 슈퍼스타" en="Super-Star · Women" c={C.pink} mq="SUPER-STAR" art={ART.w01} />, tear: true },
       {
         at: 66,
         r: ({ f, T }) => (
@@ -722,11 +724,10 @@ const PRODUCTS: Prod[] = [
             f={f}
             art={ART.w01}
             hl={C.pink}
-            ill={{ t: f }}
             pts={[
-              { at: T([66, "별"]), nx: 0.47, ny: 0.52, label: "별 로고", sub: "star", c: pop.white },
-              { at: T([66, "낡은"]), nx: 0.33, ny: 0.83, label: "빈티지 가공", sub: "distressed", c: C.sand },
-              { at: T([66, "실버"]), nx: 0.17, ny: 0.58, label: "흰색 + 실버 뒤축", sub: "silver heel", c: C.concrete },
+              { at: T([66, "별"]), nx: 0.37, ny: 0.62, label: "별 로고", sub: "star", c: pop.white },
+              { at: T([66, "낡은"]), nx: 0.3, ny: 0.86, label: "빈티지 가공", sub: "distressed", c: C.sand },
+              { at: T([66, "실버"]), nx: 0.11, ny: 0.4, label: "흰색 + 실버 뒤축", sub: "silver heel", c: C.concrete },
             ]}
           />
         ),
@@ -738,7 +739,6 @@ const PRODUCTS: Prod[] = [
             f={f}
             c={C.pink}
             art={ART.w01}
-            ill={{ t: f }}
             cards={[
               { g: "jeans", label: "청바지", at: T([67, "청바지"]) },
               { g: "skirt", label: "스커트", at: T([67, "스커트"]) },
@@ -748,7 +748,7 @@ const PRODUCTS: Prod[] = [
       },
       {
         at: 68,
-        r: ({ f, d }) => <Hero f={f} d={d} bg={C.lime} art={ART.w01} L={lay(ART.w01, 640, 560, 1000)} cam="driftR" enter="spin" ill={{ t: f }} mq="NO FUSS" />,
+        r: ({ f, d }) => <Hero f={f} d={d} bg={C.lime} art={ART.w01} L={lay(ART.w01, 640, 560, 1000)} cam="driftR" enter="spin" mq="NO FUSS" />,
         ov: (T) => ({
           st: [
             { at: T([68, "차려"]), x: 1400, y: 250, text: "차려입은 느낌 ✕", size: 60, rot: -5 },
@@ -857,21 +857,26 @@ const PRODUCTS: Prod[] = [
       { at: 75, r: ({ f }) => <Intro f={f} no={13} brand="CHANEL" ko="샤넬 발레리나 플랫" en="Ballerina Flat" c={C.mint} mq="BALLERINA" art={ART.w03} />, tear: true },
       {
         at: 76,
-        r: ({ f, d, T }) => {
-          const a = T([76, "베이지"]);
-          const b = T([76, "검은"]);
-          const c = T([76, "리본"]);
-          const paint = interpolate(f, [a, a + 12, b, b + 12, c, c + 8], [0, 1, 1, 2, 2, 3], CL);
-          return <Hero f={f} d={d} bg="paper" halftone={C.mint} art={ART.w03} L={lay(ART.w03, 960, 560, 1300)} cam="still" enter="none" ill={{ paint }} />;
+        r: ({ f, d }) => <Hero f={f} d={d} bg="paper" halftone={C.mint} art={ART.w03} L={lay(ART.w03, 960, 560, 1300)} cam="still" enter="none" />,
+        ov: (T) => {
+          const L = lay(ART.w03, 960, 560, 1300);
+          const [bx, by] = L.p(0.62, 0.62);
+          const [tx, ty] = L.p(0.07, 0.66);
+          const [rx, ry] = L.p(0.22, 0.34);
+          return {
+            sc: [
+              { at: T([76, "베이지"]), x: bx, y: by, rx: 260, ry: 110, c: C.beige },
+              { at: T([76, "검은"]), x: tx, y: ty, rx: 90, ry: 80 },
+              { at: T([76, "리본"]), x: rx, y: ry, rx: 70, ry: 50 },
+            ],
+            st: [
+              { at: T([76, "베이지"]), x: 1330, y: 230, text: "베이지 바탕", bg: C.beige, size: 64 },
+              { at: T([76, "검은"]), x: 360, y: 250, text: "검은 앞코", bg: pop.ink, fg: pop.white, size: 64 },
+              { at: T([76, "리본"]), x: 800, y: 230, text: "조그만 리본", size: 56 },
+              { at: T([76, "귀엽"]), x: 1450, y: 840, text: "귀엽죠? ♥", bg: C.pink, size: 64, rot: -8 },
+            ],
+          };
         },
-        ov: (T) => ({
-          st: [
-            { at: T([76, "베이지"]), x: 400, y: 200, text: "베이지 바탕", bg: C.beige, size: 64 },
-            { at: T([76, "검은"]), x: 1260, y: 220, text: "검은 앞코", bg: pop.ink, fg: pop.white, size: 64 },
-            { at: T([76, "리본"]), x: 960, y: 860, text: "조그만 리본", size: 56 },
-            { at: T([76, "귀엽"]), x: 380, y: 720, text: "귀엽죠? ♥", bg: C.pink, size: 64, rot: -8 },
-          ],
-        }),
       },
       {
         at: 77,
@@ -906,25 +911,24 @@ const PRODUCTS: Prod[] = [
     art: ART.w04,
     collect: [83, "좋겠"],
     beats: [
-      { at: 79, r: ({ f }) => <Intro f={f} no={14} brand="CHANEL" ko="샤넬 화이트·실버 운동화" en="Sneakers" c={C.purple} mq="WHITE & SILVER" mqc="rgba(255,255,255,0.5)" numC={pop.white} art={ART.w04} ill={{ t: f }} />, tear: true },
+      { at: 79, r: ({ f }) => <Intro f={f} no={14} brand="CHANEL" ko="샤넬 화이트·실버 운동화" en="Sneakers" c={C.purple} mq="WHITE & SILVER" mqc="rgba(255,255,255,0.5)" numC={pop.white} art={ART.w04} />, tear: true },
       {
         at: 80,
         r: ({ f, T }) => {
           const L = ZP(ART.w04);
           const spots: [number, number][] = [
-            [0.19, 0.54],
-            [0.82, 0.66],
-            [0.47, 0.36],
+            [0.6, 0.42],
+            [0.92, 0.4],
+            [0.4, 0.18],
           ];
           return (
             <Zoom
               f={f}
               art={ART.w04}
               hl={C.purple}
-              ill={{ t: f }}
               pts={[
-                { at: T([80, "직물"]), nx: 0.6, ny: 0.5, label: "직물 (패브릭)", sub: "fabric", c: pop.white },
-                { at: T([80, "은빛"]), nx: 0.47, ny: 0.66, label: "은빛 소재", sub: "silver", c: C.concrete },
+                { at: T([80, "직물"]), nx: 0.27, ny: 0.38, label: "직물 (패브릭)", sub: "fabric", c: pop.white },
+                { at: T([80, "은빛"]), nx: 0.42, ny: 0.62, label: "은빛 소재", sub: "silver", c: C.concrete },
               ]}
               after={T([80, "곳곳"])}
               afterNode={(lf) => (
@@ -942,7 +946,7 @@ const PRODUCTS: Prod[] = [
           );
         },
       },
-      { at: 81, r: ({ f, T }) => <Outfit f={f} c={C.purple} art={ART.w04} ill={{ t: f }} cards={[{ g: "jeans", label: "평범한 코디도 화려하게", at: T([81, "평범"]) }]} mq="SPARKLE" /> },
+      { at: 81, r: ({ f, T }) => <Outfit f={f} c={C.purple} art={ART.w04} cards={[{ g: "jeans", label: "평범한 코디도 화려하게", at: T([81, "평범"]) }]} mq="SPARKLE" /> },
       {
         at: 82,
         r: ({ f, T }) => {
@@ -956,7 +960,7 @@ const PRODUCTS: Prod[] = [
           const t0 = T([82, "색상"]);
           return (
             <Paper>
-              <ArtBox art={ART.w04} L={lay(ART.w04, 960, 330, 860)} ill={{ t: f }} />
+              <ArtBox art={ART.w04} L={lay(ART.w04, 960, 330, 860)} />
               {chips.map((ch, i) => {
                 const lf = f - t0 - i * 4;
                 const a = spring({ frame: lf, fps: FPS, config: { damping: 10, stiffness: 160 } });
@@ -977,7 +981,7 @@ const PRODUCTS: Prod[] = [
       },
       {
         at: 83,
-        r: ({ f, d }) => <Hero f={f} d={d} bg={C.orange} art={ART.w04} L={lay(ART.w04, 640, 560, 1000)} cam="push" enter="spin" ill={{ t: f }} mq="EASY" white />,
+        r: ({ f, d }) => <Hero f={f} d={d} bg={C.orange} art={ART.w04} L={lay(ART.w04, 640, 560, 1000)} cam="push" enter="spin" mq="EASY" white />,
         ov: (T) => ({ st: [{ at: T([83, "편한"]), x: 1400, y: 290, text: "편한 옷 + 멋 한 스푼", size: 56 }] }),
       },
     ],
