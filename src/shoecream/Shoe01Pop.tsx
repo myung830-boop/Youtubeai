@@ -38,9 +38,9 @@ const O1: React.FC<{ f: number; w: { a: number; b: number; c: number } }> = ({ f
   const push = lerp(f, 0, 150, 1, 1.07, (x) => x);
   const cardIn = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
   const marks = [
-    { x: 225, y: 329, d: 18 },
-    { x: 572, y: 321, d: 33 },
-    { x: 869, y: 467, d: 48 },
+    { x: 104, y: 466, d: 18 },
+    { x: 530, y: 494, d: 33 },
+    { x: 658, y: 632, d: 48 },
   ];
   const word = (txt: string, at: number, y: number, c: string, rot: number) => {
     const p = spring({ frame: f - at, fps: FPS, config: { damping: 9, stiffness: 220 } });
@@ -57,7 +57,9 @@ const O1: React.FC<{ f: number; w: { a: number; b: number; c: number } }> = ({ f
       <Halftone x={1100} y={40} w={760} h={420} c={pop.cobalt} size={18} opacity={0.5} />
       <div style={{ position: "absolute", left: 110, top: 150, width: 1100, height: 700, transform: `rotate(-3deg) translateX(${(1 - cardIn) * -900}px) scale(${push})`, transformOrigin: "50% 50%" }}>
         <div style={{ position: "absolute", inset: -16, background: pop.white, boxShadow: "14px 18px 0 rgba(0,0,0,0.25)" }} />
-        <DuoPhoto src="stock/boutique.jpg" dark="#1B2A8A" light="#F6E7D3" style={{ inset: 0 }} imgStyle={{ width: 1100, height: 733, top: -16, left: 0 }} />
+        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+          <Img src={staticFile("stock/streetfeet.jpg")} style={{ position: "absolute", width: 1100, height: 733, top: -50, left: 0, filter: "saturate(1.2) brightness(1.1) contrast(1.05)" }} />
+        </div>
         {marks.map((m, i) => (
           <Scribble key={i} f={f - m.d} x={m.x} y={m.y} rx={92} ry={70} c={pop.red} w={10} />
         ))}
