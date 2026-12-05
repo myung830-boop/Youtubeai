@@ -16,7 +16,7 @@
 | metaspeed | 02 | Human running gait - terminal swing to heel strike (runner with Asics Metaspeed Edge Paris - 2024 Ljubljana Marathon).jpg | Petar Milošević | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Human_running_gait_-_terminal_swing_to_heel_strike_(runner_with_Asics_Metaspeed_Edge_Paris_-_2024_Ljubljana_Marathon).jpg |
 | hokafoot | 02 | Hoka Running Shoe.jpg | Mimimccraney | CC0 | https://commons.wikimedia.org/wiki/File:Hoka_Running_Shoe.jpg |
 | hokadisp | 34 | Hoka One One Display.png | Whoisjohngalt | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hoka_One_One_Display.png |
-| wall1 | 07 | Running shoes display.JPG | MarkBuckawicki | CC0 | https://commons.wikimedia.org/wiki/File:Running_shoes_display.JPG |
+| wall1 | (v9에서 뺌) | Running shoes display.JPG | MarkBuckawicki | CC0 | https://commons.wikimedia.org/wiki/File:Running_shoes_display.JPG |
 | wall2 | 03 | Black Friday "Total Black 50%" wall of running shoes, São Paulo state.jpg | Wilfredo Rodríguez | CC0 | https://commons.wikimedia.org/wiki/File:Black_Friday_%22Total_Black_50%25%22_wall_of_running_shoes,_S%C3%A3o_Paulo_state.jpg |
 | zatopek | 39 | Emil Zatopek running shoes by Adidas 1948.JPG | Zac allan | Public domain | https://commons.wikimedia.org/wiki/File:Emil_Zatopek_running_shoes_by_Adidas_1948.JPG |
 | kayano | 10 | ASICS GEL-Kayano 19.jpg | Tiia Monto | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:ASICS_GEL-Kayano_19.jpg |
@@ -31,7 +31,7 @@
 | bowerman | 43 | Bill Bowerman.jpg | University of Oregon | Public domain | https://commons.wikimedia.org/wiki/File:Bill_Bowerman.jpg |
 | gel | 47 | Asics Gel-1130.jpg | LeDroider | CC0 | https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg |
 | feet | 01 | Feet of marathon runners (34th Marine Corps Marathon, 2009) 091025-M-1318S-1544 (4044128385).jpg | U.S. Marine Corps | Public domain | https://commons.wikimedia.org/wiki/File:Feet_of_marathon_runners_(34th_Marine_Corps_Marathon,_2009)_091025-M-1318S-1544_(4044128385).jpg |
-| mist | 08, 81 | Morning mist Jogger and Crepuscular rays 7th Brigade Park Chermside P1070899.jpg | John Robert McPherson | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Morning_mist_Jogger_and_Crepuscular_rays_7th_Brigade_Park_Chermside_P1070899.jpg |
+| mist | 81 (영상 대체용) | Morning mist Jogger and Crepuscular rays 7th Brigade Park Chermside P1070899.jpg | John Robert McPherson | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Morning_mist_Jogger_and_Crepuscular_rays_7th_Brigade_Park_Chermside_P1070899.jpg |
 | track | 26 | All-weather running track.jpg | Mk2010 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:All-weather_running_track.jpg |
 | boston | 30 | Boston Marathon 2019 runners crossing Walnut Street.agr.jpg | ArnoldReinhold | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Boston_Marathon_2019_runners_crossing_Walnut_Street.agr.jpg |
 | tamalpais | 68 | Running down Mount Tamalpais in gold (Unsplash).jpg | Todd Diemer todd_diemer | CC0 | https://commons.wikimedia.org/wiki/File:Running_down_Mount_Tamalpais_in_gold_(Unsplash).jpg |
@@ -90,6 +90,8 @@
 | rinse | 75 | Person rinsing a hand under a black faucet at a bathroom sink.jpg | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Person_rinsing_a_hand_under_a_black_faucet_at_a_bathroom_sink.jpg |
 | mizuno | 79 | Mizuno Wave Ibuki 2.jpg | Petar Milošević | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mizuno_Wave_Ibuki_2.jpg |
 | cloudboom | 12 | On Cloudboom strike.jpg | Rmason75 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:On_Cloudboom_strike.jpg |
+| shoerow | 07 | DSC 9960 A colorful row of athletic shoes on display at a bustling night market … .jpg | PattayaPatrol | CC BY-SA 4.0 | https://commons.wikimedia.org/?curid=199985056 |
+| mornjog | 08 | Joggen am Morgen in der Natur.jpg | Kevin Ninh Nguyen (kevinng.de) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Joggen_am_Morgen_in_der_Natur.jpg |
 
 ## 영상
 

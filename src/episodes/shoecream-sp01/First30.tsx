@@ -378,13 +378,10 @@ const Subtitles: React.FC = () => {
 const speaking = (f: number) => SUBS.some(([a, b]) => f / 30 >= a - 0.15 && f / 30 <= b + 0.2);
 
 export const SFX: Array<[number, string, number]> = [
-  [0, "wind.wav", 0.5], [S(0.6), "breath.wav", 0.5], [S(2.45), "whoosh.wav", 0.6], [S(2.5), "step.wav", 1.0], [S(3.3), "step.wav", 0.8], [S(3.9), "step.wav", 0.8], [S(4.5), "step.wav", 0.7],
+  [0, "wind.wav", 0.5], [S(0.6), "breath.wav", 0.5], [S(2.5), "step.wav", 1.0], [S(3.3), "step.wav", 0.8], [S(3.9), "step.wav", 0.8], [S(4.5), "step.wav", 0.7],
   ...BRANDS.map((_, i) => [150 + i * 24, "click.wav", 0.55] as [number, string, number]),
-  [S(9.85), "whoosh.wav", 0.55],
   ...[0, 1, 2, 3].map((i) => [324 + i * 9, "click.wav", 0.8] as [number, string, number]),
-  [S(14.6), "whoosh.wav", 0.5],
   ...CHIPS.map((c) => [450 + c.at, "step.wav", 0.6] as [number, string, number]),
-  [S(19.5), "whoosh.wav", 0.5],
   ...Array.from({ length: 12 }, (_, i) => [600 + i * 6, "tick.wav", 0.45] as [number, string, number]),
   [675, "crowd.wav", 0.6], [S(25.0) + 8, "drop.wav", 0.7], [S(28.0), "riser.wav", 0.55], [S(29.5), "impact.wav", 1.0],
 ];

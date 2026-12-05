@@ -82,6 +82,8 @@ export const MEDIA = {
   rinse: { file: "real/rinse.jpg", credit: "사진: Shixart1985 / Wikimedia Commons · CC BY 2.0" },
   mizuno: { file: "real/mizuno.jpg", credit: "사진: Petar Milošević / Wikimedia Commons · CC BY-SA 4.0" },
   cloudboom: { file: "real/cloudboom.jpg", credit: "사진: Rmason75 / Wikimedia Commons · CC BY 4.0" },
+  shoerow: { file: "real/shoerow.jpg", credit: "사진: PattayaPatrol / Wikimedia Commons · CC BY-SA 4.0" },
+  mornjog: { file: "real/mornjog.jpg", credit: "사진: Kevin Ninh Nguyen (kevinng.de) / Wikimedia Commons · CC BY-SA 4.0" },
 } as const;
 export type MediaKey = keyof typeof MEDIA;
 // 영상 (내려받은 것만 등록. 없으면 장면이 대체 사진을 씀)

@@ -1372,24 +1372,90 @@ const OpRoad: React.FC = () => {
 };
 // 오프닝 효과음 (단어 시각에 맞춤)
 const SFX_OP: Array<[number, string, number]> = [
-  [0, "wind.wav", 0.5], [18, "breath.wav", 0.5], [73, "whoosh.wav", 0.6],
-  ...[79, 111, 145, 172].flatMap((t) => [[t - 2, "whoosh.wav", 0.35], [t, "click.wav", 0.9]] as Array<[number, string, number]>),
-  [196, "whoosh.wav", 0.6], [298, "whoosh.wav", 0.5], [364, "impact.wav", 0.45],
-  [448, "whoosh.wav", 0.4], ...[454, 476, 500, 555].map((t) => [t, "click.wav", 0.85] as [number, string, number]),
-  [585, "whoosh.wav", 0.5], ...Array.from({ length: 12 }, (_, i) => [600 + i * 6, "tick.wav", 0.45] as [number, string, number]),
-  [675, "crowd.wav", 0.6], [737, "whoosh.wav", 0.55], [779, "whoosh.wav", 0.45], [823, "click.wav", 0.8], [840, "riser.wav", 0.55], [885, "impact.wav", 1.0],
+  [0, "wind.wav", 0.5], [18, "breath.wav", 0.5], ...[79, 111, 145, 172].flatMap((t) => [[t, "click.wav", 0.9]] as Array<[number, string, number]>),
+  [364, "impact.wav", 0.45],
+  ...[454, 476, 500, 555].map((t) => [t, "click.wav", 0.85] as [number, string, number]),
+  ...Array.from({ length: 12 }, (_, i) => [600 + i * 6, "tick.wav", 0.45] as [number, string, number]),
+  [675, "crowd.wav", 0.6], [823, "click.wav", 0.8], [840, "riser.wav", 0.55], [885, "impact.wav", 1.0],
 ];
+
+// 컷 07 "러닝화는 용도에 따라 크게 나뉩니다" — 큰 타일 5장이 차례로 뒤집히며 등장, 끝에 '데일리'로 시선 넘김 (다음 컷 연결)
+const TYPES5 = [
+  { t: "데일리", s: "쿠션 · 내구성", c: "#4fb3ff" },
+  { t: "템포", s: "가볍고 경쾌", c: "#ffd23f" },
+  { t: "안정화", s: "발 안쪽 지지", c: "#7ed957" },
+  { t: "트레일", s: "산길 · 접지", c: "#d9a066" },
+  { t: "레이싱", s: "대회용 · 반발력", c: "#ff6a4d" },
+];
+const UseTypes: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const focus = lin(f, 92, 108, 0, 1, out3);
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT, background: "#0b0c0f" }}>
+      <Photo k="shoerow" d={120} pos="50% 60%" move={{ s: [1.18, 1.06], x: [30, -30] }} filter="brightness(0.38) saturate(1.1)" />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", color: "#fff", fontSize: 104, fontWeight: 900, letterSpacing: -3, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>
+        <Rise t="러닝화, 용도별" at={1} stagger={1.4} dur={10} style={{ display: "inline-block" }} />
+        <span style={{ display: "inline-block", marginLeft: 26, fontFamily: DISPLAY, color: "#ff6a4d", transform: `${SLANT} scale(${0.4 + 0.6 * spring({ frame: f - 8, fps, config: { damping: 9, stiffness: 160 } })})` }}>5</span>
+        <Rise t="가지" at={10} dur={10} style={{ display: "inline-block", marginLeft: 8 }} />
+      </div>
+      {TYPES5.map((x, i) => {
+        const at = 12 + i * 5;
+        const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 150 } });
+        const w = 330, gap = 22, left = (1920 - (w * 5 + gap * 4)) / 2 + i * (w + gap);
+        const isD = i === 0;
+        const dim = isD ? 1 : 1 - 0.55 * focus;
+        const sc = isD ? 1 + 0.08 * focus : 1 - 0.04 * focus;
+        return (
+          <div key={i} style={{ position: "absolute", left, top: 300, width: w, height: 530, perspective: 1100 }}>
+            <div style={{ width: "100%", height: "100%", borderRadius: 24, overflow: "hidden", background: "rgba(14,16,22,0.88)", border: `3px solid ${isD && focus > 0 ? x.c : "rgba(255,255,255,0.14)"}`, boxShadow: "0 20px 50px rgba(0,0,0,0.6)", transform: `rotateY(${(1 - p) * -95}deg) translateY(${(1 - p) * 60}px) scale(${sc})`, transformOrigin: "50% 100%", opacity: Math.min(1, p * 2) * dim }}>
+              <div style={{ height: 16, background: x.c, transform: `scaleX(${lin(f, at + 3, at + 12, 0, 1, out3)})`, transformOrigin: "0 50%" }} />
+              <div style={{ position: "absolute", left: 28, top: 40, fontFamily: DISPLAY, fontSize: 96, color: x.c, transform: SLANT, lineHeight: 1 }}>{`0${i + 1}`}</div>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 240, textAlign: "center", color: "#fff", fontSize: x.t.length > 2 ? 84 : 96, fontWeight: 900, letterSpacing: -2 }}>{x.t}</div>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 400, textAlign: "center", color: "rgba(255,255,255,0.82)", fontSize: 38, fontWeight: 700, opacity: lin(f, at + 8, at + 14, 0, 1) }}>{x.s}</div>
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// 컷 08 "매일 신는 데일리 러닝화는 쿠션과 내구성이 중심이고," — 큰 제목 + 쿠션·내구성 게이지 2줄
+const DailyHero: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const bars = [{ t: "쿠션", at: 52, v: 0.92 }, { t: "내구성", at: 72, v: 0.88 }];
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <Photo k="mornjog" d={d} pos="60% 55%" move={{ s: [1.04, 1.16], x: [0, -60] }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(5,7,10,0.92) 0%, rgba(5,7,10,0.78) 42%, rgba(5,7,10,0.1) 72%, rgba(5,7,10,0) 100%)" }} />
+      <div style={{ position: "absolute", left: 110, top: 96 }}>
+        <Track t="DAILY · 01" at={0} dur={14} style={{ fontFamily: DISPLAY, fontSize: 44, color: "#4fb3ff", transform: SLANT }} />
+        <Rise t="매일 신는" at={2} dur={10} style={{ color: "rgba(255,255,255,0.88)", fontSize: 64, fontWeight: 800, marginTop: 10 }} />
+        <div style={{ color: "#fff", fontSize: 176, fontWeight: 900, letterSpacing: -6, lineHeight: 1.05, marginTop: 4, textShadow: "0 8px 30px rgba(0,0,0,0.6)" }}>
+          <Marker at={24} dur={14} color="rgba(79,179,255,0.6)" h="30%"><Rise t="데일리 러닝화" at={8} stagger={2} dur={12} style={{ display: "inline-block" }} /></Marker>
+        </div>
+        {bars.map((b, i) => {
+          const k = lin(f, b.at, b.at + 20, 0, 1, out3);
+          return (
+            <div key={i} style={{ display: "flex", alignItems: "center", marginTop: i ? 26 : 50, opacity: lin(f, b.at - 4, b.at + 2, 0, 1), transform: `translateX(${(1 - lin(f, b.at - 4, b.at + 6, 0, 1, out3)) * -60}px)` }}>
+              <div style={{ width: 230, color: "#fff", fontSize: 82, fontWeight: 900, letterSpacing: -2 }}>{b.t}</div>
+              <div style={{ width: 560, height: 40, borderRadius: 20, background: "rgba(255,255,255,0.16)", overflow: "hidden" }}>
+                <div style={{ width: `${b.v * 100 * k}%`, height: "100%", borderRadius: 20, background: "linear-gradient(90deg, #4fb3ff, #a6dcff)" }} />
+              </div>
+              <div style={{ marginLeft: 22, fontFamily: DISPLAY, fontSize: 64, color: "#4fb3ff", opacity: lin(f, b.at + 12, b.at + 18, 0, 1), transform: `${SLANT} scale(${1 + 0.4 * Math.exp(-Math.max(0, f - b.at - 14) / 3) * (f >= b.at + 14 ? 1 : 0)})` }}>★</div>
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 // 컷 07~84 실사판 (없는 컷은 아래 SC 의 모션그래픽 그대로)
 const SC_REAL: Record<number, R> = {
-  7: (d) => {
-    const L: React.FC = () => (<AbsoluteFill>
-      <Photo k="wall1" d={d} move={{ s: [1.15, 1.02], x: [-40, 40] }} />
-      <Shade top={0.1} bottom={0.4} />
-      {["데일리", "템포", "안정화", "트레일", "레이싱"].map((t, i) => <Chip key={i} t={t} x={260 + i * 350} y={480} at={6 + i * 6} />)}
-    </AbsoluteFill>); return <L />;
-  },
-  8: (d) => (<AbsoluteFill><Photo k="mist" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -80] }} /><Shade /><BigChip t="데일리 러닝화" top={120} /><Note t="쿠션 · 내구성" at={30} /></AbsoluteFill>),
+  7: () => <UseTypes />,
+  8: (d) => <DailyHero d={d} />,
   9: (d) => (<AbsoluteFill><Photo k="boston12" d={d} pos="50% 55%" move={{ s: [1.0, 1.07], x: [-20, 20] }} /><Shade /><BigChip t="템포화 — 가볍고 경쾌하게" top={120} /><Note t="사진 속 모델: adidas Adizero Boston 12 (템포 훈련화 예)" at={10} /></AbsoluteFill>),
   10: (d) => <Split a="kayano" b="altra" d={d} pa="50% 55%" pb="40% 55%" la="안정화" sa="발 안쪽 지지 · 사진: ASICS GEL-Kayano 19" lb="트레일화" sb="산길용 · 사진: Altra Lone Peak" />,
   11: (d) => {
@@ -2097,18 +2163,17 @@ const Scene: React.FC<{ n: number; d: number }> = ({ n, d }) => <>{(SC_REAL[n] ?
 
 // 컷별 효과음 [컷, 컷 안의 프레임, 파일, 볼륨]
 const SFX_CUT: Array<[number, number, string, number]> = [
-  [7, 0, "whoosh.wav", 0.45], [8, 4, "step.wav", 0.6], [8, 22, "step.wav", 0.5], [9, 2, "whoosh.wav", 0.5], [9, 8, "step.wav", 0.6], [10, 0, "whoosh.wav", 0.35], [11, 6, "impact.wav", 0.35],
-  [13, 0, "whoosh.wav", 0.45], ...[0, 1, 2, 3].map((i) => [14, 6 + i * 14, "click.wav", 0.5] as [number, number, string, number]), [15, 12, "breath.wav", 0.4],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [16, 8 + i * 6, "click.wav", 0.35] as [number, number, string, number]), [18, 20, "click.wav", 0.6], [20, 12, "whoosh.wav", 0.45], [20, 52, "click.wav", 0.6],
-  [21, 2, "riser.wav", 0.3], [23, 30, "whoosh.wav", 0.45], [25, 4, "step.wav", 0.8], [26, 0, "whoosh.wav", 0.35], [27, 18, "click.wav", 0.5], [28, 6, "step.wav", 0.8],
+  ...[0, 1, 2, 3, 4].map((i) => [7, 12 + i * 5, "click.wav", 0.4] as [number, number, string, number]), [8, 52, "click.wav", 0.5], [8, 72, "click.wav", 0.5], [9, 8, "step.wav", 0.6], [11, 6, "impact.wav", 0.35],
+  ...[0, 1, 2, 3].map((i) => [14, 6 + i * 14, "click.wav", 0.5] as [number, number, string, number]), [15, 12, "breath.wav", 0.4],
+  ...[0, 1, 2, 3, 4, 5].map((i) => [16, 8 + i * 6, "click.wav", 0.35] as [number, number, string, number]), [18, 20, "click.wav", 0.6], [20, 52, "click.wav", 0.6],
+  [21, 2, "riser.wav", 0.3], [25, 4, "step.wav", 0.8], [27, 18, "click.wav", 0.5], [28, 6, "step.wav", 0.8],
   ...[0, 1, 2, 3, 4, 5].map((i) => [29, 45 + i * 6, "tick.wav", 0.4] as [number, number, string, number]), [30, 4, "breath.wav", 0.4], [35, 40, "impact.wav", 0.35],
   ...[0, 1, 2, 3, 4, 5].map((i) => [36, 8 + i * 5, "click.wav", 0.35] as [number, number, string, number]), [39, 0, "riser.wav", 0.4],
-  [40, 45, "impact.wav", 0.4], [42, 0, "whoosh.wav", 0.4], [43, 15, "click.wav", 0.5], [44, 30, "whoosh.wav", 0.4], [47, 70, "riser.wav", 0.3],
-  [48, 0, "whoosh.wav", 0.5], ...[0, 1, 2, 3].map((i) => [48, 24 + i * 9, "click.wav", 0.6] as [number, number, string, number]), [51, 0, "step.wav", 0.4], [51, 40, "step.wav", 0.4], [52, 8, "step.wav", 0.8],
-  [56, 55, "impact.wav", 0.3], [60, 0, "whoosh.wav", 0.4],
-  [61, 0, "impact.wav", 0.4], ...Array.from({ length: 5 }, (_, i) => [61, 10 + i * 27, "tick.wav", 0.5] as [number, number, string, number]), [62, 0, "crowd.wav", 0.25], [63, 0, "impact.wav", 0.3], [64, 0, "crowd.wav", 0.25],
+  [40, 45, "impact.wav", 0.4], [43, 15, "click.wav", 0.5], [47, 70, "riser.wav", 0.3],
+  ...[0, 1, 2, 3].map((i) => [48, 24 + i * 9, "click.wav", 0.6] as [number, number, string, number]), [51, 0, "step.wav", 0.4], [51, 40, "step.wav", 0.4], [52, 8, "step.wav", 0.8],
+  [56, 55, "impact.wav", 0.3], [61, 0, "impact.wav", 0.4], ...Array.from({ length: 5 }, (_, i) => [61, 10 + i * 27, "tick.wav", 0.5] as [number, number, string, number]), [62, 0, "crowd.wav", 0.25], [63, 0, "impact.wav", 0.3], [64, 0, "crowd.wav", 0.25],
   ...Array.from({ length: 8 }, (_, i) => [65, i * 18, "tick.wav", 0.55] as [number, number, string, number]), ...Array.from({ length: 4 }, (_, i) => [66, i * 6, "tick.wav", 0.6] as [number, number, string, number]), [66, 39, "crowd.wav", 0.8], [66, 39, "impact.wav", 0.6],
-  [69, 26, "step.wav", 0.6], [70, 20, "click.wav", 0.4], [71, 40, "drop.wav", 0.8], [72, 30, "drop.wav", 0.9], [73, 50, "drop.wav", 0.7], [76, 40, "whoosh.wav", 0.3], [77, 0, "wind.wav", 0.4],
+  [69, 26, "step.wav", 0.6], [70, 20, "click.wav", 0.4], [71, 40, "drop.wav", 0.8], [72, 30, "drop.wav", 0.9], [73, 50, "drop.wav", 0.7], [77, 0, "wind.wav", 0.4],
   [80, 6, "impact.wav", 0.35], [80, 28, "impact.wav", 0.35], [80, 50, "impact.wav", 0.35], [81, 10, "riser.wav", 0.2], [83, 0, "step.wav", 0.4], [84, 4, "impact.wav", 0.4],
 ];
 
