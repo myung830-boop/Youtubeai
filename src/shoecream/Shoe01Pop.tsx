@@ -34,42 +34,69 @@ const StickerShoe: React.FC<{ src: string; w: number; x: number; y: number; rot?
 
 /* ───────────────────────── 오프닝 ───────────────────────── */
 
+/** 첫 화면: 명품 신발 누끼 15장을 화면 가득 엇갈려 깐 '신발 벽' (사장님: 전체 화면 + 명품 여러 개) */
+const WALL: { src: string; x: number; y: number; w: number; r: number }[] = [
+  // 윗줄
+  { src: "m07-b27.png", x: 150, y: 165, w: 470, r: -8 },
+  { src: "w04-chanel.png", x: 590, y: 150, w: 420, r: 6 },
+  { src: "m08-rhyton.png", x: 1020, y: 175, w: 450, r: -5 },
+  { src: "w09-slingback.png", x: 1450, y: 150, w: 430, r: 7 },
+  { src: "m04-3xl.png", x: 1860, y: 175, w: 450, r: -6 },
+  // 가운데 줄 (반 칸 밀림)
+  { src: "w07-miumiu.png", x: -10, y: 540, w: 300, r: 8 },
+  { src: "m06-lvtrainer.png", x: 370, y: 535, w: 470, r: -4 },
+  { src: "w03-ballerina.png", x: 810, y: 545, w: 470, r: 5 },
+  { src: "m02-superstar.png", x: 1250, y: 530, w: 440, r: -7 },
+  { src: "m10-izmir.png", x: 1680, y: 550, w: 430, r: 4 },
+  // 아랫줄
+  { src: "m09-summerwalk.png", x: 120, y: 905, w: 250, r: -6 },
+  { src: "m01-side.png", x: 520, y: 915, w: 540, r: 4 },
+  { src: "w02-oran.png", x: 980, y: 905, w: 430, r: -5 },
+  { src: "m01-heel.png", x: 1390, y: 915, w: 360, r: 7 },
+  { src: "w07-miumiu.png", x: 1800, y: 900, w: 300, r: -8 },
+];
 const O1: React.FC<{ f: number; w: { a: number; b: number; c: number } }> = ({ f, w }) => {
-  const push = lerp(f, 0, 150, 1, 1.07, (x) => x);
-  const cardIn = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
+  const push = lerp(f, 0, 140, 1.0, 1.09, (x) => x);
+  const pan = lerp(f, 0, 140, 0, -30, (x) => x);
+  // 말에 맞춰 동그라미 치는 신발: 구찌 라이톤(자주) · LV 트레이너(눈에) · 샤넬 발레리나(띄는)
   const marks = [
-    { x: 174, y: 330, d: 18 },
-    { x: 324, y: 168, d: 33 },
-    { x: 493, y: 386, d: 48 },
+    { i: 2, at: w.a },
+    { i: 6, at: w.b },
+    { i: 7, at: w.c },
   ];
+  const dim = interpolate(f, [w.a - 4, w.a + 8], [0, 0.18], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const word = (txt: string, at: number, y: number, c: string, rot: number) => {
     const p = spring({ frame: f - at, fps: FPS, config: { damping: 9, stiffness: 220 } });
     if (f < at) return null;
     return (
-      <div style={{ position: "absolute", left: 1290, top: y, fontFamily: popFont.ko, fontWeight: 800, fontSize: 168, color: c, letterSpacing: "-0.05em", transform: `rotate(${rot}deg) scale(${0.4 + 0.6 * p}) translateY(${(1 - p) * 60}px)`, transformOrigin: "0% 50%", textShadow: "6px 7px 0 rgba(0,0,0,0.15)" }}>
+      <div style={{ position: "absolute", right: 120, top: y, fontFamily: popFont.ko, fontWeight: 900, fontSize: 190, color: c, letterSpacing: "-0.05em", lineHeight: 1, transform: `rotate(${rot}deg) scale(${0.4 + 0.6 * p}) translateY(${(1 - p) * 60}px)`, transformOrigin: "100% 50%", WebkitTextStroke: `16px ${pop.white}`, paintOrder: "stroke fill", filter: "drop-shadow(10px 12px 0 rgba(0,0,0,0.3))" }}>
         {txt}
       </div>
     );
   };
   return (
     <Paper>
-      <Halftone x={60} y={560} w={700} h={520} c={pop.pink} size={22} opacity={0.75} />
-      <Halftone x={1100} y={40} w={760} h={420} c={pop.cobalt} size={18} opacity={0.5} />
-      <div style={{ position: "absolute", left: 420, top: 80, width: 620, height: 780, transform: `rotate(-3deg) translateX(${(1 - cardIn) * -900}px) scale(${push})`, transformOrigin: "50% 50%" }}>
-        <div style={{ position: "absolute", inset: -16, background: pop.white, boxShadow: "14px 18px 0 rgba(0,0,0,0.25)" }} />
-        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-          <Img src={staticFile("stock/balenciaga-store.jpg")} style={{ position: "absolute", inset: 0, width: 620, height: 780, filter: "saturate(1.15) brightness(1.12) contrast(1.05)" }} />
-        </div>
-        {marks.map((m, i) => (
-          <Scribble key={i} f={f - m.d} x={m.x} y={m.y} rx={135} ry={90} c={pop.red} w={10} />
-        ))}
-        <Tape x={40} y={-10} rot={-28} />
-        <Tape x={590} y={770} rot={-24} />
+      <Halftone x={-60} y={-40} w={2040} h={1160} c={pop.pink} size={30} opacity={0.22} />
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${pan}px) scale(${push}) rotate(-2deg)`, transformOrigin: "40% 50%" }}>
+        {WALL.map((s, i) => {
+          const a = spring({ frame: f - 1 - i * 1.2, fps: FPS, config: { damping: 11, stiffness: 170 } });
+          const bob = Math.sin((f + i * 11) / 14) * 5;
+          return (
+            <div key={i} style={{ position: "absolute", left: s.x - s.w / 2, top: s.y + bob, width: s.w, transform: `translateY(-50%) rotate(${s.r + (1 - a) * -30}deg) scale(${a})` }}>
+              <Img src={staticFile(`${REF}/${s.src}`)} style={{ width: "100%", display: "block", filter: "drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(14px 18px 0 rgba(0,0,0,0.22))" }} />
+            </div>
+          );
+        })}
+        <AbsoluteFill style={{ background: pop.ink, opacity: dim }} />
+        {marks.map((m, k) => {
+          const s = WALL[m.i];
+          return <Scribble key={k} f={f - m.at} x={s.x} y={s.y} rx={s.w * 0.47} ry={s.w * 0.3} c={pop.red} w={13} />;
+        })}
       </div>
-      {word("자주", w.a, 210, pop.ink, -4)}
-      {word("눈에", w.b, 400, pop.cobalt, 3)}
-      {word("띄는!", w.c, 590, pop.red, -3)}
-      <SourceTag corner="tl">📷 참고 사진: Jess Hawsor / CC BY-SA 4.0 (Wikimedia Commons)</SourceTag>
+      {word("자주", w.a, 150, pop.ink, -4)}
+      {word("눈에", w.b, 380, pop.cobalt, 3)}
+      {word("띄는!", w.c, 610, pop.red, -3)}
+      <SourceTag corner="tl">제품 사진: SSENSE · StockX · Hermès · Fashionphile 외 (설명란)</SourceTag>
     </Paper>
   );
 };
