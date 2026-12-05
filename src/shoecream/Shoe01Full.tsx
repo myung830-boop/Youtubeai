@@ -348,7 +348,7 @@ const PRODUCTS: Prod[] = [
           const L = ZP(ART.m04);
           const sy = 540 + (L.p(0.5, 0.88)[1] - 540) * 0.92;
           return {
-            st: [{ at: T([24, "밑창"]), x: 960, y: 930, text: "↔ 옆으로 넓게 퍼진 밑창", bg: pop.ink, fg: pop.white, size: 50 }],
+            st: [{ at: T([24, "밑창"]), x: 960, y: 210, text: "↔ 옆으로 넓게 퍼진 밑창", bg: pop.ink, fg: pop.white, size: 50 }],
             ar: [
               { at: T([24, "옆으로"]) + 4, x1: 760, y1: sy, x2: 330, y2: sy, c: pop.red, bend: 0 },
               { at: T([24, "옆으로"]) + 4, x1: 1160, y1: sy, x2: 1590, y2: sy, c: pop.red, bend: 0 },
@@ -577,7 +577,7 @@ const PRODUCTS: Prod[] = [
     collect: [49, "주목", 0.6],
     beats: [
       { at: 44, r: ({ f }) => <Intro f={f} no={8} brand="GUCCI" ko="구찌 라이톤" en="Rhyton" c={C.purple} mq="RHYTON" mqc="rgba(255,255,255,0.5)" numC={pop.white} art={ART.m08} />, tear: true },
-      { at: 45, r: ({ f, T }) => <Zoom f={f} art={ART.m08} hl={C.purple} pts={[{ at: T([45, "로고"]), nx: 0.41, ny: 0.5, label: "큼직한 로고", sub: "GUCCI vintage logo", c: C.lime, z: 1.45 }]} /> },
+      { at: 45, r: ({ f, T }) => <Zoom f={f} art={ART.m08} hl={C.purple} pts={[{ at: T([45, "로고"]), nx: 0.44, ny: 0.4, label: "큼직한 로고", sub: "GUCCI vintage logo", c: C.lime, z: 1.45 }]} /> },
       {
         at: 46,
         r: ({ f, d }) => <Hero f={f} d={d} bg="paper" halftone={C.purple} art={ART.m08} L={lay(ART.m08, 960, 560, 1200)} cam="push" enter="none" />,
@@ -865,7 +865,7 @@ const PRODUCTS: Prod[] = [
           const [rx, ry] = L.p(0.22, 0.34);
           return {
             sc: [
-              { at: T([76, "베이지"]), x: bx, y: by, rx: 260, ry: 110, c: C.beige },
+              { at: T([76, "베이지"]), x: bx, y: by, rx: 260, ry: 110 },
               { at: T([76, "검은"]), x: tx, y: ty, rx: 90, ry: 80 },
               { at: T([76, "리본"]), x: rx, y: ry, rx: 70, ry: 50 },
             ],
