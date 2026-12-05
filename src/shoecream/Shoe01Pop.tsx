@@ -38,9 +38,9 @@ const O1: React.FC<{ f: number; w: { a: number; b: number; c: number } }> = ({ f
   const push = lerp(f, 0, 150, 1, 1.07, (x) => x);
   const cardIn = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
   const marks = [
-    { x: 104, y: 466, d: 18 },
-    { x: 530, y: 494, d: 33 },
-    { x: 658, y: 632, d: 48 },
+    { x: 174, y: 330, d: 18 },
+    { x: 324, y: 168, d: 33 },
+    { x: 493, y: 386, d: 48 },
   ];
   const word = (txt: string, at: number, y: number, c: string, rot: number) => {
     const p = spring({ frame: f - at, fps: FPS, config: { damping: 9, stiffness: 220 } });
@@ -55,21 +55,21 @@ const O1: React.FC<{ f: number; w: { a: number; b: number; c: number } }> = ({ f
     <Paper>
       <Halftone x={60} y={560} w={700} h={520} c={pop.pink} size={22} opacity={0.75} />
       <Halftone x={1100} y={40} w={760} h={420} c={pop.cobalt} size={18} opacity={0.5} />
-      <div style={{ position: "absolute", left: 110, top: 150, width: 1100, height: 700, transform: `rotate(-3deg) translateX(${(1 - cardIn) * -900}px) scale(${push})`, transformOrigin: "50% 50%" }}>
+      <div style={{ position: "absolute", left: 420, top: 80, width: 620, height: 780, transform: `rotate(-3deg) translateX(${(1 - cardIn) * -900}px) scale(${push})`, transformOrigin: "50% 50%" }}>
         <div style={{ position: "absolute", inset: -16, background: pop.white, boxShadow: "14px 18px 0 rgba(0,0,0,0.25)" }} />
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-          <Img src={staticFile("stock/streetfeet.jpg")} style={{ position: "absolute", width: 1100, height: 733, top: -50, left: 0, filter: "saturate(1.2) brightness(1.1) contrast(1.05)" }} />
+          <Img src={staticFile("stock/balenciaga-store.jpg")} style={{ position: "absolute", inset: 0, width: 620, height: 780, filter: "saturate(1.15) brightness(1.12) contrast(1.05)" }} />
         </div>
         {marks.map((m, i) => (
-          <Scribble key={i} f={f - m.d} x={m.x} y={m.y} rx={92} ry={70} c={pop.red} w={10} />
+          <Scribble key={i} f={f - m.d} x={m.x} y={m.y} rx={135} ry={90} c={pop.red} w={10} />
         ))}
         <Tape x={40} y={-10} rot={-28} />
-        <Tape x={1070} y={690} rot={-24} />
+        <Tape x={590} y={770} rot={-24} />
       </div>
       {word("자주", w.a, 210, pop.ink, -4)}
       {word("눈에", w.b, 400, pop.cobalt, 3)}
       {word("띄는!", w.c, 590, pop.red, -3)}
-      <SourceTag corner="tl">📷 참고 사진 (스톡 이미지)</SourceTag>
+      <SourceTag corner="tl">📷 참고 사진: Jess Hawsor / CC BY-SA 4.0 (Wikimedia Commons)</SourceTag>
     </Paper>
   );
 };
