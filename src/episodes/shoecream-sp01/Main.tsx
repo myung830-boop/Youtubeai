@@ -1187,7 +1187,7 @@ const OpWhat: React.FC = () => (
   </AbsoluteFill>
 );
 const OP_KEYS: Array<{ k?: MediaKey; t: string; pos?: string }> = [
-  { k: "disrear", t: "쿠셔닝", pos: "40% 60%" }, { k: "afzoom", t: "반발력", pos: "50% 50%" }, { t: "카본 플레이트" }, { k: "vfwear", t: "경량화", pos: "50% 70%" },
+  { k: "oncloud", t: "쿠셔닝", pos: "50% 60%" }, { k: "vienna", t: "반발력", pos: "60% 60%" }, { t: "카본 플레이트" }, { k: "flats", t: "경량화", pos: "50% 55%" },
 ];
 const OpKeys: React.FC = () => {
   const f = useCurrentFrame();
@@ -1204,7 +1204,7 @@ const OpKeys: React.FC = () => {
           </div>
         );
       })}
-      <Credit k={["disrear", "afzoom", "vfwear"]} />
+      <Credit k={["oncloud", "vienna", "flats"]} />
     </AbsoluteFill>
   );
 };
@@ -1222,6 +1222,163 @@ const OpClock: React.FC = () => {
 };
 const OpDirty: React.FC = () => <AbsoluteFill><Photo k="muddy" d={50} move={{ s: [1.12, 1.02] }} /><Vignette k={0.5} /></AbsoluteFill>;
 const OpHands: React.FC = () => <AbsoluteFill><Photo k="shoewash" d={135} pos="50% 55%" move={{ s: [1.3, 1.05], y: [-30, 0] }} /><Vignette k={0.5} /></AbsoluteFill>;
+
+// ── 오프닝 재설계 (v8): 내레이션 단어에 맞춘 큰 글자 · 브랜드 슬램 → 6분할 풀백 · 큰 질문 · 키워드 동기 · 로드맵
+// 단어 시각(초): 나이키 2.63 · 아디다스 3.70 · 아식스 4.82 · 호카 5.75 · 요즘 6.59 / 같은 10.25 · 무엇이 12.19 / 쿠셔닝 15.13 · 반발력 15.86 · 카본 16.67 · 경량화 18.5 / 대표 모델 24.63 · 세탁법 27.5
+export const SPONSOR = "협찬 없음 · 영상 속 브랜드로부터 제품·대가를 받지 않았습니다";
+const SponsorTag: React.FC<{ until: number }> = ({ until }) => {
+  const f = useCurrentFrame();
+  return <div style={{ position: "absolute", left: 30, top: 24, padding: "8px 18px", borderRadius: 10, background: "rgba(0,0,0,0.62)", border: "2px solid rgba(255,255,255,0.5)", color: "#fff", fontFamily: FONT, fontSize: 28, fontWeight: 700, opacity: lin(f, 2, 10, 0, 1) * lin(f, until - 12, until, 1, 0) }}>{SPONSOR}</div>;
+};
+const SLAM = [4, 36, 70, 97]; // OpBrandGrid 안 프레임 (전역 79·111·145·172)
+const GRID_AT = 123; // 전역 198 ("요즘 …")
+const cellRect = (i: number) => { const c = i % 3, r = Math.floor(i / 3); return { x: c * 644, y: 16 + r * 462, w: 632, h: 450 }; };
+const OpBrandGrid: React.FC = () => {
+  const f = useCurrentFrame();
+  const grid = f >= GRID_AT;
+  const act = SLAM.reduce((a, t, i) => (f >= t ? i : a), 0);
+  const DELAY = [4, 8, 12, 0, 16, 20];
+  return (
+    <AbsoluteFill style={{ background: "#08090c", overflow: "hidden", fontFamily: FONT }}>
+      {BRANDS.map((b, i) => {
+        const o = OP_BRAND[i];
+        const full = { x: 0, y: 0, w: 1920, h: 1080 };
+        let r = full, op = 0, punch = 1;
+        if (!grid) { if (i !== act) return null; op = 1; punch = 1 + 0.14 * Math.exp(-(f - SLAM[i]) / 5); }
+        else {
+          const p = lin(f, GRID_AT + DELAY[i], GRID_AT + DELAY[i] + 14, 0, 1, out3); const c = cellRect(i);
+          if (i === 3) { r = { x: full.x + (c.x - full.x) * p, y: full.y + (c.y - full.y) * p, w: full.w + (c.w - full.w) * p, h: full.h + (c.h - full.h) * p }; op = 1; }
+          else { r = c; op = p; punch = 0.7 + 0.3 * p; }
+        }
+        const k = r.w / 1920; // 1 = 전체 화면
+        const nameSize = grid ? Math.max(74, 250 * k) : 250;
+        const sat = o.k === "saucfast";
+        const band = grid ? 120 : lin(f, SLAM[i], SLAM[i] + 7, -45, 4, out3);
+        return (
+          <div key={i} style={{ position: "absolute", left: r.x, top: r.y, width: r.w, height: r.h, overflow: "hidden", opacity: op, transform: `scale(${punch})`, borderRadius: grid ? 14 * (1 - k) + 2 : 0, background: sat ? "#e9e9ea" : "#000" }}>
+            <Img src={A(MEDIA[o.k].file)} style={{ width: "100%", height: "100%", objectFit: sat ? "contain" : "cover", objectPosition: o.pos, transform: `scale(${sat ? 0.95 : 1.08 - (grid ? 0 : (f - SLAM[i]) / 900)})` }} />
+            {!grid && <div style={{ position: "absolute", left: `${band}%`, top: -200, width: 620, height: 1500, background: b.color, transform: "skewX(-14deg)", transformOrigin: "top left", opacity: 0.85, mixBlendMode: "multiply" }} />}
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%)" }} />
+            <div style={{ position: "absolute", left: 40 * Math.max(k, 0.5), bottom: grid ? 26 * Math.max(k, 0.6) + (1 - k) * 0 : 250, color: "#fff", textShadow: "0 6px 24px rgba(0,0,0,0.7)" }}>
+              {grid ? <div style={{ fontFamily: DISPLAY, fontSize: nameSize, lineHeight: 1, transform: SLANT }}>{b.name.toUpperCase()}</div>
+                : <Rise t={b.name.toUpperCase()} at={SLAM[i]} stagger={0.8} dur={10} style={{ fontSize: nameSize, fontFamily: DISPLAY, lineHeight: 0.95 }} />}
+              <div style={{ marginTop: 10 * Math.max(k, 0.5), height: 10 * Math.max(k, 0.5), width: `${(grid ? 1 : lin(f, SLAM[i] + 4, SLAM[i] + 14, 0, 1, out3)) * 100}%`, background: b.color, borderRadius: 5 }} />
+              <div style={{ marginTop: 12 * Math.max(k, 0.5), fontSize: grid ? 30 : 54, fontWeight: 800, opacity: grid ? 0.95 : lin(f, SLAM[i] + 8, SLAM[i] + 16, 0, 1) }}>{b.model}</div>
+            </div>
+          </div>
+        );
+      })}
+      {!grid && <AbsoluteFill style={{ background: "#fff", opacity: Math.exp(-(f - SLAM[act]) / 3) * 0.55, pointerEvents: "none" }} />}
+      {grid && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 400, display: "flex", justifyContent: "center" }}>
+          <div style={{ padding: "18px 48px", borderRadius: 18, background: "rgba(8,9,12,0.88)", border: "3px solid #ff6a4d", transform: `scale(${lin(f, GRID_AT + 10, GRID_AT + 22, 0.6, 1, out3)})`, opacity: lin(f, GRID_AT + 10, GRID_AT + 18, 0, 1) }}>
+            <Rise t="요즘 러너들이 주목하는 레이싱화" at={GRID_AT + 12} stagger={0.9} dur={12} style={{ color: "#fff", fontSize: 76, fontWeight: 900 }} />
+            <div style={{ textAlign: "center", marginTop: 4, color: "rgba(255,255,255,0.7)", fontSize: 24, fontWeight: 600 }}>사진 속 모델은 참고용 (비교 모델과 다를 수 있음)</div>
+          </div>
+        </div>
+      )}
+      {!grid ? <><Note t={OP_BRAND[act].note} at={SLAM[act]} /><Credit k={OP_BRAND[act].k} /></>
+        : <Credit k={OP_BRAND.map((o) => o.k)} />}
+    </AbsoluteFill>
+  );
+};
+const OpWhat2: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const q = spring({ frame: f - 74, fps, config: { damping: 7, stiffness: 180 } });
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <Photo k="wall2" d={150} move={{ s: [1.0, 1.22], x: [0, -70] }} filter={`brightness(${lin(f, 50, 66, 0.75, 0.42)})`} />
+      <Shade top={0.25} bottom={0.45} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: lin(f, 60, 72, 380, 190, out3), textAlign: "center" }}>
+        <Rise t="같은 러닝화인데" at={8} stagger={2} dur={14} style={{ color: "#fff", fontSize: lin(f, 60, 72, 132, 84), fontWeight: 900, textShadow: "0 6px 26px rgba(0,0,0,0.8)" }} />
+      </div>
+      {f >= 64 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center" }}>
+          <div style={{ position: "relative", display: "inline-block" }}>
+            <Rise t="무엇이 다를까" at={64} stagger={2.4} dur={12} style={{ position: "relative", color: "#fff", fontSize: 210, fontWeight: 900, letterSpacing: -4, textShadow: "0 10px 40px rgba(0,0,0,0.8)" }} />
+          </div>
+          <span style={{ display: "inline-block", marginLeft: 12, color: "#ff6a4d", fontSize: 260, fontWeight: 900, transform: `translateY(-10px) scale(${q}) rotate(${(1 - q) * -40 + 8}deg)` }}>?</span>
+        </div>
+      )}
+      <Credit k="wall2" />
+    </AbsoluteFill>
+  );
+};
+const KEY_AT = [4, 26, 50, 105]; // 쿠셔닝 · 반발력 · 카본 플레이트 · 경량화 (전역 454·476·500·555)
+const OpKeys2: React.FC = () => {
+  const f = useCurrentFrame();
+  const last = KEY_AT.reduce((a, t, i) => (f >= t ? i : a), -1);
+  return (
+    <AbsoluteFill style={{ background: "#0b0c0f", fontFamily: FONT }}>
+      {OP_KEYS.map((q, i) => {
+        const x = (i % 2) * 962, y = Math.floor(i / 2) * 542, at = KEY_AT[i];
+        if (f < at) return null;
+        const k = lin(f, at, at + 9, 0, 1, out3);
+        const focus = i === last ? 1 : 0.55;
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: y, width: 958, height: 538, overflow: "hidden", transform: `scale(${1.18 - 0.18 * k})`, opacity: Math.min(1, k * 1.6), zIndex: i === last ? 2 : 1 }}>
+            <div style={{ position: "absolute", inset: 0, filter: `brightness(${0.45 + 0.55 * focus})` }}>
+              {q.k ? <Img src={A(MEDIA[q.k].file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: q.pos, transform: `scale(${1.05 + (f - at) / 900})` }} />
+                : <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, #262b35 0%, #050506 75%)", alignItems: "center", justifyContent: "center", perspective: 1200 }}><div style={{ transform: `rotateX(50deg) rotateZ(${-20 + f * 0.3}deg)` }}><Plate w={760} /></div></AbsoluteFill>}
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.8) 100%)" }} />
+            </div>
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 52, textAlign: "center" }}>
+              <div style={{ fontFamily: DISPLAY, fontSize: 44, color: "#ff6a4d", transform: SLANT, opacity: k }}>{`0${i + 1}`}</div>
+              <Rise t={q.t} at={at + 2} stagger={1.5} dur={10} style={{ color: "#fff", fontSize: i === last ? 118 : 104, fontWeight: 900, letterSpacing: -2, textShadow: "0 6px 24px rgba(0,0,0,0.85)" }} />
+            </div>
+            {i === last && <div style={{ position: "absolute", inset: 0, border: "6px solid #ff6a4d", opacity: lin(f, at, at + 6, 0, 1) }} />}
+          </div>
+        );
+      })}
+      <AbsoluteFill style={{ background: "#fff", opacity: last >= 0 ? Math.exp(-(f - KEY_AT[last]) / 3) * 0.35 : 0, pointerEvents: "none" }} />
+      <Credit k={["oncloud", "vienna", "flats"]} />
+    </AbsoluteFill>
+  );
+};
+// 로드맵: "대표 모델의 차이, 그리고 신발세탁전문가의 세탁법까지 알아봅니다" (전역 739 시작)
+const OpRoad: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pA = spring({ frame: f - 0, fps, config: { damping: 14, stiffness: 140 } });
+  const pB = spring({ frame: f - 40, fps, config: { damping: 14, stiffness: 140 } });
+  const push = lin(f, 100, 146, 1, 1.03);
+  return (
+    <AbsoluteFill style={{ background: "#0a0b0e", fontFamily: FONT, transform: `scale(${push})` }}>
+      <div style={{ position: "absolute", left: 60, top: 80, width: 880, height: 700, borderRadius: 26, overflow: "hidden", transform: `translateX(${(1 - pA) * -900}px)`, background: "#111318" }}>
+        {BRANDS.map((b, i) => <div key={i} style={{ position: "absolute", left: -120 + i * 190, top: -100, width: 150, height: 1000, background: b.color, transform: `skewX(-14deg) translateY(${(1 - lin(f, 4 + i * 3, 16 + i * 3, 0, 1, out3)) * 900}px)`, opacity: 0.9 }} />)}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.7))" }} />
+        <div style={{ position: "absolute", left: 50, bottom: 60 }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 64, color: "#ffd86b", transform: SLANT }}>01</div>
+          <Rise t="모델 비교" at={6} stagger={2} dur={12} style={{ color: "#fff", fontSize: 150, fontWeight: 900, letterSpacing: -3, lineHeight: 1 }} />
+          <div style={{ marginTop: 14, color: "rgba(255,255,255,0.85)", fontSize: 40, fontWeight: 700, opacity: lin(f, 16, 26, 0, 1) }}>인기 레이싱화 6켤레</div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 980, top: 80, width: 880, height: 700, borderRadius: 26, overflow: "hidden", transform: `translateX(${(1 - pB) * 1000}px)` }}>
+        <Img src={A(MEDIA.shoewash.file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 55%", transform: `scale(${1.25 - (f - 40) / 900})` }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.75))" }} />
+        <div style={{ position: "absolute", left: 50, bottom: 60 }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 64, color: "#7fd6ff", transform: SLANT }}>02</div>
+          <Rise t="세탁법" at={84} stagger={3} dur={12} style={{ color: "#fff", fontSize: 150, fontWeight: 900, letterSpacing: -3, lineHeight: 1 }} />
+          <Rise t="신발세탁전문가의" at={46} stagger={1} dur={10} style={{ marginTop: 14, color: "rgba(255,255,255,0.9)", fontSize: 44, fontWeight: 800 }} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 812, display: "flex", justifyContent: "center", opacity: lin(f, 20, 32, 0, 1) }}>
+        <div style={{ padding: "12px 34px", borderRadius: 40, background: "rgba(255,255,255,0.1)", border: "2px solid rgba(255,255,255,0.35)", color: "#fff", fontSize: 40, fontWeight: 800 }}>+ 기술 분석 · 러닝화의 역사 · 2시간의 벽</div>
+      </div>
+      <Credit k="shoewash" />
+    </AbsoluteFill>
+  );
+};
+// 오프닝 효과음 (단어 시각에 맞춤)
+const SFX_OP: Array<[number, string, number]> = [
+  [0, "wind.wav", 0.5], [18, "breath.wav", 0.5], [73, "whoosh.wav", 0.6],
+  ...[79, 111, 145, 172].flatMap((t) => [[t - 2, "whoosh.wav", 0.35], [t, "click.wav", 0.9]] as Array<[number, string, number]>),
+  [196, "whoosh.wav", 0.6], [298, "whoosh.wav", 0.5], [364, "impact.wav", 0.45],
+  [448, "whoosh.wav", 0.4], ...[454, 476, 500, 555].map((t) => [t, "click.wav", 0.85] as [number, string, number]),
+  [585, "whoosh.wav", 0.5], ...Array.from({ length: 12 }, (_, i) => [600 + i * 6, "tick.wav", 0.45] as [number, string, number]),
+  [675, "crowd.wav", 0.6], [737, "whoosh.wav", 0.55], [779, "whoosh.wav", 0.45], [823, "click.wav", 0.8], [840, "riser.wav", 0.55], [885, "impact.wav", 1.0],
+];
 
 // 컷 07~84 실사판 (없는 컷은 아래 SC 의 모션그래픽 그대로)
 const SC_REAL: Record<number, R> = {
@@ -1243,11 +1400,11 @@ const SC_REAL: Record<number, R> = {
       <Note t="2025 베를린 마라톤 엘리트 그룹" at={20} />
     </AbsoluteFill>); }; return <L />;
   },
-  12: (d) => <Split a="pegasus" b="vfwear" d={d} pa="40% 55%" pb="50% 65%" la="훈련화" sa="사진: Nike Pegasus 38" lb="대회용" sb="사진: Nike Vaporfly Next%" />,
+  12: (d) => <Split a="pegasus" b="cloudboom" d={d} pa="40% 55%" pb="50% 55%" la="훈련화" sa="사진: Nike Pegasus 38" lb="대회용" sb="사진: On Cloudboom Strike (참고)" />,
   15: (d) => (<AbsoluteFill><Photo k="disrear" d={d} pos="45% 60%" move={{ s: [1.05, 1.3], x: [0, 60] }} /><QCard n={1} t={QS[0]} at={50} /><Note t="잘라 본 러닝화 속 미드솔 폼 (참고 사진)" at={10} /></AbsoluteFill>),
-  17: (d) => (<AbsoluteFill><Photo k="adios3" d={d} pos="50% 55%" move={{ s: [1.05, 1.15], x: [0, -40] }} /><BigChip t="단일 폼 — 한 가지 폼으로 채움" top={110} size={42} /><Note t="사진 속 모델: adidas Adios Pro 3 (이전 세대)" /></AbsoluteFill>),
+  17: (d) => (<AbsoluteFill><Photo k="brooks" d={d} pos="50% 55%" move={{ s: [1.05, 1.15], x: [0, -40] }} /><BigChip t="단일 폼 — 한 가지 폼으로 채움" top={110} size={42} /><Note t="사진 속 모델: Brooks Ghost 14 (참고 사진)" /></AbsoluteFill>),
   19: (d) => (<AbsoluteFill><Photo k="afzoom" d={d} pos="50% 50%" move={{ s: [1.25, 1.05] }} /><Cap t="나이키 · 폼 속 공기 쿠션 (Air Zoom 유닛)" color={BRC.NIKE} /><Note t="사진 속 모델: Nike Alphafly Next% (1세대)" /></AbsoluteFill>),
-  21: (d) => (<AbsoluteFill><Photo k="kipberlin" d={d} pos="55% 75%" move={{ s: [1.6, 1.8], x: [0, -40], y: [-120, -160] }} filter="brightness(0.7)" /><QCard n={2} t={QS[1]} big at={4} /></AbsoluteFill>),
+  21: (d) => (<AbsoluteFill><Photo k="koyo" d={d} pos="50% 60%" move={{ s: [1.1, 1.25], x: [0, -40] }} filter="brightness(0.6)" /><QCard n={2} t={QS[1]} big at={4} /></AbsoluteFill>),
   25: (d) => (<AbsoluteFill><Moving v="v_runform" alt="nyc19" altPos="50% 70%" d={d} from={CLIP.runform[1]} rate={0.5} move={{ s: [1.05, 1.2] }} /><Vignette k={0.5} /></AbsoluteFill>),
   26: (d) => (<AbsoluteFill><Photo k="track" d={d} pos="50% 70%" move={{ s: [1.05, 1.25], y: [0, -60] }} filter="brightness(0.75)" /><QCard n={3} t={QS[2]} big at={4} /></AbsoluteFill>),
   27: (d) => {
@@ -1258,17 +1415,17 @@ const SC_REAL: Record<number, R> = {
       <Note t="사진 속 모델: HOKA Bondi 7 (Rocket X 3 아님 · 참고)" />
     </AbsoluteFill>); return <L />;
   },
-  28: (d) => (<AbsoluteFill><Photo k="feet" d={d} pos="50% 60%" move={{ s: [1.05, 1.2], x: [40, -40] }} /><Cap t="Saucony · SPEEDROLL" color={BRC.Saucony} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
+  28: (d) => (<AbsoluteFill><Photo k="typea8" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [40, -40] }} /><Cap t="Saucony · SPEEDROLL" color={BRC.Saucony} /><Note t="사진 속 모델: Saucony Type A8 (참고)" /></AbsoluteFill>),
   // 컷 29 재기획 (견본): 실사 옆모습 + 큰 글자. 글자 최소 30px, 핵심 숫자 64px 이상
   29: (d) => {
     const DROP: Array<[string, string]> = [["adidas", "4mm"], ["ASICS", "5mm"], ["HOKA", "7mm"], ["NIKE", "8mm"], ["New Balance", "8mm"], ["Saucony", "8mm"]];
     const L: React.FC = () => {
       const f = useCurrentFrame();
       const { fps } = useVideoConfig();
-      const bx = 40, by = 160, sc = 0.646; // 사진 상자 (1920x1122 원본 → 1240x725)
+      const bx = 40, by = 150, sc = 0.646; // 사진 상자 (1920x1186 원본 → 1240x766)
       const P = (x: number, y: number) => [bx + x * sc, by + y * sc];
-      const [hx, hTop] = P(1690, 640); const [, hBot] = P(1690, 905);
-      const [fx, fTop] = P(560, 715); const [, fBot] = P(560, 950);
+      const [hx, hTop] = P(1680, 895); const [, hBot] = P(1680, 1140);
+      const [fx, fTop] = P(430, 960); const [, fBot] = P(430, 1085);
       const kh = lin(f, 8, 24, 0, 1, out3), kf = lin(f, 20, 36, 0, 1, out3);
       const bracket = (x: number, top: number, bot: number, k: number, c: string) => (
         <g opacity={k}>
@@ -1279,8 +1436,8 @@ const SC_REAL: Record<number, R> = {
       );
       return (
         <AbsoluteFill style={{ background: "linear-gradient(135deg,#14171d 0%,#0a0b0e 100%)", fontFamily: FONT }}>
-          <div style={{ position: "absolute", left: bx, top: by, width: 1920 * sc, height: 1122 * sc, borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
-            <Img src={A(MEDIA.adios3.file)} style={{ width: "100%", height: "100%", transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
+          <div style={{ position: "absolute", left: bx, top: by, width: 1920 * sc, height: 1186 * sc, borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
+            <Img src={A(MEDIA.clifton.file)} style={{ width: "100%", height: "100%", transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
           </div>
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
             {bracket(hx, hTop, hBot, kh, "#ff5a3c")}
@@ -1300,7 +1457,7 @@ const SC_REAL: Record<number, R> = {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 34 }}>
               {DROP.map(([n, v], i) => {
-                const sp = spring({ frame: f - 40 - i * 5, fps, config: { damping: 13, stiffness: 170 } });
+                const sp = spring({ frame: f - 22 - i * 3, fps, config: { damping: 13, stiffness: 170 } });
                 return (
                   <div key={i} style={{ height: 128, borderRadius: 18, background: "rgba(255,255,255,0.08)", borderTop: `8px solid ${BRC[n]}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `scale(${sp})`, opacity: Math.min(1, sp * 1.4) }}>
                     <div style={{ color: "#fff", fontSize: 64, fontWeight: 900, lineHeight: 1 }}>{v}</div>
@@ -1311,16 +1468,16 @@ const SC_REAL: Record<number, R> = {
             </div>
             <div style={{ marginTop: 16, color: "rgba(255,255,255,0.7)", fontSize: 28, fontWeight: 600, opacity: lin(f, 70, 80, 0, 1) }}>공식 발표 기준 · 브랜드순</div>
           </div>
-          <div style={{ position: "absolute", left: bx, top: by + 1122 * sc + 14, color: "rgba(255,255,255,0.75)", fontSize: 28, fontWeight: 600 }}>사진 속 모델: adidas Adios Pro 3 (참고) · 표시는 이해를 돕는 그림</div>
-          <Credit k="adios3" />
+          <div style={{ position: "absolute", left: bx, top: by + 1186 * sc + 10, color: "rgba(255,255,255,0.75)", fontSize: 28, fontWeight: 600 }}>사진 속 모델: HOKA Clifton 7 (참고) · 표시는 이해를 돕는 그림</div>
+          <Credit k="clifton" />
         </AbsoluteFill>
       );
     };
     return <L />;
   },
   30: (d) => (<AbsoluteFill><Moving v="v_nycstart" alt="boston" d={d} from={CLIP.nyc[0]} move={{ s: [1.05, 1.12] }} filter="brightness(0.75)" /><QCard n={4} t={QS[3]} big at={4} /><Note t={VIDEO.v_nycstart ? "2026 뉴욕 마라톤 출발" : "2019 보스턴 마라톤"} at={20} /></AbsoluteFill>),
-  31: (d) => (<AbsoluteFill><Photo k="metaspeed" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="사진 속 모델: ASICS Metaspeed Edge Paris (2024 류블랴나 마라톤)" /></AbsoluteFill>),
-  33: (d) => <Split a="nbfc" b="brannock2" d={d} pa="40% 60%" pb="50% 50%" la="New Balance" sa="사진: FuelCell Rebel v3 (참고)" lb="넓은 발볼 2E" sb="SC Elite v6 · 사이즈 따로 출시" />,
+  31: (d) => (<AbsoluteFill><Photo k="legs" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
+  33: (d) => <Split a="nb1225" b="brannock2" d={d} pa="40% 60%" pb="50% 50%" la="New Balance" sa="사진: New Balance 1225 (참고)" lb="넓은 발볼 2E" sb="SC Elite v6 · 사이즈 따로 출시" />,
   34: (d) => (<AbsoluteFill><Photo k="hokadisp" d={d} pos="50% 60%" move={{ s: [1.05, 1.2] }} /><Cap t="HOKA · 안정적인 착지감" color={BRC.HOKA} /><Note t="출처: RUN(Outside) · Find My Footwear 리뷰 / 사진: HOKA 매장 진열 (참고)" /></AbsoluteFill>),
   38: (d) => (<AbsoluteFill><Photo k="brannock" d={d} pos="50% 50%" move={{ s: [1.3, 1.05], r: [-3, 0] }} /><BigChip t="기록보다 먼저 — 내 주법 · 발 모양" top={120} size={42} /></AbsoluteFill>),
   39: (d) => {
@@ -1406,11 +1563,11 @@ const SC_REAL: Record<number, R> = {
     </AbsoluteFill>); }; return <L />;
   },
   68: (d) => (<AbsoluteFill><Photo k="tamalpais" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], x: [0, -60] }} /><Chip t="훈련" x={560} y={300} at={20} /><Chip t="코스" x={960} y={300} at={34} /><Chip t="날씨" x={1360} y={300} at={48} /></AbsoluteFill>),
-  69: (d) => (<AbsoluteFill><Photo k="muddy" d={d} pos="50% 50%" move={{ s: [1.2, 1.05] }} /><Vignette k={0.5} /></AbsoluteFill>),
+  69: (d) => (<AbsoluteFill><Photo k="mudrun" d={d} pos="50% 60%" move={{ s: [1.2, 1.05] }} /><Vignette k={0.5} /></AbsoluteFill>),
   71: (d) => (<AbsoluteFill><Photo k="drop" d={d} pos="50% 50%" move={{ s: [1.05, 1.15] }} /><BigChip t="① 최소 물" top={140} size={70} /></AbsoluteFill>),
   72: (d) => (<AbsoluteFill><Photo k="drop2" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="필요한 만큼만 · 수분 노출 ↓" top={140} size={42} /></AbsoluteFill>),
   73: (d) => (<AbsoluteFill><Photo k="foam" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="② 최소 세제" top={140} size={70} /></AbsoluteFill>),
-  75: (d) => (<AbsoluteFill><Photo k="shoewash" d={d} pos="50% 75%" move={{ s: [1.2, 1.35], y: [0, -40] }} /><Note t="세제 잔여물은 충분히 제거 · 사진: 신발 세척 (참고)" /></AbsoluteFill>),
+  75: (d) => (<AbsoluteFill><Photo k="rinse" d={d} pos="50% 50%" move={{ s: [1.1, 1.25], y: [0, -30] }} /><Note t="세제 잔여물은 깨끗한 물로 충분히 헹굼 (참고 사진)" /></AbsoluteFill>),
   77: (d) => (<AbsoluteFill><Photo k="dryline" d={d} pos="50% 50%" move={{ s: [1.05, 1.18], x: [30, -30] }} /><Chip t="과도한 열 ✕" x={560} y={240} at={20} color="#e0503a" /><Chip t="통풍 ○" x={1360} y={240} at={36} color="#4fc3a1" /></AbsoluteFill>),
   78: (d) => (<AbsoluteFill><Photo k="drywall" d={d} pos="50% 50%" move={{ s: [1.05, 1.2] }} /><BigChip t="충분히 자연건조" top={140} /></AbsoluteFill>),
   81: (d) => (<AbsoluteFill><Moving v="v_arakawa" alt="mist" d={d} from={CLIP.arakawa[0]} move={{ s: [1.02, 1.1] }} /><Vignette k={0.4} /></AbsoluteFill>),
@@ -1460,11 +1617,11 @@ const Pill: React.FC<{ t: string; x: number; y: number; color: string; at?: numb
   return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) skewX(${(1 - k) * -12}deg)`, clipPath: `inset(-4px ${(1 - k) * 100}% -4px 0 round 16px)`, padding: "10px 28px", borderRadius: 16, background: color, color: textColor, fontFamily: FONT, fontSize: size, fontWeight: 900, whiteSpace: "nowrap" }}><Rise t={t} at={at + 4} stagger={0.8} dur={14} /></div>;
 };
 // 사진 상자 (cut 29 와 같은 adios3 옆모습). 원본 좌표 → 화면 좌표
-const PhotoBox: React.FC<{ k: MediaKey; x: number; y: number; w: number; d: number }> = ({ k, x, y, w, d }) => {
+const PhotoBox: React.FC<{ k: MediaKey; x: number; y: number; w: number; d: number; h?: number; pos?: string }> = ({ k, x, y, w, d, h, pos = "50% 50%" }) => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: w * (1122 / 1920), borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
-      <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h ?? w * (1122 / 1920), borderRadius: 24, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
+      <Img src={A(MEDIA[k].file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${lin(f, 0, d, 1.0, 1.05)})` }} />
     </div>
   );
 };
@@ -1500,7 +1657,7 @@ const SC_MG2: Record<number, R> = {
     const W = [["208g", "US10"], ["약 177g", "US9"], ["170g", "US9"], ["226g", "US10"], ["198g", "US9.5"], ["207g", ""]];
     const L: React.FC = () => (
       <AbsoluteFill style={{ fontFamily: FONT }}>
-        <BG2 photo="wall2" />
+        <BG2 photo="hokashelf" />
         <Head t="오늘 비교할 6켤레" sub="모두 카본 플레이트를 넣은 대회용" />
         {BRANDS.map((b, i) => (
           <Card2 key={i} x={80 + (i % 3) * 600} y={290 + Math.floor(i / 3) * 280} w={570} h={256} color={b.color} at={8 + i * 5}>
@@ -1518,17 +1675,17 @@ const SC_MG2: Record<number, R> = {
       const f = useCurrentFrame(); const { fps } = useVideoConfig();
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
-          <BG2 photo="berlinpros" />
+          <BG2 photo="berlinkp" />
           <Head t="네 가지 질문으로 비교" />
           {QS2.map((q, i) => {
-            const sp = spring({ frame: f - 6 - i * 12, fps, config: { damping: 11 } });
+            const sp = spring({ frame: f - 2 - i * 6, fps, config: { damping: 12, stiffness: 170 } });
             const zoom = i === 0 ? lin(f, d - 22, d, 1, 1.12) : 1;
             return (
               <div key={i} style={{ position: "absolute", left: 80 + i * 445, top: 250, width: 420, transform: `translateY(${(1 - sp) * -500}px) rotate(${(1 - sp) * (i % 2 ? 8 : -8)}deg) scale(${zoom})`, transformOrigin: "top center" }}>
                 <div style={{ width: 4, height: 50, background: "rgba(255,255,255,0.6)", margin: "0 auto" }} />
                 <div style={{ height: 470, boxSizing: "border-box", background: i === 0 ? "#fff3dc" : "#f6f5f2", borderRadius: 24, padding: "40px 22px", textAlign: "center", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                  <Track t={`Q${i + 1}`} at={12 + i * 12} to={0.06} style={{ color: "#e0503a", fontSize: 64, fontFamily: DISPLAY, lineHeight: 1 }} />
-                  <Rise t={q} at={16 + i * 12} stagger={1} style={{ color: "#16181c", fontSize: 58, fontWeight: 900, marginTop: 18, lineHeight: 1.25 }} />
+                  <Track t={`Q${i + 1}`} at={6 + i * 6} to={0.06} style={{ color: "#e0503a", fontSize: 64, fontFamily: DISPLAY, lineHeight: 1 }} />
+                  <Rise t={q} at={9 + i * 6} stagger={0.7} style={{ color: "#16181c", fontSize: 58, fontWeight: 900, marginTop: 18, lineHeight: 1.25 }} />
                 </div>
               </div>
             );
@@ -1540,7 +1697,7 @@ const SC_MG2: Record<number, R> = {
   16: (d) => {
     const L: React.FC = () => (
       <AbsoluteFill style={{ fontFamily: FONT }}>
-        <BG2 photo="disrear" />
+        <BG2 photo="ispo" />
         <Head t="폼 이름부터 다르다" sub="브랜드마다 붙인 미드솔 폼 이름" />
         {BRANDS.map((b, i) => (
           <Card2 key={i} x={80 + (i % 3) * 600} y={300 + Math.floor(i / 3) * 280} w={570} h={250} color={b.color} at={4 + i * 3} center>
@@ -1577,7 +1734,7 @@ const SC_MG2: Record<number, R> = {
       const f = useCurrentFrame(); const k = lin(f, 30, 60, 0, 1, out3);
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
-          <BG2 photo="nbfc" />
+          <BG2 photo="nb750" />
           <Head t="New Balance SC Elite v6" sub="미드솔 소재를 아예 바꿨다" color={BRC["New Balance"]} />
           <div style={{ position: "absolute", left: 120, top: 380, width: 640, height: 230, borderRadius: 28, background: "#3a3d44", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 84, fontWeight: 900, opacity: 1 - k * 0.55 }}>FuelCell</div>
           <div style={{ position: "absolute", left: 120 + 60, top: 495, width: 520 * k, height: 10, background: "#ff5a4a", borderRadius: 5 }} />
@@ -1626,7 +1783,7 @@ const SC_MG2: Record<number, R> = {
   },
   24: (d) => (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <BG2 photo="saucfast" />
+      <BG2 photo="peregrine" />
       <Head t="Saucony Endorphin Pro 5" sub="판에 홈을 낸 카본 플레이트" color={BRC.Saucony} />
       <Cam d={d} s={[1, 1.12]}>
         <div style={{ position: "absolute", left: 210, top: 360 }}><Plate w={1500} slot /></div>
@@ -1668,13 +1825,13 @@ const SC_MG2: Record<number, R> = {
           <BG2 />
           <Head t="공표 무게" sub="기준 사이즈가 달라 직접 비교는 할 수 없어요" subColor="#ffb4a0" />
           {BRANDS.map((b, i) => {
-            const k = lin(f, 10 + i * 5, 34 + i * 5, 0, 1, out3); const y = 300 + i * 96;
+            const k = lin(f, 6 + i * 3, 24 + i * 3, 0, 1, out3); const y = 300 + i * 96;
             return (
               <div key={i}>
                 <div style={{ position: "absolute", left: 80, top: y, width: 300, height: 78, display: "flex", alignItems: "center", borderLeft: `10px solid ${b.color}`, paddingLeft: 18, color: "#fff", fontSize: 38, fontWeight: 900 }}>{b.name}</div>
                 <div style={{ position: "absolute", left: 420, top: y + 10, width: (WT[i][0] / 226) * 940 * k, height: 58, borderRadius: 10, background: b.color, opacity: 0.9 }} />
                 <div style={{ position: "absolute", left: 440 + (WT[i][0] / 226) * 940 * k, top: y, height: 78, display: "flex", alignItems: "center", gap: 12, color: "#fff", opacity: k }}>
-                  <Count t={WT[i][1]} at={10 + i * 5} dur={24} style={{ fontSize: 62, fontFamily: DISPLAY }} unitStyle={{ fontFamily: FONT, fontWeight: 800, fontSize: "0.55em" }} /><span style={{ fontSize: 30, fontWeight: 700, opacity: 0.8 }}>{WT[i][2]}</span>
+                  <Count t={WT[i][1]} at={6 + i * 3} dur={18} style={{ fontSize: 62, fontFamily: DISPLAY }} unitStyle={{ fontFamily: FONT, fontWeight: 800, fontSize: "0.55em" }} /><span style={{ fontSize: 30, fontWeight: 700, opacity: 0.8 }}>{WT[i][2]}</span>
                 </div>
               </div>
             );
@@ -1692,14 +1849,14 @@ const SC_MG2: Record<number, R> = {
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
           <BG2 />
-          <div style={{ position: "absolute", left: 80, top: 60, width: 1760, transform: `scale(${lin(f, d - 20, d, 1, 0.9)})`, opacity: lin(f, d - 10, d, 1, 0) }}>
+          <div style={{ position: "absolute", left: 80, top: 60, width: 1760 }}>
             <div style={{ display: "grid", gridTemplateColumns: "290px repeat(4, 1fr)", gap: 12 }}>
               <div />
               {COLS.map((c, i) => <div key={i} style={{ color: "#ff8a70", fontSize: 46, fontWeight: 900, textAlign: "center", padding: "6px 0", opacity: lin(f, 4 + i * 6, 12 + i * 6, 0, 1) }}>{c}</div>)}
               {BRANDS.map((b, j) => (
                 <React.Fragment key={j}>
                   <div style={{ color: "#fff", fontSize: 38, fontWeight: 900, height: 108, display: "flex", alignItems: "center", paddingLeft: 18, borderLeft: `10px solid ${b.color}` }}>{b.name}</div>
-                  {VAL[j].map((v, i) => <div key={i} style={{ background: "rgba(255,255,255,0.1)", borderRadius: 14, color: v === "—" ? "rgba(255,255,255,0.45)" : "#fff", fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", opacity: lin(f, 8 + i * 8 + j * 2, 16 + i * 8 + j * 2, 0, 1) }}>{v}</div>)}
+                  {VAL[j].map((v, i) => <div key={i} style={{ background: "rgba(255,255,255,0.1)", borderRadius: 14, color: v === "—" ? "rgba(255,255,255,0.45)" : "#fff", fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", opacity: lin(f, 4 + i * 4 + j * 1.5, 10 + i * 4 + j * 1.5, 0, 1) }}>{v}</div>)}
                 </React.Fragment>
               ))}
             </div>
@@ -1759,7 +1916,7 @@ const SC_MG2: Record<number, R> = {
     </AbsoluteFill>
   ),
   54: (d) => {
-    const PTS: Array<[number, number]> = [[1840, 880], [1500, 945], [1100, 982], [700, 982], [420, 950], [220, 870], [100, 740]];
+    const PTS: Array<[number, number]> = ([[1800, 912], [1700, 997], [1500, 1032], [1200, 1032], [900, 1022], [700, 1002], [500, 952], [420, 882]] as Array<[number, number]>).map(([x, y]) => [960 + (x - 960) * 0.86, 500 + (y - 540) * 0.86 + 21 * 0.14] as [number, number]);
     const L: React.FC = () => {
       const f = useCurrentFrame();
       const t = lin(f, 14, d - 8, 0, 1) * (PTS.length - 1); const i = Math.min(PTS.length - 2, Math.floor(t)); const u = t - i;
@@ -1767,15 +1924,15 @@ const SC_MG2: Record<number, R> = {
       const path = PTS.map(([x, y], j) => `${j ? "L" : "M"}${x},${y - 21}`).join(" ");
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
-          <Photo k="adios3" d={d} move={{ s: [1.0, 1.04] }} credit={false} />
+          <AbsoluteFill style={{ background: "#14110c" }}><AbsoluteFill style={{ transform: "translateY(-40px) scale(0.86)", borderRadius: 30, overflow: "hidden" }}><Photo k="cedge" d={d} pos="50% 100%" move={{ s: [1.0, 1.0] }} credit={false} /></AbsoluteFill></AbsoluteFill>
           <svg width={1920} height={1080} style={{ position: "absolute" }}>
             <path d={path} stroke="#ffd86b" strokeWidth={10} fill="none" strokeDasharray="22 12" strokeLinejoin="round" />
             <circle cx={bx} cy={by} r={26} fill="#ff5a3c" stroke="#fff" strokeWidth={5} />
           </svg>
-          <Pill t="앞부분이 들린 밑창" x={420} y={640} color="#ffd86b" textColor="#2a1c00" at={24} size={48} />
+          <Pill t="앞부분이 들린 밑창" x={480} y={540} color="#ffd86b" textColor="#2a1c00" at={24} size={48} />
           <Head t="로커 형상" sub="발이 앞으로 굴러가도록" box />
-          <Note t="사진 속 모델: adidas Adios Pro 3 (참고)" at={10} />
-          <Credit k="adios3" />
+          <Note t="사진 속 모델: HOKA Clifton Edge (참고)" at={10} />
+          <Credit k="cedge" />
         </AbsoluteFill>
       );
     }; return <L />;
@@ -1802,11 +1959,11 @@ const SC_MG2: Record<number, R> = {
     const L: React.FC = () => {
       const f = useCurrentFrame(); const k = lin(f, 12, 34, 0, 1, out3);
       const bx = 660, by = 190, sc = 1200 / 1920;
-      const hx = bx + 1690 * sc, hTop = by + 620 * sc, hBot = by + 905 * sc;
+      const hx = bx + 1690 * sc, hTop = by + 530 * sc, hBot = by + 830 * sc;
       return (
         <AbsoluteFill style={{ fontFamily: FONT }}>
           <BG2 />
-          <PhotoBox k="adios3" x={bx} y={by} w={1200} d={d} />
+          <PhotoBox k="bondi6" x={bx} y={by} w={1200} h={600} pos="50% 0%" d={d} />
           <svg width={1920} height={1080} style={{ position: "absolute" }}>
             <g opacity={k}>
               <line x1={hx} y1={hBot} x2={hx} y2={hBot - (hBot - hTop) * k} stroke="#ff5a3c" strokeWidth={10} strokeLinecap="round" />
@@ -1822,8 +1979,8 @@ const SC_MG2: Record<number, R> = {
             <div style={{ fontSize: 44, fontWeight: 800, marginTop: 20, opacity: lin(f, 36, 48, 0, 1) }}>밑창 두께 상한</div>
             <div style={{ fontSize: 34, fontWeight: 700, marginTop: 18, opacity: lin(f, 40, 52, 0, 1), color: "rgba(255,255,255,0.8)" }}>2020년 규정</div>
           </div>
-          <Foot2 t="사진 속 모델: adidas Adios Pro 3 (참고) · 표시는 이해를 돕는 그림" at={10} y={by + 1200 * (1122 / 1920) + 10} />
-          <Credit k="adios3" />
+          <Foot2 t="사진 속 모델: HOKA Bondi 6 (참고) · 표시는 이해를 돕는 그림" at={10} y={by + 600 + 10} />
+          <Credit k="bondi6" />
         </AbsoluteFill>
       );
     }; return <L />;
@@ -1883,11 +2040,11 @@ const SC_MG2: Record<number, R> = {
   79: (d) => {
     const L: React.FC = () => (
       <AbsoluteFill style={{ fontFamily: FONT }}>
-        <Photo k="disfront" d={d} pos="50% 50%" move={{ s: [1.02, 1.1] }} filter="brightness(0.8)" credit={false} />
-        <Point x={1350} y={300} tx={1500} ty={180} t="갑피 (천 · 니트)" at={12} />
-        <Point x={560} y={560} tx={560} ty={400} t="미드솔 폼" at={22} />
+        <Photo k="mizuno" d={d} pos="50% 30%" move={{ s: [1.0, 1.0] }} filter="brightness(0.9)" credit={false} />
+        <Point x={1300} y={507} tx={1520} ty={330} t="갑피 (천 · 니트)" at={12} />
+        <Point x={620} y={667} tx={560} ty={870} t="미드솔 폼" at={22} />
                 <Head t="소재 · 구조마다" sub="수분과 열에 영향을 받는다" box />
-        <Credit k="disfront" />
+        <Credit k="mizuno" />
       </AbsoluteFill>
     ); return <L />;
   },
@@ -1912,12 +2069,23 @@ const SC_MG2: Record<number, R> = {
   },
   84: (d) => {
     const L: React.FC = () => {
-      const f = useCurrentFrame(); const { fps } = useVideoConfig(); const sp = spring({ frame: f - 4, fps, config: { damping: 14 } }); const fade = lin(f, d - 20, d, 1, 0);
+      const f = useCurrentFrame(); const { fps } = useVideoConfig();
+      const sp = spring({ frame: f - 2, fps, config: { damping: 15, stiffness: 120 } });
+      const wipe = lin(f, 2, 20, 0, 100, out3);
+      const sheen = lin(f, 22, 46, -30, 130);
+      const btn = spring({ frame: f - 30, fps, config: { damping: 10, stiffness: 170 } });
+      const fade = lin(f, d - 20, d, 1, 0);
+      const LOGO = A("brand/shoecream_logo.png");
       return (
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #ffffff 0%, #ece7dc 100%)", alignItems: "center", justifyContent: "center", fontFamily: FONT, opacity: fade }}>
-          <div style={{ width: 440, height: 440, borderRadius: "50%", border: "8px dashed #6b655b", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${sp})`, color: "#16181c", fontSize: 110, fontWeight: 900, marginTop: -120 }}>슈크림</div>
-          <div style={{ marginTop: 16, fontSize: 30, color: "#6b655b", fontWeight: 700 }}>(로고 파일 받으면 교체)</div>
-          <div style={{ marginTop: 30, padding: "20px 72px", borderRadius: 60, background: "#e0312b", color: "#fff", fontSize: 60, fontWeight: 900, opacity: lin(f, 30, 40, 0, 1) }}>구독</div>
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f1ede4 62%, #e2dccf 100%)", fontFamily: FONT, opacity: fade }}>
+          <div style={{ position: "absolute", left: 510, top: 150, width: 900, height: 520, transform: `scale(${0.88 + 0.12 * sp})`, clipPath: `inset(0 ${100 - wipe}% 0 0)` }}>
+            <Img src={LOGO} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `url(${LOGO})`, maskImage: `url(${LOGO})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", background: `linear-gradient(100deg, rgba(255,255,255,0) ${sheen - 12}%, rgba(255,255,255,0.75) ${sheen}%, rgba(255,255,255,0) ${sheen + 12}%)` }} />
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 720, display: "flex", justifyContent: "center", gap: 28 }}>
+            <div style={{ padding: "20px 76px", borderRadius: 60, background: "#e0312b", color: "#fff", fontSize: 58, fontWeight: 900, transform: `scale(${btn})`, boxShadow: "0 14px 30px rgba(224,49,43,0.35)" }}>구독</div>
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, textAlign: "center", color: "#5d584f", fontSize: 28, fontWeight: 700, opacity: lin(f, 40, 52, 0, 1) }}>{SPONSOR}</div>
         </AbsoluteFill>
       );
     }; return <L />;
@@ -1963,13 +2131,13 @@ export const SP01Main: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     {/* 첫 30초 (테스트와 동일) */}
     <Sequence from={0} durationInFrames={75}><ThumbDive /></Sequence>
-    <Sequence from={75} durationInFrames={75}><OpRun /></Sequence>
-    {BRANDS.map((_, i) => <Sequence key={i} from={150 + i * 24} durationInFrames={i === 5 ? 30 : 24}><OpBrand i={i} /></Sequence>)}
-    <Sequence from={300} durationInFrames={150}><OpWhat /></Sequence>
-    <Sequence from={450} durationInFrames={150}><OpKeys /></Sequence>
+    <Sequence from={75} durationInFrames={225}><OpBrandGrid /></Sequence>
+    <Sequence from={300} durationInFrames={150}><OpWhat2 /></Sequence>
+    <Sequence from={450} durationInFrames={150}><OpKeys2 /></Sequence>
     <Sequence from={600} durationInFrames={100}><OpClock /></Sequence>
-    <Sequence from={700} durationInFrames={50}><OpDirty /></Sequence>
-    <Sequence from={750} durationInFrames={135}><OpHands /></Sequence>
+    <Sequence from={700} durationInFrames={39}><OpDirty /></Sequence>
+    <Sequence from={739} durationInFrames={146}><OpRoad /></Sequence>
+    <Sequence from={0} durationInFrames={198}><SponsorTag until={198} /></Sequence>
     <Sequence from={S29} durationInFrames={930 - S29}><Title /></Sequence>
     {/* 컷 07~84 */}
     {CUTS_T.filter((c) => c.n >= 7).map((c) => (
@@ -1978,8 +2146,8 @@ export const SP01Main: React.FC = () => (
     <SubsAll />
     <Audio src={A("voice/voice.mp3")} />
     <Audio src={A("sfx/bgm_full.mp3")} volume={(f) => (speakingAll(f) ? 0.2 : 0.45)} />
-    {SFX30.map(([at, file, v], i) => <Sequence key={`a${i}`} from={at} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v * SFX_GAIN} /></Sequence>)}
+    {SFX_OP.map(([at, file, v], i) => <Sequence key={`a${i}`} from={at} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v * SFX_GAIN} /></Sequence>)}
     {SFX_CUT.map(([n, off, file, v], i) => { const c = CUTS_T.find((x) => x.n === n)!; return <Sequence key={`b${i}`} from={c.s + off} durationInFrames={90}><Audio src={A(`sfx/${file}`)} volume={v * SFX_GAIN} /></Sequence>; })}
   </AbsoluteFill>
 );
-void Icon; void RaceClock; void MEDIA;
+void Icon; void RaceClock; void MEDIA; void SFX30; void OpRun; void OpBrand; void OpWhat; void OpKeys; void OpHands;
