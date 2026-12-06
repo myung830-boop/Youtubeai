@@ -44,40 +44,71 @@ const Chip: React.FC<{ x: number; y: number; r?: number; bg?: string; fg?: strin
 
 const outline = (px: number, c: string = pop.white): React.CSSProperties => ({ WebkitTextStroke: `${px}px ${c}`, paintOrder: "stroke fill" });
 
+/** 사진 카드(배경 있는 사진)용 타일: 흰 테두리 + 그림자 */
+const PhotoTile: React.FC<{ src: string; x: number; y: number; w: number; h: number; r?: number }> = ({ src, x, y, w, h, r = 0 }) => (
+  <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, transform: `rotate(${r}deg)`, background: pop.white, padding: 7, boxShadow: "10px 12px 0 rgba(0,0,0,0.28)" }}>
+    <Img src={staticFile(`${REF}/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+  </div>
+);
+
+type Item = { c?: string; p?: string; x: number; y: number; w: number; h?: number; r: number };
+// 남자 10켤레 (왼쪽 절반) — 여백 없이 4줄로 겹쳐 깔기
+const MEN: Item[] = [
+  { c: "m07-b27.png", x: 105, y: 70, w: 290, r: -7 },
+  { c: "m08-rhyton.png", x: 360, y: 82, w: 300, r: 5 },
+  { p: "m03-oversole.jpg", x: 575, y: 95, w: 175, h: 150, r: 7 },
+  { c: "m06-lvtrainer.png", x: 120, y: 240, w: 300, r: 5 },
+  { c: "m04-3xl.png", x: 380, y: 250, w: 300, r: -6 },
+  { c: "m09-summerwalk.png", x: 590, y: 270, w: 150, r: 9 },
+  { p: "m05-bouncing.jpg", x: 80, y: 420, w: 170, h: 170, r: -7 },
+  { c: "m02-superstar.png", x: 315, y: 410, w: 290, r: 6 },
+  { c: "m10-izmir.png", x: 545, y: 440, w: 270, r: -5 },
+  { c: "m01-side.png", x: 250, y: 585, w: 380, r: -3 },
+];
+// 여자 10켤레 (오른쪽 절반)
+const WOMEN: Item[] = [
+  { c: "w04-chanel.png", x: 745, y: 80, w: 270, r: 6 },
+  { c: "w09-slingback.png", x: 990, y: 70, w: 290, r: -5 },
+  { p: "w01-superstar.jpg", x: 1195, y: 100, w: 200, h: 125, r: -6 },
+  { c: "w03-ballerina.png", x: 790, y: 250, w: 320, r: -4 },
+  { c: "w07-miumiu.png", x: 1030, y: 250, w: 200, r: 7 },
+  { p: "w06-monolith.jpg", x: 1205, y: 275, w: 150, h: 150, r: 5 },
+  { p: "w05-walk.jpg", x: 715, y: 430, w: 150, h: 160, r: -6 },
+  { c: "w02-oran.png", x: 930, y: 420, w: 290, r: 5 },
+  { p: "w10-dway.jpg", x: 1175, y: 445, w: 160, h: 170, r: -5 },
+  { p: "w08-princetown.jpg", x: 1040, y: 590, w: 170, h: 170, r: 6 },
+];
+const Lay: React.FC<{ items: Item[] }> = ({ items }) => (
+  <>
+    {items.map((it, i) =>
+      it.p ? <PhotoTile key={i} src={it.p} x={it.x} y={it.y} w={it.w} h={it.h ?? it.w} r={it.r} /> : <ShoeCut key={i} src={it.c as string} x={it.x} y={it.y} w={it.w} r={it.r} shadow={10} />,
+    )}
+  </>
+);
+
+const TopLabel: React.FC<{ x: number; who: string; c: string; r: number }> = ({ x, who, c, r }) => (
+  <div style={{ position: "absolute", left: x, top: 600, transform: `translate(-50%, -50%) rotate(${r}deg)`, background: pop.ink, border: `6px solid ${pop.white}`, boxShadow: "10px 11px 0 rgba(0,0,0,0.35)", padding: "4px 26px 10px", display: "flex", alignItems: "baseline", gap: 16, whiteSpace: "nowrap" }}>
+    <span style={{ fontFamily: popFont.ko, fontWeight: 900, fontSize: 92, letterSpacing: "-0.06em", color: pop.white }}>{who}</span>
+    <span style={{ fontFamily: popFont.display, fontSize: 128, lineHeight: 1, color: c, letterSpacing: "0.01em" }}>TOP 10</span>
+  </div>
+);
+
 export const Shoe01ThumbA: React.FC = () => (
-  <AbsoluteFill style={{ background: pop.lime, overflow: "hidden" }}>
-    <Halftone x={-40} y={430} w={620} h={360} c={pop.pink} size={22} opacity={0.5} />
-    {/* 오른쪽 신발 판 (기울어진 코발트 패널) */}
-    <div style={{ position: "absolute", left: 640, top: -80, width: 900, height: 900, background: pop.cobalt, transform: "rotate(6deg)", transformOrigin: "0% 0%", boxShadow: "-12px 0 0 rgba(0,0,0,0.25)" }} />
-    <Halftone x={760} y={420} w={560} h={320} c={pop.white} size={20} opacity={0.18} />
+  <AbsoluteFill style={{ background: pop.cobalt, overflow: "hidden" }}>
+    {/* 왼쪽 남자 = 코발트 / 오른쪽 여자 = 분홍 */}
+    <div style={{ position: "absolute", left: 640, top: -40, width: 760, height: 820, background: pop.pink, transform: "skewX(-6deg)", transformOrigin: "0% 0%", borderLeft: `10px solid ${pop.white}` }} />
+    <Halftone x={0} y={0} w={640} h={720} c={pop.white} size={20} opacity={0.12} />
+    <Halftone x={640} y={0} w={640} h={720} c={pop.white} size={20} opacity={0.18} />
+    <Lay items={MEN} />
+    <Lay items={WOMEN} />
 
-    {/* 대표 신발 (남녀 섞어서) */}
-    <ShoeCut src="w04-chanel.png" x={1130} y={130} w={300} r={8} />
-    <ShoeCut src="m08-rhyton.png" x={905} y={245} w={470} r={-7} />
-    <ShoeCut src="w02-oran.png" x={1150} y={330} w={260} r={10} />
-    <ShoeCut src="w03-ballerina.png" x={990} y={465} w={470} r={4} />
-    <ShoeCut src="m06-lvtrainer.png" x={890} y={630} w={370} r={-5} />
-    <ShoeCut src="m02-superstar.png" x={1165} y={625} w={290} r={6} />
-
-    {/* 브랜드 칩 (크게) */}
-    <Chip x={780} y={140} r={-6} size={38}>GUCCI</Chip>
-    <Chip x={1165} y={52} r={5} size={34}>CHANEL</Chip>
-    <Chip x={1185} y={420} r={-4} size={32}>HERMÈS</Chip>
-    <Chip x={1150} y={540} r={4} size={30} bg={pop.red}>GOLDEN GOOSE</Chip>
-    <Chip x={850} y={545} r={-5} size={30} bg={pop.red}>LOUIS VUITTON</Chip>
-
-    {/* 제목 */}
-    <Chip x={225} y={78} r={-3} size={40} font={popFont.ko}>남자 10 · 여자 10</Chip>
-    <div style={{ position: "absolute", left: 40, top: 120, fontFamily: popFont.ko, fontWeight: 900, fontSize: 140, lineHeight: 1, letterSpacing: "-0.06em", color: pop.ink, ...outline(14), filter: "drop-shadow(7px 8px 0 rgba(0,0,0,0.25))" }}>명품 신발</div>
-    <div style={{ position: "absolute", left: 34, top: 262, fontFamily: popFont.ko, fontWeight: 900, fontSize: 250, lineHeight: 1, letterSpacing: "-0.07em", color: pop.red, ...outline(16), filter: "drop-shadow(9px 10px 0 rgba(0,0,0,0.3))", transform: "rotate(-3deg)", transformOrigin: "0% 50%" }}>도감</div>
-    {/* 20켤레 도장 */}
-    <div style={{ position: "absolute", left: 445, top: 300, width: 190, height: 190, borderRadius: "50%", background: pop.ink, border: `7px solid ${pop.white}`, boxShadow: "8px 9px 0 rgba(0,0,0,0.3)", transform: "rotate(10deg)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: pop.white }}>
-      <div style={{ fontFamily: popFont.display, fontSize: 104, lineHeight: 0.9, color: pop.lime }}>20</div>
-      <div style={{ fontFamily: popFont.ko, fontWeight: 900, fontSize: 36, letterSpacing: "-0.04em" }}>켤레</div>
+    {/* 가운데 제목 */}
+    <div style={{ position: "absolute", left: 640, top: 345, transform: "translate(-50%, -50%) rotate(-4deg)", background: pop.lime, border: `6px solid ${pop.ink}`, boxShadow: "10px 11px 0 rgba(0,0,0,0.35)", padding: "2px 26px 8px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 86, letterSpacing: "-0.06em", color: pop.ink }}>
+      명품 신발 <span style={{ color: pop.red }}>도감</span>
     </div>
-    <div style={{ position: "absolute", left: 44, top: 548, fontFamily: popFont.ko, fontWeight: 900, fontSize: 54, letterSpacing: "-0.05em", color: pop.ink, ...outline(8), filter: "drop-shadow(5px 6px 0 rgba(0,0,0,0.22))" }}>
-      길에서 자주 보이는 명품
-    </div>
-    <Chip x={232} y={668} r={-2} size={40} bg={pop.pink} fg={pop.ink} font={popFont.ko}>+ 세탁소 관리 꿀팁</Chip>
+
+    {/* 남자 TOP 10 / 여자 TOP 10 (가장 크게) */}
+    <TopLabel x={320} who="남자" c={pop.lime} r={-3} />
+    <TopLabel x={960} who="여자" c={pop.pink} r={3} />
   </AbsoluteFill>
 );
