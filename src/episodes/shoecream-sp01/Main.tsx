@@ -1122,11 +1122,8 @@ const SC: Record<number, R> = {
 
 
 // ── 실사 장면 (무료 자료: Wikimedia Commons · 출처 표기) — 자료 목록 docs/episodes/shoecream-sp01/sources.md
-// 사진 속 모델이 대본의 모델과 다르면 반드시 '사진 속 모델' 을 밝힌다.
-const Note: React.FC<{ t: string; at?: number; right?: boolean }> = ({ t, at = 6, right }) => {
-  const f = useCurrentFrame();
-  return <div style={{ position: "absolute", ...(right ? { right: 70 } : { left: 70 }), bottom: 160, padding: "6px 14px", borderRadius: 8, background: "rgba(0,0,0,0.6)", color: "rgba(255,255,255,0.92)", fontFamily: FONT, fontSize: 30, fontWeight: 700, opacity: lin(f, at, at + 10, 0, 1) }}>{t}</div>;
-};
+// 왼쪽 아래 사진 설명(사진 속 모델·장소)은 화면에 넣지 않음 — 설명란에만 (사장님 지시 2026-12-06)
+const Note: React.FC<{ t: string; at?: number; right?: boolean }> = () => null;
 const Chip: React.FC<{ t: string; x: number; y: number; at?: number; color?: string; size?: number }> = ({ t, x, y, at = 8, color = "#ff6a4d", size = 40 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1272,7 +1269,6 @@ const OpBrandGrid: React.FC = () => {
         <div style={{ position: "absolute", left: 0, right: 0, top: 400, display: "flex", justifyContent: "center" }}>
           <div style={{ padding: "18px 48px", borderRadius: 18, background: "rgba(8,9,12,0.88)", border: "3px solid #ff6a4d", transform: `scale(${lin(f, GRID_AT + 10, GRID_AT + 22, 0.6, 1, out3)})`, opacity: lin(f, GRID_AT + 10, GRID_AT + 18, 0, 1) }}>
             <Rise t="요즘 러너들이 주목하는 레이싱화" at={GRID_AT + 12} stagger={0.9} dur={12} style={{ color: "#fff", fontSize: 76, fontWeight: 900 }} />
-            <div style={{ textAlign: "center", marginTop: 4, color: "rgba(255,255,255,0.7)", fontSize: 24, fontWeight: 600 }}>사진 속 모델은 참고용 (비교 모델과 다를 수 있음)</div>
           </div>
         </div>
       )}
@@ -1456,7 +1452,7 @@ const SC_REAL: Record<number, R> = {
   7: () => <UseTypes />,
   8: (d) => <DailyHero d={d} />,
   9: (d) => (<AbsoluteFill><Photo k="boston12" d={d} pos="50% 55%" move={{ s: [1.0, 1.07], x: [-20, 20] }} /><Shade /><BigChip t="템포화 — 가볍고 경쾌하게" top={120} /><Note t="사진 속 모델: adidas Adizero Boston 12 (템포 훈련화 예)" at={10} /></AbsoluteFill>),
-  10: (d) => <Split a="kayano" b="altra" d={d} pa="50% 55%" pb="40% 55%" la="안정화" sa="발 안쪽 지지 · 사진: ASICS GEL-Kayano 19" lb="트레일화" sb="산길용 · 사진: Altra Lone Peak" />,
+  10: (d) => <Split a="kayano" b="altra" d={d} pa="50% 55%" pb="40% 55%" la="안정화" sa="발 안쪽 지지" lb="트레일화" sb="산길용" />,
   11: (d) => {
     const L: React.FC = () => { const f = useCurrentFrame(); const k = lin(f, 6, 20, 0, 1); return (<AbsoluteFill style={{ fontFamily: FONT }}>
       <Photo k="berlinpros" d={d} pos="50% 50%" move={{ s: [1.05, 1.2], y: [0, -30] }} filter="brightness(0.8)" />
@@ -1465,7 +1461,7 @@ const SC_REAL: Record<number, R> = {
       <Note t="2025 베를린 마라톤 엘리트 그룹" at={20} />
     </AbsoluteFill>); }; return <L />;
   },
-  12: (d) => <Split a="pegasus" b="cloudboom" d={d} pa="40% 55%" pb="50% 55%" la="훈련화" sa="사진: Nike Pegasus 38" lb="대회용" sb="사진: On Cloudboom Strike (참고)" />,
+  12: (d) => <Split a="pegasus" b="cloudboom" d={d} pa="40% 55%" pb="50% 55%" la="훈련화" lb="대회용" />,
   15: (d) => (<AbsoluteFill><Photo k="disrear" d={d} pos="45% 60%" move={{ s: [1.05, 1.3], x: [0, 60] }} /><QCard n={1} t={QS[0]} at={50} /><Note t="잘라 본 러닝화 속 미드솔 폼 (참고 사진)" at={10} /></AbsoluteFill>),
   17: (d) => (<AbsoluteFill><Photo k="brooks" d={d} pos="50% 55%" move={{ s: [1.05, 1.15], x: [0, -40] }} /><BigChip t="단일 폼 — 한 가지 폼으로 채움" top={110} size={42} /><Note t="사진 속 모델: Brooks Ghost 14 (참고 사진)" /></AbsoluteFill>),
   19: (d) => (<AbsoluteFill><Photo k="afzoom" d={d} pos="50% 50%" move={{ s: [1.25, 1.05] }} /><Cap t="나이키 · 폼 속 공기 쿠션 (Air Zoom 유닛)" color={BRC.NIKE} /><Note t="사진 속 모델: Nike Alphafly Next% (1세대)" /></AbsoluteFill>),
@@ -1533,7 +1529,6 @@ const SC_REAL: Record<number, R> = {
             </div>
             <div style={{ marginTop: 16, color: "rgba(255,255,255,0.7)", fontSize: 28, fontWeight: 600, opacity: lin(f, 70, 80, 0, 1) }}>공식 발표 기준 · 브랜드순</div>
           </div>
-          <div style={{ position: "absolute", left: bx, top: by + 1186 * sc + 10, color: "rgba(255,255,255,0.75)", fontSize: 28, fontWeight: 600 }}>사진 속 모델: HOKA Clifton 7 (참고) · 표시는 이해를 돕는 그림</div>
           <Credit k="clifton" />
         </AbsoluteFill>
       );
@@ -1542,7 +1537,7 @@ const SC_REAL: Record<number, R> = {
   },
   30: (d) => (<AbsoluteFill><Moving v="v_nycstart" alt="boston" d={d} from={CLIP.nyc[0]} move={{ s: [1.05, 1.12] }} filter="brightness(0.75)" /><QCard n={4} t={QS[3]} big at={4} /><Note t={VIDEO.v_nycstart ? "2026 뉴욕 마라톤 출발" : "2019 보스턴 마라톤"} at={20} /></AbsoluteFill>),
   31: (d) => (<AbsoluteFill><Photo k="legs" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
-  33: (d) => <Split a="nb1225" b="brannock2" d={d} pa="40% 60%" pb="50% 50%" la="New Balance" sa="사진: New Balance 1225 (참고)" lb="넓은 발볼 2E" sb="SC Elite v6 · 사이즈 따로 출시" />,
+  33: (d) => <Split a="nb1225" b="brannock2" d={d} pa="40% 60%" pb="50% 50%" la="New Balance" lb="넓은 발볼 2E" sb="SC Elite v6 · 사이즈 따로 출시" />,
   34: (d) => (<AbsoluteFill><Photo k="hokadisp" d={d} pos="50% 60%" move={{ s: [1.05, 1.2] }} /><Cap t="HOKA · 안정적인 착지감" color={BRC.HOKA} /><Note t="사진: HOKA 매장 진열 (참고)" /></AbsoluteFill>),
   38: (d) => (<AbsoluteFill><Photo k="brannock" d={d} pos="50% 50%" move={{ s: [1.3, 1.05], r: [-3, 0] }} /><BigChip t="기록보다 먼저 — 내 주법 · 발 모양" top={120} size={42} /></AbsoluteFill>),
   39: (d) => {
@@ -2044,7 +2039,6 @@ const SC_MG2: Record<number, R> = {
             <div style={{ fontSize: 44, fontWeight: 800, marginTop: 20, opacity: lin(f, 36, 48, 0, 1) }}>밑창 두께 상한</div>
             <div style={{ fontSize: 34, fontWeight: 700, marginTop: 18, opacity: lin(f, 40, 52, 0, 1), color: "rgba(255,255,255,0.8)" }}>2020년 규정</div>
           </div>
-          <Foot2 t="사진 속 모델: HOKA Bondi 6 (참고) · 표시는 이해를 돕는 그림" at={10} y={by + 600 + 10} />
           <Credit k="bondi6" />
         </AbsoluteFill>
       );
