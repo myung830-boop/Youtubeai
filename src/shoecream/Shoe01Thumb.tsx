@@ -102,8 +102,11 @@ export const Shoe01ThumbA: React.FC = () => (
     <Lay items={MEN} />
     <Lay items={WOMEN} />
 
-    {/* 가운데 제목 */}
-    <div style={{ position: "absolute", left: 640, top: 345, transform: "translate(-50%, -50%) rotate(-4deg)", background: pop.lime, border: `6px solid ${pop.ink}`, boxShadow: "10px 11px 0 rgba(0,0,0,0.35)", padding: "2px 26px 8px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 86, letterSpacing: "-0.06em", color: pop.ink }}>
+    {/* 가운데 제목: "길에서 자주 보이는" + "명품 신발 도감" (제목과 같은 문장) */}
+    <div style={{ position: "absolute", left: 615, top: 262, transform: "translate(-50%, -50%) rotate(-4deg)", background: pop.ink, border: `5px solid ${pop.white}`, boxShadow: "8px 9px 0 rgba(0,0,0,0.35)", padding: "2px 22px 6px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 56, letterSpacing: "-0.05em", color: pop.white }}>
+      길에서 <span style={{ color: pop.lime }}>자주 보이는</span>
+    </div>
+    <div style={{ position: "absolute", left: 640, top: 360, transform: "translate(-50%, -50%) rotate(-4deg)", background: pop.lime, border: `6px solid ${pop.ink}`, boxShadow: "10px 11px 0 rgba(0,0,0,0.35)", padding: "2px 26px 8px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 86, letterSpacing: "-0.06em", color: pop.ink }}>
       명품 신발 <span style={{ color: pop.red }}>도감</span>
     </div>
 
