@@ -115,3 +115,23 @@ export const Shoe01ThumbA: React.FC = () => (
     <TopLabel x={960} who="여자" c={pop.pink} r={3} />
   </AbsoluteFill>
 );
+
+/** 심플 버전 (사장님: "썸네일 바꿔줘 심플하게") — 글자 3줄 + 대표 신발 2켤레만 */
+export const Shoe01ThumbSimple: React.FC = () => (
+  <AbsoluteFill style={{ background: pop.paper, overflow: "hidden" }}>
+    {/* 오른쪽 단색 판 */}
+    <div style={{ position: "absolute", left: 740, top: 0, width: 540, height: 720, background: pop.cobalt }} />
+    {/* 대표 신발: 남자 = 구찌 라이톤 / 여자 = 샤넬 발레리나 */}
+    <ShoeCut src="m08-rhyton.png" x={1010} y={220} w={520} r={-6} shadow={16} />
+    <ShoeCut src="w03-ballerina.png" x={1010} y={505} w={530} r={4} shadow={16} />
+    <Chip x={1150} y={70} r={4} size={36}>GUCCI</Chip>
+    <Chip x={1150} y={640} r={-3} size={36}>CHANEL</Chip>
+
+    {/* 글자 */}
+    <div style={{ position: "absolute", left: 60, top: 120, fontFamily: popFont.ko, fontWeight: 800, fontSize: 64, letterSpacing: "-0.05em", color: pop.ink }}>길에서 자주 보이는</div>
+    <div style={{ position: "absolute", left: 52, top: 205, fontFamily: popFont.ko, fontWeight: 900, fontSize: 170, lineHeight: 1, letterSpacing: "-0.07em", color: pop.ink }}>명품 신발</div>
+    <div style={{ position: "absolute", left: 58, top: 430, fontFamily: popFont.ko, fontWeight: 900, fontSize: 118, lineHeight: 1, letterSpacing: "-0.06em", color: pop.red, display: "flex", alignItems: "baseline", gap: 26 }}>
+      남녀 <span style={{ fontFamily: popFont.display, fontSize: 150, letterSpacing: "0.01em", fontWeight: 400 }}>TOP 10</span>
+    </div>
+  </AbsoluteFill>
+);
