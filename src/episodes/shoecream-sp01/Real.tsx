@@ -7,16 +7,8 @@ import { MEDIA, MediaKey, VIDEO } from "./media";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// 출처 표기 (오른쪽 위, 작게)
-export const Credit: React.FC<{ k: MediaKey | MediaKey[]; v?: string[] }> = ({ k, v = [] }) => {
-  const ks = Array.isArray(k) ? k : [k];
-  const txt = [...ks.map((x) => MEDIA[x].credit), ...v.filter((x) => CLIP_SRC[x]).map((x) => CLIP_SRC[x].credit)].filter((v, i, a) => a.indexOf(v) === i).join("  ·  ");
-  return (
-    <div style={{ position: "absolute", right: 26, top: 22, maxWidth: 900, padding: "5px 12px", borderRadius: 8, background: "rgba(0,0,0,0.45)", color: "rgba(255,255,255,0.85)", fontFamily: FONT, fontSize: 17, fontWeight: 500, textAlign: "right", lineHeight: 1.35 }}>
-      {txt}
-    </div>
-  );
-};
+// 출처는 화면에 표기하지 않고 설명란에만 넣음 (사장님 지시 2026-12-06) — 자리만 남겨 둠
+export const Credit: React.FC<{ k: MediaKey | MediaKey[]; v?: string[] }> = () => null;
 
 type Move = { s?: [number, number]; x?: [number, number]; y?: [number, number]; r?: [number, number] };
 const useMove = (d: number, m: Move) => {
@@ -52,7 +44,6 @@ export const Moving: React.FC<{ v: string; alt: MediaKey; d: number; from?: numb
       <AbsoluteFill style={{ transform: tf }}>
         <OffthreadVideo src={A(c.file)} muted startFrom={Math.round(from * 30)} playbackRate={rate} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter }} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", right: 26, top: 22, maxWidth: 900, padding: "5px 12px", borderRadius: 8, background: "rgba(0,0,0,0.45)", color: "rgba(255,255,255,0.85)", fontFamily: FONT, fontSize: 17, fontWeight: 500, textAlign: "right" }}>{c.credit}</div>
     </AbsoluteFill>
   );
 };

@@ -586,7 +586,6 @@ const SC: Record<number, R> = {
   34: (d) => (
     <AbsoluteFill>
       <RunScene d={d} theme="corner" tag="곡선 코스를 도는 러너의 발 (코너링)" />
-      <div style={{ position: "absolute", right: 60, bottom: 160, color: "rgba(255,255,255,0.75)", fontSize: 24, fontFamily: FONT, fontWeight: 600 }}>출처: RUN(Outside) · Find My Footwear 리뷰</div>
     </AbsoluteFill>
   ),
   35: (d) => {
@@ -678,7 +677,7 @@ const SC: Record<number, R> = {
   },
   41: (d) => (
     <AbsoluteFill>
-      <Archive d={d} tag="아베베 비킬라 1960 (사진 출처·라이선스 확인)"><Stick x={760} y={820} s={3.2} c="#5a4a34" /><Stick x={1150} y={830} s={2.4} c="#7a6a50" o={0.6} /></Archive>
+      <Archive d={d} tag="아베베 비킬라 1960"><Stick x={760} y={820} s={3.2} c="#5a4a34" /><Stick x={1150} y={830} s={2.4} c="#7a6a50" o={0.6} /></Archive>
       <Cap t="아베베 비킬라 · 2:15:16 (당시 세계 최고 기록)" at={14} />
     </AbsoluteFill>
   ),
@@ -695,7 +694,7 @@ const SC: Record<number, R> = {
           </div>
         ))}
         <div style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", color: "#ffb4a0", fontSize: 30, fontWeight: 700 }}>※ 기록 차이는 신발만의 효과가 아닙니다</div>
-        <TempTag kind="아카이브 사진" text="1960 · 1964 올림픽 사진 (라이선스 확인)" />
+        <TempTag kind="아카이브 사진" text="1960 · 1964 올림픽 사진" />
       </AbsoluteFill>); };
     return <L />;
   },
@@ -720,7 +719,7 @@ const SC: Record<number, R> = {
         </div>
         <div style={{ position: "absolute", left: 460, top: 330, opacity: m }}><Sole w={1000} waffle fill="#3a3530" /></div>
         <Label x={960} y={820} t={m < 0.5 ? "와플 격자" : "와플 밑창"} at={0} />
-        <TempTag kind="아카이브 사진" text="와플 밑창 사진 (출처 표기)" />
+        <TempTag kind="아카이브 사진" text="와플 밑창 사진" />
       </AbsoluteFill>); };
     return <L />;
   },
@@ -738,7 +737,7 @@ const SC: Record<number, R> = {
   ),
   46: (d) => (
     <AbsoluteFill>
-      <Archive d={d} kb={false} tag="1978 나이키 에어 테일윈드 사진 (라이선스 확인)"><div style={{ position: "absolute", left: 300, top: 300 }}><Shoe w={900} /></div></Archive>
+      <Archive d={d} kb={false} tag="1978 나이키 에어 테일윈드 사진"><div style={{ position: "absolute", left: 300, top: 300 }}><Shoe w={900} /></div></Archive>
       <div style={{ position: "absolute", left: 1180, top: 560, width: 560, height: 280, borderRadius: 24, background: "rgba(10,12,16,0.85)", border: "2px solid rgba(255,255,255,0.3)" }}>
         <div style={{ position: "absolute", left: 60, top: 90, width: 440, height: 90, borderRadius: "50%", background: "rgba(180,220,255,0.7)", border: "3px solid #9fd0ff" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 20, textAlign: "center", color: "#fff", fontSize: 28, fontWeight: 700, fontFamily: FONT }}>에어 유닛 단면 (개념도)</div>
@@ -1544,7 +1543,7 @@ const SC_REAL: Record<number, R> = {
   30: (d) => (<AbsoluteFill><Moving v="v_nycstart" alt="boston" d={d} from={CLIP.nyc[0]} move={{ s: [1.05, 1.12] }} filter="brightness(0.75)" /><QCard n={4} t={QS[3]} big at={4} /><Note t={VIDEO.v_nycstart ? "2026 뉴욕 마라톤 출발" : "2019 보스턴 마라톤"} at={20} /></AbsoluteFill>),
   31: (d) => (<AbsoluteFill><Photo k="legs" d={d} pos="50% 60%" move={{ s: [1.05, 1.18], x: [0, -60] }} /><Cap t="ASICS · 달리는 방식에 따라 SKY / EDGE" color={BRC.ASICS} /><Note t="마라톤 러너들의 발 (참고 사진)" /></AbsoluteFill>),
   33: (d) => <Split a="nb1225" b="brannock2" d={d} pa="40% 60%" pb="50% 50%" la="New Balance" sa="사진: New Balance 1225 (참고)" lb="넓은 발볼 2E" sb="SC Elite v6 · 사이즈 따로 출시" />,
-  34: (d) => (<AbsoluteFill><Photo k="hokadisp" d={d} pos="50% 60%" move={{ s: [1.05, 1.2] }} /><Cap t="HOKA · 안정적인 착지감" color={BRC.HOKA} /><Note t="출처: RUN(Outside) · Find My Footwear 리뷰 / 사진: HOKA 매장 진열 (참고)" /></AbsoluteFill>),
+  34: (d) => (<AbsoluteFill><Photo k="hokadisp" d={d} pos="50% 60%" move={{ s: [1.05, 1.2] }} /><Cap t="HOKA · 안정적인 착지감" color={BRC.HOKA} /><Note t="사진: HOKA 매장 진열 (참고)" /></AbsoluteFill>),
   38: (d) => (<AbsoluteFill><Photo k="brannock" d={d} pos="50% 50%" move={{ s: [1.3, 1.05], r: [-3, 0] }} /><BigChip t="기록보다 먼저 — 내 주법 · 발 모양" top={120} size={42} /></AbsoluteFill>),
   39: (d) => {
     const L: React.FC = () => { const f = useCurrentFrame(); const sat = lin(f, 0, d, 1, 0); return (<AbsoluteFill style={{ background: "#0b0b0c", fontFamily: FONT }}>
@@ -1591,7 +1590,7 @@ const SC_REAL: Record<number, R> = {
   48: (d) => (<AbsoluteFill><Photo k="vfcut" d={d} pos="50% 70%" move={{ s: [1.12, 1.3], x: [0, -40] }} /><Note t="레이싱화를 반으로 자르는 모습 (Nike Vaporfly)" at={8} /></AbsoluteFill>),
   49: (d) => (<AbsoluteFill><Photo k="disfront" d={d} pos="50% 55%" move={{ s: [1.08, 1.2] }} /><BigChip t="미드솔 = 발밑의 폼" top={110} /><Note t="잘라 본 러닝화 (참고 사진)" /></AbsoluteFill>),
   52: (d) => (<AbsoluteFill><Moving v="v_runform" alt="mshoe" altPos="50% 60%" d={d} from={CLIP.runform[2]} rate={0.5} move={{ s: [1.05, 1.2] }} /><BigChip t="반발력 = Energy Return" top={120} /></AbsoluteFill>),
-  55: (d) => (<AbsoluteFill><Photo k="treadmill" d={d} pos="50% 50%" move={{ s: [1.05, 1.18] }} /><Shade /><Cap t="에너지 소모 평균 약 4% 감소 · 출처: Hoogkamer 외 (2018), Sports Medicine" size={32} /><Note t="러닝머신 위 러너 (참고 사진)" /></AbsoluteFill>),
+  55: (d) => (<AbsoluteFill><Photo k="treadmill" d={d} pos="50% 50%" move={{ s: [1.05, 1.18] }} /><Shade /><Cap t="에너지 소모 평균 약 4% 감소" /><Note t="러닝머신 위 러너 (참고 사진)" /></AbsoluteFill>),
   57: (d) => (<AbsoluteFill><Photo k="vfwear2" d={d} pos="50% 96%" move={{ s: [1.15, 1.3], y: [0, -30] }} /><BigChip t="갑피 — 얇은 니트 · 메쉬" top={110} /><Note t="사진 속 모델: Nike Vaporfly Next%" /></AbsoluteFill>),
   58: (d) => (<AbsoluteFill><Photo k="freesole" d={d} pos="50% 50%" move={{ s: [0.92, 1.0], r: [2, 0] }} bg="#1a1712" /><BigChip t="밑창 고무 — 필요한 곳에만" top={110} /><Note t="러닝화 밑창 (참고 사진)" /></AbsoluteFill>),
   60: (d) => (<AbsoluteFill><Photo k="boston14" d={d} pos="50% 50%" move={{ s: [1.05, 1.15], x: [40, -40] }} /><Shade /><Note t="2014 보스턴 마라톤 선두 그룹" /></AbsoluteFill>),
