@@ -330,3 +330,49 @@ export const Shoe01ThumbVersus: React.FC<{ top?: boolean }> = ({ top = true }) =
     </AbsoluteFill>
   );
 };
+
+/* ───────── 기존 썸네일(게시본) 콘셉트 유지 + 정리 버전 (사장님: "컨셉 유지, 조금만 더 깔끔하게") ─────────
+ * 유지: 파랑|분홍 반반, 신발 콜라주(흰 테두리), "길에서 자주 보이는 / 명품 신발 도감", 남자·여자 TOP 10
+ * 정리: 신발 20→10켤레(남5·여5)로 줄이고 크게, 배경 있는 사진 카드 제거, 하프톤 제거,
+ *       제목 뒤 비우기, "여자 TOP 10"을 재생시간(오른쪽 아래) 자리에서 비킴
+ */
+const MEN_CLEAN: Item[] = [
+  { c: "m08-rhyton.png", x: 170, y: 105, w: 330, r: -6 },
+  { c: "m06-lvtrainer.png", x: 470, y: 100, w: 290, r: 5 },
+  { c: "m02-superstar.png", x: 145, y: 300, w: 270, r: 4 },
+  { c: "m04-3xl.png", x: 200, y: 470, w: 330, r: -4 },
+  { c: "m07-b27.png", x: 480, y: 470, w: 270, r: 5 },
+];
+const WOMEN_CLEAN: Item[] = [
+  { c: "w04-chanel.png", x: 815, y: 100, w: 290, r: -5 },
+  { c: "w09-slingback.png", x: 1110, y: 110, w: 320, r: 5 },
+  { c: "w03-ballerina.png", x: 1135, y: 300, w: 290, r: -4 },
+  { c: "w02-oran.png", x: 800, y: 475, w: 290, r: -4 },
+  { c: "w07-miumiu.png", x: 1080, y: 465, w: 200, r: 6 },
+];
+
+const TopLabelClean: React.FC<{ x: number; who: string; c: string; r: number }> = ({ x, who, c, r }) => (
+  <div style={{ position: "absolute", left: x, top: 596, transform: `translate(-50%, -50%) rotate(${r}deg)`, background: pop.ink, border: `5px solid ${pop.white}`, boxShadow: "8px 9px 0 rgba(0,0,0,0.3)", padding: "2px 24px 8px", display: "flex", alignItems: "baseline", gap: 14, whiteSpace: "nowrap" }}>
+    <span style={{ fontFamily: popFont.ko, fontWeight: 900, fontSize: 80, letterSpacing: "-0.06em", color: pop.white }}>{who}</span>
+    <span style={{ fontFamily: popFont.display, fontSize: 112, lineHeight: 1, color: c, letterSpacing: "0.01em" }}>TOP 10</span>
+  </div>
+);
+
+export const Shoe01ThumbClean: React.FC = () => (
+  <AbsoluteFill style={{ background: pop.cobalt, overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: 640, top: -40, width: 760, height: 820, background: pop.pink, transform: "skewX(-6deg)", transformOrigin: "0% 0%", borderLeft: `10px solid ${pop.white}` }} />
+    <Lay items={MEN_CLEAN} />
+    <Lay items={WOMEN_CLEAN} />
+
+    {/* 가운데 제목 (게시본과 같은 문구) */}
+    <div style={{ position: "absolute", left: 640, top: 250, transform: "translate(-50%, -50%) rotate(-3deg)", background: pop.ink, border: `5px solid ${pop.white}`, boxShadow: "8px 9px 0 rgba(0,0,0,0.3)", padding: "2px 24px 6px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 58, letterSpacing: "-0.05em", color: pop.white }}>
+      길에서 <span style={{ color: pop.lime }}>자주 보이는</span>
+    </div>
+    <div style={{ position: "absolute", left: 640, top: 345, transform: "translate(-50%, -50%) rotate(-3deg)", background: pop.lime, border: `6px solid ${pop.ink}`, boxShadow: "10px 11px 0 rgba(0,0,0,0.3)", padding: "2px 28px 8px", whiteSpace: "nowrap", fontFamily: popFont.ko, fontWeight: 900, fontSize: 96, letterSpacing: "-0.06em", color: pop.ink }}>
+      명품 신발 <span style={{ color: pop.red }}>도감</span>
+    </div>
+
+    <TopLabelClean x={330} who="남자" c={pop.lime} r={-3} />
+    <TopLabelClean x={885} who="여자" c={pop.pink} r={3} />
+  </AbsoluteFill>
+);

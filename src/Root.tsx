@@ -22,7 +22,7 @@ import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
 import { calcShoe01, Shoe01Video } from "./shoecream/Shoe01";
-import { Shoe01ThumbA, Shoe01ThumbCount, Shoe01ThumbCurious, Shoe01ThumbPremium, Shoe01ThumbQuiz, Shoe01ThumbSimple, Shoe01ThumbVersus } from "./shoecream/Shoe01Thumb";
+import { Shoe01ThumbA, Shoe01ThumbClean, Shoe01ThumbCount, Shoe01ThumbCurious, Shoe01ThumbPremium, Shoe01ThumbQuiz, Shoe01ThumbSimple, Shoe01ThumbVersus } from "./shoecream/Shoe01Thumb";
 
 loadFonts();
 
@@ -110,6 +110,7 @@ export const RemotionRoot: React.FC = () => (
 
     {/* 슈크림 특집 '명품 신발 도감': public/shoe01/voice.mp3 + voice.srt (녹음 받으면 audio에 "shoe01/voice.mp3") */}
     <Still id="Shoe01ThumbA" component={Shoe01ThumbA} width={1280} height={720} />
+    <Still id="Shoe01ThumbClean" component={Shoe01ThumbClean} width={1280} height={720} />
     <Still id="Shoe01ThumbSimple" component={Shoe01ThumbSimple} width={1280} height={720} />
     <Still id="Shoe01ThumbQuiz" component={Shoe01ThumbQuiz} width={1280} height={720} />
     <Still id="Shoe01ThumbCount" component={Shoe01ThumbCount} width={1280} height={720} />
