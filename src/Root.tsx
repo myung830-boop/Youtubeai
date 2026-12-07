@@ -22,7 +22,7 @@ import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
 import { loadFonts } from "./styles/fonts";
 import { calcShoe01, Shoe01Video } from "./shoecream/Shoe01";
-import { Shoe01ThumbA, Shoe01ThumbCount, Shoe01ThumbQuiz, Shoe01ThumbSimple } from "./shoecream/Shoe01Thumb";
+import { Shoe01ThumbA, Shoe01ThumbCount, Shoe01ThumbCurious, Shoe01ThumbPremium, Shoe01ThumbQuiz, Shoe01ThumbSimple, Shoe01ThumbVersus } from "./shoecream/Shoe01Thumb";
 
 loadFonts();
 
@@ -113,6 +113,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Shoe01ThumbSimple" component={Shoe01ThumbSimple} width={1280} height={720} />
     <Still id="Shoe01ThumbQuiz" component={Shoe01ThumbQuiz} width={1280} height={720} />
     <Still id="Shoe01ThumbCount" component={Shoe01ThumbCount} width={1280} height={720} />
+    <Still id="Shoe01ThumbPremium" component={Shoe01ThumbPremium} width={1280} height={720} />
+    <Still id="Shoe01ThumbCurious" component={Shoe01ThumbCurious} width={1280} height={720} />
+    <Still id="Shoe01ThumbVersus" component={Shoe01ThumbVersus} width={1280} height={720} defaultProps={{ top: true }} />
+    <Still id="Shoe01ThumbVersus20" component={Shoe01ThumbVersus} width={1280} height={720} defaultProps={{ top: false }} />
     <Composition id="Shoe01" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", audio: "shoe01/voice.mp3", bgm: "bgm/dex-groove.mp3", look: "pop" }} calculateMetadata={calcShoe01} />
     <Composition id="Shoe01Sample" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", audio: "shoe01/voice.mp3", bgm: "bgm/dex-groove.mp3", endSec: 49.5, look: "pop" }} calculateMetadata={calcShoe01} />
     <Composition id="Shoe01SampleV02" component={Shoe01Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ srt: "shoe01/voice.srt", bgm: "bgm/lux-gallery.mp3", endSec: 49.5, look: "dark" }} calculateMetadata={calcShoe01} />

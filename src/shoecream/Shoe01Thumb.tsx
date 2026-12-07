@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, Img, staticFile } from "remotion";
+import { SERIF_KR_FACES } from "./serifKrFaces";
 import { Halftone, loadAnton, pop, popFont } from "./pop";
 
 loadAnton();
@@ -196,3 +197,136 @@ export const Shoe01ThumbCount: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/* ═════════ 썸네일 지시서(사장님) 반영 3종: A 프리미엄 매거진 · B 호기심 · C 남녀 비교 ═════════
+ * 공통: 핵심 문구 2줄 이내 · 신발 2~4켤레 크게 · 스티커 테두리·형광색 없음 · 자연스러운 그림자
+ *       · 오른쪽 아래(재생시간 자리) 비움 · 영상에 나온 모델의 실제 제품 사진만 · 순위·가격 표현 없음
+ */
+const SERIF_KR = "'Noto Serif KR', serif";
+let serifKrLoaded = false;
+const useSerifKr = () => {
+  const [handle] = React.useState(() => delayRender("Noto Serif KR"));
+  React.useEffect(() => {
+    if (!serifKrLoaded && typeof document !== "undefined") {
+      serifKrLoaded = true;
+      const st = document.createElement("style");
+      st.textContent = SERIF_KR_FACES.map(
+        (f) => `@font-face{font-family:"Noto Serif KR";font-weight:${f.w};font-display:block;src:url("${staticFile(`fonts/noto-serif-kr/${f.file}`)}") format("woff2");unicode-range:${f.range};}`,
+      ).join("");
+      document.head.appendChild(st);
+    }
+    const sample = "요즘많이보이는명품신발남자여켤레 TOP 20 vs";
+    Promise.all([document.fonts.load(`700 60px "Noto Serif KR"`, sample), document.fonts.load(`900 60px "Noto Serif KR"`, sample), document.fonts.load(`400 60px Anton`, "20"), document.fonts.load(`600 60px "Cormorant Garamond"`, "20")])
+      .catch(() => undefined)
+      .then(() => continueRender(handle));
+  }, [handle]);
+};
+
+const GOLD: React.CSSProperties = {
+  background: "linear-gradient(180deg, #F6E3A8 0%, #D9B566 42%, #B0823A 78%, #E2C27A 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+};
+
+/** 누끼 신발 + 바닥 그림자 (스티커 테두리 없음) */
+const ShoeSoft: React.FC<{ src: string; x: number; y: number; w: number; ar: number; r?: number; floor?: string; floorOp?: number; dark?: boolean }> = ({ src, x, y, w, ar, r = 0, floor = "#000", floorOp = 0.35, dark = false }) => {
+  const h = w / ar;
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h }}>
+      {/* 바닥 그림자 (접지 그림자) */}
+      <div style={{ position: "absolute", left: "8%", right: "8%", bottom: -h * 0.06, height: h * 0.16, borderRadius: "50%", background: floor, opacity: floorOp, filter: `blur(${w * 0.025}px)` }} />
+      <Img
+        src={staticFile(`${REF}/${src}`)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          transform: `rotate(${r}deg)`,
+          filter: dark ? "drop-shadow(0 22px 26px rgba(0,0,0,0.75)) brightness(1.02)" : "drop-shadow(0 16px 18px rgba(60,40,20,0.22))",
+        }}
+      />
+    </div>
+  );
+};
+
+/** A안 — 프리미엄 명품 매거진형: 블랙 + 아이보리·골드 */
+export const Shoe01ThumbPremium: React.FC = () => {
+  useSerifKr();
+  return (
+    <AbsoluteFill style={{ background: "#0A0A0A", overflow: "hidden" }}>
+      {/* 스포트라이트 조명 */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 62% 66%, #3A342D 0%, #1A1816 45%, #0A0A0A 80%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 470, height: 250, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,240,220,0.05) 100%)" }} />
+
+      {/* 신발 4켤레: 샤넬 슬링백(W09) · 디올 B27(M07) · 샤넬 발레리나(W03) · LV 트레이너(M06)
+          (구찌 라이톤은 누끼 밑창이 바닥과 붙어 있어 어두운 배경에서 흰 얼룩이 보여 제외) */}
+      <ShoeSoft src="w09-slingback.png" ar={1243 / 560} x={1065} y={235} w={410} r={-3} dark />
+      <ShoeSoft src="m07-b27.png" ar={1400 / 711} x={915} y={430} w={500} r={2} dark />
+      <ShoeSoft src="w03-ballerina-clean.png" ar={1094 / 402} x={330} y={560} w={520} r={1} dark />
+      <ShoeSoft src="m06-lvtrainer.png" ar={800 / 418} x={760} y={610} w={380} r={-2} dark />
+
+      {/* 글자 2줄 */}
+      <div style={{ position: "absolute", left: 66, top: 62, fontFamily: SERIF_KR, fontWeight: 700, fontSize: 64, letterSpacing: "-0.03em", color: "#EFE6D6" }}>요즘 많이 보이는</div>
+      <div style={{ position: "absolute", left: 60, top: 128, display: "flex", alignItems: "baseline", gap: 26, whiteSpace: "nowrap" }}>
+        <span style={{ fontFamily: SERIF_KR, fontWeight: 900, fontSize: 150, letterSpacing: "-0.05em", color: "#F7F1E6", lineHeight: 1.05 }}>명품 신발</span>
+        <span style={{ fontFamily: SERIF_KR, fontWeight: 900, fontSize: 190, lineHeight: 0.9, letterSpacing: "-0.03em", ...GOLD }}>20</span>
+      </div>
+      <div style={{ position: "absolute", left: 70, top: 330, width: 120, height: 3, background: "#C9A55C" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** B안 — 호기심 자극형: 아이보리 + 신발 크게 + 질문 */
+export const Shoe01ThumbCurious: React.FC = () => (
+  <AbsoluteFill style={{ background: "#F3EBDD", overflow: "hidden" }}>
+    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 70% at 72% 55%, #FBF7F0 0%, #F3EBDD 70%)" }} />
+    {/* 배경의 큰 물음표 (은은하게) */}
+    <div style={{ position: "absolute", left: 760, top: -150, fontFamily: popFont.ko, fontWeight: 900, fontSize: 900, lineHeight: 1, color: "#E6D9C2" }}>?</div>
+    {/* 주인공 신발: 샤넬 투톤 슬링백(W09) + 골든구스 슈퍼스타(M02) */}
+    <ShoeSoft src="m02-superstar.png" ar={826 / 425} x={1010} y={505} w={500} r={-4} floor="#5A4630" floorOp={0.28} />
+    <ShoeSoft src="w09-slingback.png" ar={1243 / 560} x={905} y={290} w={700} r={-6} floor="#5A4630" floorOp={0.28} />
+
+    <div style={{ position: "absolute", left: 64, top: 150, fontFamily: popFont.ko, fontWeight: 700, fontSize: 52, letterSpacing: "-0.04em", color: "#7A6650" }}>길에서 자주 보는 명품</div>
+    <div style={{ position: "absolute", left: 56, top: 230, fontFamily: popFont.ko, fontWeight: 900, fontSize: 150, lineHeight: 1.08, letterSpacing: "-0.07em", color: pop.ink, whiteSpace: "nowrap" }}>
+      이 신발 이름
+      <br />
+      아세요<span style={{ color: "#C8372D" }}>?</span>
+    </div>
+  </AbsoluteFill>
+);
+
+/** C안 — 남녀 비교형: 네이비 | 베이지. 제목 글자는 경계에서 색이 바뀜 */
+export const Shoe01ThumbVersus: React.FC<{ top?: boolean }> = ({ top = true }) => {
+  useSerifKr();
+  const NAVY = "#1C2638";
+  const BEIGE = "#EADCC8";
+  const headStyle: React.CSSProperties = { position: "absolute", top: 34, whiteSpace: "nowrap", fontFamily: SERIF_KR, fontWeight: 900, fontSize: 118, letterSpacing: "-0.04em" };
+  return (
+    <AbsoluteFill style={{ background: BEIGE, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 640, height: 720, background: NAVY }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 640, height: 720, background: "radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.08), transparent 65%)" }} />
+      <div style={{ position: "absolute", left: 640, top: 0, width: 640, height: 720, background: "radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.45), transparent 65%)" }} />
+      {/* 제목: 경계 왼쪽 "명품 신발"(아이보리) | 오른쪽 "TOP 20"(네이비) */}
+      <div style={{ ...headStyle, right: 640 + 26, color: "#F4EDE2" }}>명품 신발</div>
+      <div style={{ ...headStyle, left: 640 + 30, color: NAVY }}>{top ? "TOP 20" : "20켤레"}</div>
+
+      {/* 남자: 디올 B27(M07) · LV 트레이너(M06) */}
+      <ShoeSoft src="m07-b27.png" ar={1400 / 711} x={330} y={315} w={460} r={-4} dark />
+      <ShoeSoft src="m06-lvtrainer.png" ar={800 / 418} x={315} y={480} w={420} r={3} dark />
+      {/* 여자: 샤넬 발레리나(W03) · 에르메스 오란(W02) */}
+      <ShoeSoft src="w03-ballerina-clean.png" ar={1094 / 402} x={950} y={320} w={500} r={4} floor="#5A4630" floorOp={0.3} />
+      <ShoeSoft src="w02-oran.png" ar={939 / 354} x={930} y={475} w={430} r={-3} floor="#5A4630" floorOp={0.3} />
+
+      {/* 아래: 남자 10 vs 여자 10 (오른쪽 아래 재생시간 자리 피함) */}
+      <div style={{ position: "absolute", left: 320, top: 640, transform: "translate(-50%,-50%)", fontFamily: SERIF_KR, fontWeight: 900, fontSize: 84, letterSpacing: "-0.04em", color: "#F4EDE2", whiteSpace: "nowrap" }}>
+        남자 <span style={GOLD}>10</span>
+      </div>
+      <div style={{ position: "absolute", left: 640, top: 640, transform: "translate(-50%,-50%)", width: 92, height: 92, borderRadius: "50%", background: "#B48A45", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: popFont.serif, fontWeight: 700, fontStyle: "italic", fontSize: 50 }}>vs</div>
+      <div style={{ position: "absolute", left: 900, top: 640, transform: "translate(-50%,-50%)", fontFamily: SERIF_KR, fontWeight: 900, fontSize: 84, letterSpacing: "-0.04em", color: NAVY, whiteSpace: "nowrap" }}>
+        여자 <span style={{ color: "#9E7432" }}>10</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
