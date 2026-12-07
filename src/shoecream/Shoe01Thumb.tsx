@@ -135,3 +135,64 @@ export const Shoe01ThumbSimple: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/* ───────── 클릭률 개선안 (게시 후 CTR 3.3% 분석 반영) ─────────
+ * 기존 A의 약점: 신발 20개가 작아서 시선이 머물 곳이 없음 / 글자가 제목을 그대로 반복 /
+ * 오른쪽 아래 "10"이 재생시간 표시(7:33)에 가려짐 / 궁금증(질문)이 없음
+ * → 신발 3~4개만 크게, 짧은 질문 하나, 오른쪽 아래 비우기
+ */
+const QTag: React.FC<{ x: number; y: number; r?: number; size?: number }> = ({ x, y, r = 0, size = 44 }) => (
+  <Chip x={x} y={y} r={r} size={size} bg={pop.red} fg={pop.white}>
+    ???
+  </Chip>
+);
+
+/** B안: 퀴즈형 — "이 신발 이름 아세요?" */
+export const Shoe01ThumbQuiz: React.FC = () => (
+  <AbsoluteFill style={{ background: pop.ink, overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: 610, top: -60, width: 800, height: 840, background: pop.lime, transform: "skewX(-8deg)", transformOrigin: "0% 0%" }} />
+    <Halftone x={640} y={0} w={640} h={720} c={pop.ink} size={20} opacity={0.12} />
+    {/* 큰 신발 3켤레 (오른쪽 아래 재생시간 자리는 비움) */}
+    <ShoeCut src="m08-rhyton.png" x={985} y={165} w={600} r={-7} shadow={18} />
+    <ShoeCut src="w03-ballerina.png" x={950} y={420} w={560} r={5} shadow={18} />
+    <ShoeCut src="m06-lvtrainer.png" x={760} y={610} w={430} r={-4} shadow={18} />
+    <QTag x={1185} y={60} r={6} />
+    <QTag x={1180} y={340} r={-5} />
+    <QTag x={950} y={560} r={4} />
+
+    {/* 글자 */}
+    <div style={{ position: "absolute", left: 56, top: 92, fontFamily: popFont.ko, fontWeight: 800, fontSize: 60, letterSpacing: "-0.05em", color: pop.white }}>
+      길에서 <span style={{ color: pop.lime }}>자주</span> 보는데
+    </div>
+    <div style={{ position: "absolute", left: 48, top: 180, fontFamily: popFont.ko, fontWeight: 900, fontSize: 176, lineHeight: 1.02, letterSpacing: "-0.07em", color: pop.white, ...outline(0) }}>
+      이 신발
+      <br />
+      <span style={{ color: pop.lime }}>이름</span>
+      <br />
+      아세요<span style={{ color: pop.red }}>?</span>
+    </div>
+  </AbsoluteFill>
+);
+
+/** C안: 도전형 — "20켤레 중 몇 개 알아?" */
+export const Shoe01ThumbCount: React.FC = () => (
+  <AbsoluteFill style={{ background: pop.cobalt, overflow: "hidden" }}>
+    <Halftone x={0} y={0} w={1280} h={720} c={pop.white} size={22} opacity={0.14} />
+    {/* 신발 4켤레 — 남2 · 여2, 크게 */}
+    <ShoeCut src="m08-rhyton.png" x={900} y={130} w={470} r={-8} shadow={16} />
+    <ShoeCut src="w04-chanel.png" x={1135} y={250} w={330} r={7} shadow={16} />
+    <ShoeCut src="w03-ballerina.png" x={880} y={385} w={470} r={-3} shadow={16} />
+    <ShoeCut src="m06-lvtrainer.png" x={830} y={590} w={400} r={5} shadow={16} />
+
+    <div style={{ position: "absolute", left: 40, top: 40, display: "flex", alignItems: "flex-end", gap: 10 }}>
+      <span style={{ fontFamily: popFont.display, fontSize: 330, lineHeight: 0.9, color: pop.lime, ...outline(10, pop.ink) }}>20</span>
+      <span style={{ fontFamily: popFont.ko, fontWeight: 900, fontSize: 96, letterSpacing: "-0.06em", color: pop.white, marginBottom: 22, ...outline(8, pop.ink) }}>켤레 중</span>
+    </div>
+    <div style={{ position: "absolute", left: 40, top: 395, transform: "rotate(-3deg)", transformOrigin: "0 50%", background: pop.white, border: `7px solid ${pop.ink}`, boxShadow: "12px 13px 0 rgba(0,0,0,0.35)", padding: "4px 28px 12px", fontFamily: popFont.ko, fontWeight: 900, fontSize: 132, letterSpacing: "-0.07em", color: pop.ink, whiteSpace: "nowrap" }}>
+      몇 개 <span style={{ color: pop.red }}>알아?</span>
+    </div>
+    <div style={{ position: "absolute", left: 52, top: 610, fontFamily: popFont.ko, fontWeight: 800, fontSize: 54, letterSpacing: "-0.05em", color: pop.white, ...outline(6, pop.ink) }}>
+      길에서 자주 보이는 명품 신발
+    </div>
+  </AbsoluteFill>
+);
