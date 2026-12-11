@@ -20,6 +20,7 @@ import { Ep005ThumbA, Ep005ThumbB } from "./episodes/ep005/Thumb";
 import { calcEp005, Ep005Video } from "./episodes/ep005/Ep005Video";
 import { calcEp004, Ep004Video } from "./episodes/ep004/Ep004Video";
 import { calcEp003, Ep003Video } from "./episodes/ep003/Ep003Video";
+import { calcEp007, Ep007Video } from "./episodes/ep007/Ep007Video";
 import { loadFonts } from "./styles/fonts";
 
 loadFonts();
@@ -105,6 +106,9 @@ export const RemotionRoot: React.FC = () => (
 
     {/* 실험 #003: public/ep003/voice.mp3 + voice.srt */}
     <Composition id="Ep003" component={Ep003Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep003/voice.mp3", srt: "ep003/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp003} />
+
+    {/* 실험 #007: public/ep007/voice.mp3 + voice.srt, 결과 삽입 자리 A/B/C */}
+    <Composition id="Ep007" component={Ep007Video} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ audio: "ep007/voice.mp3", srt: "ep007/voice.srt", bgm: "bgm/bright-lab.mp3" }} calculateMetadata={calcEp007} />
 
     {/* 실험 #001 스토리보드 장면 */}
     {Object.entries(EP001_SCENES).map(([k, C]) => (
